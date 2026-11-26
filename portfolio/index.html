@@ -13,14 +13,14 @@
 <link rel="icon" href="brand/scrollwerk-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261119a">
+<link rel="stylesheet" href="styles.css?v=20261126d">
 </head>
 <body data-page="start">
 <main>
 
   <!-- ───────── EINSTIEG + PROJEKT-KARUSSELL ───────── -->
   <section class="hero">
-    <p class="eyebrow reveal"><span class="pulse"></span>Freie Kapazitäten ·&nbsp;<span data-cfg="region">Bielefeld, OWL &amp; remote</span></p>
+    <p class="eyebrow reveal"><span class="pulse"></span><span>Freie Kapazitäten</span><span class="eb-reg">&nbsp;·&nbsp;<span data-cfg="region">Bielefeld, OWL &amp; remote</span></span></p>
     <h1 class="hero-title">
       <span class="line"><span>Motion,</span></span>
       <span class="line"><span>das <em class="shine">verkauft.</em></span></span>
@@ -28,9 +28,10 @@
     <p class="hero-sub reveal">Werbespots, Webseiten und Chatbots für Betriebe und Marken, die nicht im Feed untergehen wollen. Alles aus einer Hand, zu fairen Preisen – aus Bielefeld.</p>
     <div class="hero-cta reveal">
       <a class="btn" href="kontakt.html">Projekt anfragen</a>
-      <a class="btn btn-ghost" href="kontakt.html#termin">Kostenloses Erstgespräch</a>
+      <a class="btn btn-ghost" href="kontakt.html#termin"><span class="lg-only">Kostenloses </span>Erstgespräch</a>
     </div>
-
+    <div class="hero-trust reveal" id="heroTrust"></div>
+    <div class="hero-fan reveal" id="heroFan" aria-hidden="true"></div>
   </section>
 
   <!-- ───────── PROJEKT-REISE: Scrollen = seitlich wischen ───────── -->
@@ -42,15 +43,6 @@
       <span>Webseiten</span><i>✦</i><span>Motion-Spots</span><i>✦</i><span>Chatbots</span><i>✦</i><span>TikTok &amp; Reels</span><i>✦</i><span>Online-Shops</span><i>✦</i><span>3D-Webseiten</span><i>✦</i><span>Sounddesign</span><i>✦</i>
     </div>
   </div>
-
-  <!-- ───────── AUSGEWÄHLTE ARBEITEN ───────── -->
-  <section class="sec">
-    <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
-      <div><p class="kicker">Ausgewählte Arbeiten</p><h2>Stopp den <mark>Daumen</mark>.</h2></div>
-      <a class="btn btn-ghost" href="arbeiten.html">Alle Arbeiten →</a>
-    </div>
-    <div class="pgrid" id="featured"></div>
-  </section>
 
   <!-- ───────── VORHER / NACHHER ───────── -->
   <section class="sec" id="vorher-nachher">
@@ -103,13 +95,14 @@
     </div>
   </section>
 
-  <!-- ───────── BRANCHEN ───────── -->
+  <!-- ───────── BRANCHEN-PAKETE ───────── -->
   <section class="sec">
-    <div class="sec-head reveal">
-      <p class="kicker">Branchen</p>
-      <h2>Finde Arbeiten aus<br>deiner Branche.</h2>
+    <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div><p class="kicker">Branchen-Pakete</p><h2>Fertig für <mark>deine Branche</mark>.</h2>
+        <p class="lead">Alles, was dein Betrieb online braucht – zum Festpreis und günstiger als einzeln. Selbst zusammenstellen, Preis sofort sehen.</p></div>
+      <a class="btn" href="pakete.html">Paket konfigurieren →</a>
     </div>
-    <div class="btiles" id="btiles"></div>
+    <div class="pk-tiles reveal" id="homePk" style="margin-top:30px"></div>
   </section>
 
   <!-- ───────── LEISTUNGEN ───────── -->
@@ -129,7 +122,7 @@
         <ul><li><a href="leistungen.html#chatbots">Chatbot <span>ab 390 €</span></a></li><li><a href="leistungen.html#speisekarte">Speisekarte mit QR <span>ab 290 €</span></a></li><li><a href="leistungen.html#betreuung">Betreuung <span>ab 29 € / Mon.</span></a></li></ul>
         <a class="more" href="leistungen.html#chatbots">Mehr zu Tools →</a></article>
     </div>
-    <p class="price-hint reveal" style="padding:0">Alles kombinierbar – als <a href="preise.html#pakete" style="text-decoration:underline">Paket</a> günstiger.</p>
+    <p class="price-hint reveal" style="padding:0">Alles kombinierbar – als <a href="pakete.html" style="text-decoration:underline">Branchen-Paket</a> günstiger.</p>
   </section>
 
   <!-- ───────── ABLAUF ───────── -->
@@ -162,17 +155,26 @@
   </section>
 </main>
 
-<script src="config.js?v=20261119a"></script>
-<script src="data.js?v=20261119a"></script>
-<script src="site.js?v=20261119a"></script>
-<script src="carousel.js?v=20261119a"></script>
+<script src="config.js?v=20261126d"></script>
+<script src="data.js?v=20261126d"></script>
+<script src="site.js?v=20261126d"></script>
+<script src="carousel.js?v=20261126d"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
-  const count = id => PROJECTS.filter(p => p.branche === id).length;
-  document.getElementById('btiles').innerHTML = BRANCHEN.map(b => `
-    <a class="btile reveal" style="--c:${b.color}" href="arbeiten.html#${b.id}"><i>${b.icon}</i>
-      <span><b>${esc(b.name)}</b>${count(b.id) ? `<small>${count(b.id)} Projekt${count(b.id) > 1 ? 'e' : ''}</small>` : '<small class="soon">Demnächst verfügbar</small>'}</span></a>`).join('');
+  // Hero: Vertrauens-Leiste + Fächer aus Handy-Screens
+  const T = window.TESTIMONIALS || [];
+  document.getElementById('heroTrust').innerHTML = `${T.length ? `<span class="ht"><i class="ht-stars" aria-hidden="true">★★★★★</i><b>5,0</b> aus ${T.length} Kundenstimmen</span>` : ''}
+    <span class="ht"><b>${PROJECTS.length}</b> Projekte</span><span class="ht"><b>24 h</b> Antwort</span><span class="ht"><b>Festpreis</b> vor Start</span>`;
+  const fanIds = ['aurene', 'beschte', 'lamome', 'vestier', 'redbull'];
+  const fan = fanIds.map(id => PROJECTS.find(p => p.id === id)).filter(p => p && p.mobile);
+  document.getElementById('heroFan').innerHTML = fan.map((p, i) => `<span class="hf" style="--i:${i - (fan.length - 1) / 2};--a:${Math.abs(i - (fan.length - 1) / 2)};--z:${10 - Math.abs(i - (fan.length - 1) / 2)};--c:${p.color}"><img src="${esc(p.mobile)}" alt="" decoding="async" fetchpriority="${i === 2 ? 'high' : 'low'}"></span>`).join('');
+  const fanEl = document.getElementById('heroFan');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let raf = 0; const upd = () => { raf = 0; fanEl.style.setProperty('--s', Math.min(1, scrollY / (innerHeight * 0.6)).toFixed(3)); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  }
+  document.getElementById('homePk').innerHTML = (window.BUNDLES || []).map(b => `<a class="pk-tile" href="pakete.html#${b.id}" style="--c:${b.color}"><i>${b.icon}</i><b>${esc(b.name)}</b><span>${esc(b.title)}</span><small>ab ${b.base.toLocaleString('de-DE')} €</small></a>`).join('');
   // Vorher/Nachher-Regler
   const ba = document.getElementById('ba'), rng = ba.querySelector('.ba-range');
   const setP = v => ba.style.setProperty('--p', v + '%');
@@ -185,7 +187,6 @@
   const sv = document.getElementById('selfSpot'), snd = document.getElementById('selfSpotSnd');
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !document.documentElement.classList.contains('still')) sv.play().catch(() => {}); else sv.pause(); }, { threshold: .2 }).observe(sv);
   snd.addEventListener('click', () => { sv.muted = !sv.muted; if (!sv.muted) sv.play().catch(() => {}); snd.textContent = sv.muted ? '🔇 Ton an' : '🔊 Ton aus'; snd.setAttribute('aria-label', sv.muted ? 'Ton einschalten' : 'Ton ausschalten'); });
-  document.getElementById('featured').innerHTML = PROJECTS.filter(p => p.featured).slice(0, 3).map(projectCard).join('');
   const q = document.getElementById('quotes');
   q.innerHTML = TESTIMONIALS.length ? TESTIMONIALS.map(t => `<figure class="quote reveal"><span class="rating" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>${esc(t.quote)}</blockquote><figcaption><b>${esc(t.name)}</b><span>${esc(t.company)}</span></figcaption></figure>`).join('')
     : [1, 2, 3].map(i => `<div class="soon-card static reveal" style="--c:${['#6A3BFF', '#FF3D8B', '#FF6B2C'][i - 1]}"><span class="soon-ico">“</span><span class="soon-badge">Demnächst verfügbar</span><b>${i === 1 ? 'Deine Stimme hier?' : i === 2 ? 'Erste Projekte laufen' : 'Bewertungen folgen'}</b><span>${i === 1 ? 'Die ersten Kunden bekommen Startkonditionen – und einen Platz auf dieser Seite.' : i === 2 ? 'Echte Kundenstimmen erscheinen hier, sobald die ersten Projekte live sind.' : 'Ehrliche Bewertungen statt erfundener Zitate.'}</span></div>`).join('');
