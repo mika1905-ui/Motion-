@@ -1225,3 +1225,95 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
 .pk-tt { display: grid; flex: 1; min-width: 0; } .pk-tt small { color: rgba(255,255,255,.7); font-size: 14px; }
 .pk-teaser em { font-style: normal; font-weight: 700; white-space: nowrap; }
 @media (max-width: 640px) { .pk-teaser { flex-wrap: wrap; } .pk-tt { flex-basis: 100%; } }
+
+/* ═══════ HERO · Vertrauens-Leiste + Fächer aus Projekt-Screens ═══════ */
+.hero-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 0; margin: 26px auto 0; font-size: 14px; color: var(--muted); }
+.hero-trust .ht { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; white-space: nowrap; }
+.hero-trust .ht + .ht { border-left: 1px solid var(--line-2); }
+.hero-trust b { color: var(--ink); font-weight: 700; }
+.ht-stars { font-style: normal; letter-spacing: 1px; background: linear-gradient(100deg, #6A3BFF, #FF3D8B 55%, #FF6B2C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-fan { --s: 0; --w: clamp(112px, 15vw, 210px); position: relative; height: calc(var(--w) * 2.32); margin: clamp(38px, 6vw, 70px) auto 0; pointer-events: none; }
+.hf { position: absolute; left: 50%; top: 0; width: var(--w); aspect-ratio: 9 / 19.5; border-radius: calc(var(--w) * .15); overflow: hidden; z-index: var(--z);
+  border: calc(var(--w) * .035) solid #0d0d12; background: #0d0d12;
+  box-shadow: 0 34px 70px -26px rgba(18,18,30,.5), 0 0 0 1px rgba(255,255,255,.08), 0 0 60px -10px color-mix(in srgb, var(--c) 45%, transparent);
+  transform: translateX(-50%) translateX(calc(var(--i) * var(--w) * (.8 + .2 * var(--s)))) translateY(calc(var(--a) * var(--w) * (.13 + .04 * var(--s)) - var(--s) * var(--w) * .1)) rotate(calc(var(--i) * (7deg + 3deg * var(--s))));
+  transition: transform .15s linear; will-change: transform; }
+.hf img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.hero .hero-trust.reveal { transition-delay: .6s; }
+.hero .hero-fan.reveal { transition-delay: .75s; }
+@media (max-width: 700px) {
+  .hero { padding-top: 104px; }
+  .hero-trust { font-size: 13px; margin-top: 22px; }
+  .hero-trust .ht { padding: 0 10px; }
+  .hero-fan { --w: clamp(104px, 30vw, 150px); margin-top: 34px; }
+}
+
+/* Kundenstimmen am Handy: wischbar statt fünf hohe Karten untereinander */
+@media (max-width: 700px) {
+  .quotes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 28px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter) 10px; scrollbar-width: none; }
+  .quotes::-webkit-scrollbar { display: none; }
+  .quotes .quote { flex: none; width: 84%; scroll-snap-align: center; }
+}
+/* Footer-Links umbrechen statt aus dem Bild zu laufen */
+.foot-links { flex-wrap: wrap; gap: 8px 18px; }
+/* Hero kompakter, damit der Fächer schon im ersten Bild hervorschaut */
+@media (min-width: 701px) {
+  .hero { padding-top: clamp(104px, 13vh, 150px); }
+  .hero-title { font-size: clamp(56px, 10.5vw, 150px); }
+  .hero-sub { margin-top: 24px; }
+  .hero-cta { margin-top: 28px; }
+  .hero-fan { margin-top: clamp(30px, 4vw, 48px); }
+}
+@media (max-width: 700px) {
+  .hero-sub { margin-top: 20px; font-size: 16.5px; }
+  .hero-cta { margin-top: 24px; flex-wrap: nowrap; gap: 10px; }
+  .hero-cta .btn { padding-left: 20px; padding-right: 20px; }
+  .lg-only { display: none; }
+  .eyebrow { margin-bottom: 22px; font-size: 13px; }
+}
+@media (max-width: 400px) { .eb-reg { display: none; } }
+@media (min-width: 701px) and (max-width: 1100px) { .hero-fan { --w: clamp(140px, 20vw, 210px); } }
+@media (max-width: 400px) {
+  .hero-title { font-size: clamp(40px, 14vw, 56px); }
+  .hero-cta { flex-wrap: wrap; }
+  .hero-cta .btn { padding: 13px 18px; font-size: 15px; }
+}
+.eb-reg { margin-left: -6px; }
+/* Handy: kompaktere Abschnitte – weniger Scrollen bis zur Anfrage */
+@media (max-width: 700px) {
+  .values { gap: 10px; margin-top: 22px; }
+  .values div { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 18px; }
+  .values i { grid-row: span 2; font-size: 22px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--tint, #EEE8FF); }
+  .values b { margin: 0 0 4px; font-size: 18px; }
+  .values p { font-size: 15px; }
+  .story .big { font-size: 21px; }
+  .story .avatar { width: 96px; height: 96px; }
+}
+@media (max-width: 700px) {
+  .process { padding-top: 80px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .steps li { padding-top: 16px !important; padding-bottom: 16px !important; }
+  .steps li h3 { font-size: 19px !important; }
+  .steps li p { font-size: 14px; }
+}
+/* Projektbilder füllen die Box (vorher blieb unten eine weiße Fläche) */
+.feature-media .slides { aspect-ratio: auto; height: 100%; }
+@media (max-width: 700px) {
+  .feature-media.web:has(.slides) { aspect-ratio: 16 / 10; }
+  /* Filterleiste „Arbeiten“: eine Zeile pro Filter, wischbar, deckend */
+  .seg-wrap { background: var(--bg); padding: 10px 0; box-shadow: 0 10px 20px -16px rgba(18,18,30,.25); }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; }
+}
+.phero h1 { overflow-wrap: break-word; hyphens: manual; }
+/* Einspaltige Raster dürfen nie breiter als der Bildschirm werden (sehr kleine Handys) */
+@media (max-width: 900px) { .feature, .story, .contact-grid, .calc, .pk-conf { grid-template-columns: minmax(0, 1fr); } }
+/* Platzhalter-Karten im Team am Handy flach statt riesiger Leerfläche */
+@media (max-width: 700px) { .member.open .ph { aspect-ratio: 16 / 6; font-size: 34px; } }
+.pills b { font-weight: 600; }
+/* Leistungen: Website-Screens nicht mehr hart beschneiden – ganze Seite sichtbar */
+.feature-media.web:has(.slides) { aspect-ratio: 16 / 11; }
+.phero h1.h1-fit { font-size: clamp(40px, 7.4vw, 104px); }
+@media (min-width: 701px) { .phero h1 { font-size: clamp(52px, 9vw, 128px); } }
+.rating { background: linear-gradient(100deg, #6A3BFF, #FF3D8B 55%, #FF6B2C); -webkit-background-clip: text; background-clip: text; color: transparent !important; width: fit-content; }
