@@ -330,6 +330,29 @@ document.addEventListener('click', e => {
 });
 updSel();
 
+/* ───────── Handy: Sticky-Leiste „Erstgespräch“ ─────────
+   Erscheint nach dem ersten Bildschirm, verschwindet am Seitenende (Footer-CTA), bei offenem Chat
+   und wenn die Auswahl-Leiste aus dem Katalog sichtbar ist. Nicht auf Seiten, die schon eine eigene Leiste/Formular haben. */
+if (!['kontakt', 'danke', 'preise'].includes(page) && !document.getElementById('pkMbar')) {
+  const sb = document.createElement('a');
+  sb.className = 'sticky-cta'; sb.href = 'kontakt.html#termin'; sb.hidden = true;
+  sb.innerHTML = `<img src="img/team/mika.png" alt="" width="36" height="36"><span><b>Gratis-Erstgespräch</b><small>15 Min. · kostenlos</small></span><i aria-hidden="true">→</i>`;
+  document.body.appendChild(sb);
+  const mq = matchMedia('(max-width: 760px)');
+  let footIn = false, raf = 0;
+  const upd = () => {
+    raf = 0;
+    const sel = $('.sel-bar'), chat = $('.bot.open'), form = $('#quick');
+    const formIn = form && (() => { const r = form.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })();
+    const show = mq.matches && scrollY > innerHeight * 0.85 && !footIn && !formIn && !(sel && !sel.hidden) && !chat;
+    if (sb.hidden === show) { sb.hidden = !show; requestAnimationFrame(() => sb.classList.toggle('in', show)); }
+  };
+  const fc = $('.foot-cta');
+  if (fc) new IntersectionObserver(([e]) => { footIn = e.isIntersecting; upd(); }).observe(fc);
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); document.addEventListener('click', () => setTimeout(upd, 50)); upd();
+}
+
 window.SITE.refresh();
 // Chat-Assistent laden
 const ver = (document.currentScript && document.currentScript.src.split('?v=')[1]) || String(Date.now());

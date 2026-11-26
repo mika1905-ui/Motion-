@@ -29,5 +29,10 @@ window.CONFIG = {
   // Terminbuchung (Cal.com), z. B. 'mika-wittenborn/erstgespraech'
   calLink: '',
 
+  // Sofort-Check (check.html): kostenloser Google-API-Schlüssel für PageSpeed Insights.
+  // console.cloud.google.com → „PageSpeed Insights API“ aktivieren → Anmeldedaten → API-Schlüssel,
+  // dann unter „Website-Einschränkungen“ nur deine Domain erlauben. Ohne Schlüssel ist das Tageslimit schnell erreicht.
+  psiKey: '',
+
   responseTime: '24 Stunden',
 };
