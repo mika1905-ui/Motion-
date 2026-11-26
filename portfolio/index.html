@@ -13,7 +13,7 @@
 <link rel="icon" href="brand/scrollwerk-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261126d">
+<link rel="stylesheet" href="styles.css?v=20261126i">
 </head>
 <body data-page="start">
 <main>
@@ -55,6 +55,11 @@
       <div class="ba-handle" aria-hidden="true"><i>‹ ›</i></div>
       <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler">
     </div>
+    <form class="ic-teaser reveal" action="check.html" method="get">
+      <div><b>Und wie schnell ist deine Website?</b><span>Sofort-Check am Handy – kostenlos, in ca. 30 Sekunden.</span></div>
+      <label class="ic-tf"><span class="vh">Deine Website</span><input name="url" type="text" inputmode="url" autocomplete="url" placeholder="deine-website.de" required></label>
+      <button class="btn" type="submit">Prüfen →</button>
+    </form>
   </section>
 
   <!-- ───────── EIGENER SPOT ───────── -->
@@ -143,6 +148,41 @@
     <p class="spec-note reveal" style="padding:0;margin-top:20px" id="quoteNote"></p>
   </section>
 
+  <!-- ───────── KURZANFRAGE ───────── -->
+  <section class="sec" id="kurzanfrage">
+    <div class="quick reveal">
+      <div class="quick-intro">
+        <p class="kicker">Kurzanfrage</p>
+        <h2>In 30 Sekunden <mark>anfragen</mark>.</h2>
+        <p class="lead">Drei Angaben reichen. Ich melde mich persönlich – mit ersten Ideen und einer ehrlichen Preis-Einschätzung.</p>
+        <ul class="quick-list"><li>Antwort in <b data-cfg="responseTime">24 Stunden</b></li><li>Kostenlos &amp; unverbindlich</li><li>Festes Angebot vor Projektstart</li></ul>
+        <div class="quick-me"><img src="img/team/mika.png" alt="" width="52" height="52" loading="lazy"><span><b data-cfg="owner">Mika Wittenborn</b><small>meldet sich persönlich bei dir</small></span></div>
+      </div>
+      <form class="form panel quick-form" id="quick" novalidate>
+        <div class="field"><span>Was brauchst du? <i>*</i></span>
+          <div class="qpick">
+            <label><input type="checkbox" name="Leistung" value="Website"><span>Website</span></label>
+            <label><input type="checkbox" name="Leistung" value="Online-Shop"><span>Online-Shop</span></label>
+            <label><input type="checkbox" name="Leistung" value="Werbespot"><span>Werbespot</span></label>
+            <label><input type="checkbox" name="Leistung" value="Social Media"><span>Social Media</span></label>
+            <label><input type="checkbox" name="Leistung" value="Logo & Branding"><span>Logo &amp; Branding</span></label>
+            <label><input type="checkbox" name="Leistung" value="Chatbot"><span>Chatbot</span></label>
+            <label><input type="checkbox" name="Leistung" value="Weiß noch nicht"><span>Weiß noch nicht</span></label>
+          </div>
+        </div>
+        <div class="row">
+          <label class="field"><span>Name <i>*</i></span><input name="Name" required autocomplete="name"></label>
+          <label class="field"><span>Telefon oder E-Mail <i>*</i></span><input name="Kontakt" required autocomplete="email" placeholder="So erreiche ich dich"></label>
+        </div>
+        <label class="field"><span>Worum geht es? (optional)</span><input name="Nachricht" placeholder="z. B. neue Website für mein Café"></label>
+        <label class="consent"><input type="checkbox" name="Datenschutz" value="zugestimmt" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. <a href="datenschutz.html" target="_blank">Datenschutz</a> <i style="color:var(--lime-ink);font-style:normal">*</i></span></label>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-status" hidden role="status"></div>
+        <button class="btn quick-go" type="submit">Anfrage senden →</button>
+      </form>
+    </div>
+  </section>
+
   <!-- ───────── ÜBER MICH (kurz) ───────── -->
   <section class="sec">
     <div class="story reveal">
@@ -155,10 +195,10 @@
   </section>
 </main>
 
-<script src="config.js?v=20261126d"></script>
-<script src="data.js?v=20261126d"></script>
-<script src="site.js?v=20261126d"></script>
-<script src="carousel.js?v=20261126d"></script>
+<script src="config.js?v=20261126i"></script>
+<script src="data.js?v=20261126i"></script>
+<script src="site.js?v=20261126i"></script>
+<script src="carousel.js?v=20261126i"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
@@ -191,6 +231,15 @@
   q.innerHTML = TESTIMONIALS.length ? TESTIMONIALS.map(t => `<figure class="quote reveal"><span class="rating" role="img" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>${esc(t.quote)}</blockquote><figcaption><b>${esc(t.name)}</b><span>${esc(t.company)}</span></figcaption></figure>`).join('')
     : [1, 2, 3].map(i => `<div class="soon-card static reveal" style="--c:${['#6A3BFF', '#FF3D8B', '#FF6B2C'][i - 1]}"><span class="soon-ico">“</span><span class="soon-badge">Demnächst verfügbar</span><b>${i === 1 ? 'Deine Stimme hier?' : i === 2 ? 'Erste Projekte laufen' : 'Bewertungen folgen'}</b><span>${i === 1 ? 'Die ersten Kunden bekommen Startkonditionen – und einen Platz auf dieser Seite.' : i === 2 ? 'Echte Kundenstimmen erscheinen hier, sobald die ersten Projekte live sind.' : 'Ehrliche Bewertungen statt erfundener Zitate.'}</span></div>`).join('');
   document.getElementById('quoteNote').textContent = window.TESTIMONIALS_NOTE || '';
+  // Kurzanfrage
+  const qf = document.getElementById('quick');
+  qf.addEventListener('submit', e => {
+    if (!qf.querySelector('input[name=Leistung]:checked')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const st = qf.querySelector('.form-status'); st.className = 'form-status warn'; st.textContent = 'Bitte wähle aus, was du brauchst.'; st.hidden = false;
+    }
+  }, true);
+  window.SITE.form(qf, { subject: d => `Kurzanfrage: ${d.Leistung} – ${d.Name}`, onDone: () => location.href = 'danke.html' });
   window.SITE.refresh();
 })();
 </script>
