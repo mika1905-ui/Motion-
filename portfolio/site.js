@@ -134,12 +134,12 @@ const footer = document.createElement('footer');
 footer.className = 'site-foot';
 footer.innerHTML = `
   <div class="foot-cta reveal">
-    <h2>Bereit für etwas,<br>das man nicht wegscrollt?</h2>
+    <h2>Dein Auftritt ist<br>der nächste.</h2>
     <div class="foot-cta-btns"><a class="btn btn-big" href="kontakt.html">Projekt anfragen</a><a class="btn btn-ghost" href="kontakt.html#termin">Kostenloses Erstgespräch</a></div>
   </div>
   <div class="foot-grid">
     <div><a class="logo" href="index.html"><img class="logo-mark" src="brand/scrollwerk-icon.svg" alt="" width="30" height="30"><span>${esc(C.brand)}</span></a>
-      <p class="foot-claim">Werbespots, Webseiten & Chatbots aus ${esc(C.city)}.<br>${esc(C.region)}.</p>
+      <p class="foot-claim">Websites, Werbeclips & Chatbots aus ${esc(C.city)}.<br>${esc(C.region)}.</p>
       ${C.email ? `<a class="foot-mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : ''}<p class="foot-claim">Antwort innerhalb von ${esc(C.responseTime || '24 Stunden')}.</p></div>
     <div><p class="fh">Arbeiten</p>${B.slice(0, 6).map(b => `<a href="arbeiten.html#${b.id}">${esc(b.name)}</a>`).join('')}</div>
     <div><p class="fh">Studio</p><a href="check.html">Gratis-Check</a><a href="leistungen.html">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-mich.html">Über mich</a><a href="ueber-mich.html#team">Team</a><a href="karriere.html">Karriere</a><a href="faq.html">FAQ</a></div>
