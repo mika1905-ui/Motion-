@@ -187,6 +187,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--terra); }
 </style>
 </head>
 <body>
+<div class="concept-pill" title="Unbeauftragtes Konzept von Scrollwerk – keine offizielle Website"><a href="../../index.html">Scrollwerk</a>-Konzept · nicht offiziell</div>
+<style>.concept-pill{position:fixed;left:12px;bottom:12px;z-index:200;max-width:calc(100vw - 110px);padding:6px 11px;border-radius:999px;background:rgba(28,22,18,.9);color:#f3ece2;font:600 11px/1.3 system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.concept-pill a{color:#fff;text-decoration:underline}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="sun" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
     <path d="M8 24a12 12 0 0 1 24 0"/><path d="M20 6v3M9 11l2 2M31 11l-2 2M4 24h3M33 24h3"/>
@@ -293,7 +295,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--terra); }
     <div class="row"><label class="f"><span data-i18n="tel">Téléphone</span><input name="tel" type="tel" autocomplete="tel" required></label><label class="f"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label></div>
     <label class="f"><span data-i18n="msg">Message (allergies, occasion…)</span><textarea name="message" rows="2"></textarea></label>
     <button class="btn terra" type="submit" style="justify-self:start"><span data-i18n="send">Envoyer la demande</span> <span class="arrow">→</span></button>
-    <p class="ok" data-i18n="ok">Merci ! Votre messagerie s'ouvre avec la demande pré-remplie – il ne reste qu'à l'envoyer.</p>
+    <p class="ok" data-i18n="ok">Démo : cette page est un concept – aucune demande n'a été envoyée. Pour réserver, contactez directement La Môme Plage.</p>
     <p class="small" data-i18n="resNote">La réservation est confirmée par l'équipe de La Môme Plage.</p>
   </form>
 </div></section>
@@ -395,7 +397,7 @@ const T = {
    k4: 'Gallery', k5: 'Book', h5: 'Your table is waiting.', bookP: 'La Môme Plage welcomes guests by reservation. Send us your request and we will confirm quickly.',
    adr: 'Address', tel: 'Phone', hours: 'Opening hours', hoursTxt: 'Lunch every day · Dinner in season', lunch: 'Lunch', dinner: 'Dinner', beach: 'Beach sunbed',
    date: 'Date', time: 'Time', guests: 'Guests', name: 'Name', msg: 'Message (allergies, occasion…)', send: 'Send request',
-   ok: 'Thank you! Your mail app opens with the request pre-filled – just press send.', resNote: 'Reservations are confirmed by the La Môme Plage team.',
+   ok: 'Demo: this page is a concept – no request was sent. To book, please contact La Môme Plage directly.', resNote: 'Reservations are confirmed by the La Môme Plage team.',
    footP: 'Restaurant and private beach on the Croisette, steps from the Palais des Festivals.', contact: 'Contact', explore: 'Explore',
    heroLbl: 'Restaurant & beach · Cannes', f1: 'Facing the Lérins islands', f2t: 'Lunch', f2: 'Every day', f3t: 'Evening', f3: 'In season',
    t1: 'The beach', t1s: 'Sunbeds, parasols and service with your feet in the sand.', t2: 'The table', t2s: 'Seafood, grill, truffle pasta and desserts to share.',
@@ -449,8 +451,7 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
   const d = Object.fromEntries(new FormData(form));
-  const body = `Demande de réservation – La Môme Plage\n\nService : ${d.service}\nDate : ${d.date}\nHeure : ${d.heure}\nPersonnes : ${d.personnes}\nNom : ${d.nom}\nTéléphone : ${d.tel}\nE-mail : ${d.email}\n\n${d.message || ''}`;
-  location.href = `mailto:lamomeplage@lamomegroupe.com?subject=${encodeURIComponent(`Réservation ${d.date} · ${d.personnes} pers. · ${d.service}`)}&body=${encodeURIComponent(body)}`;
+  // Konzept-Seite: keine echte Reservierung versenden
   form.classList.add('sent');
 });
 
