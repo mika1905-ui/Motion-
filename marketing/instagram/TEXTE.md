@@ -133,15 +133,17 @@ Wischen für mehr Screens 👉
 #onlineshop #webdesign #parfum #luxus #ecommerce #shopdesign #3dwebsite #bielefeld #webdesigner
 ```
 
-### 05 – La Môme Plage
+### 05 – La Môme Plage (Konzept)
 ```
-Neue Website für ein Strandrestaurant in Cannes 🌅
+Wie würde ich die Website eines Strandrestaurants in Cannes neu denken? 🌅
 
-Für La Môme Plage an der Croisette habe ich die Website komplett neu gestaltet: Golden-Hour-Look, ein Tag zum Durchwischen vom ersten Café bis zum Feuerwerk über der Bucht, die ganze Karte online und Reservierung auf Französisch und Englisch.
+Mein Konzept für La Môme Plage an der Croisette: Golden-Hour-Look, ein Tag zum Durchwischen vom ersten Café bis zum Feuerwerk über der Bucht, die ganze Karte online und Reservierung auf Französisch und Englisch.
+
+Unbeauftragtes Konzept – keine Verbindung zu La Môme Plage. Gemacht, um zu zeigen, was für Restaurants möglich ist.
 
 Wisch durch für mehr Screens 👉
 
-#restaurantwebsite #webdesign #gastronomie #cannes #cotedazur #frenchriviera #website #bielefeld #scrollwerk
+#restaurantwebsite #webdesign #gastronomie #cannes #cotedazur #konzept #website #bielefeld #scrollwerk
 ```
 
 ## 4. Die ersten 2 Wochen

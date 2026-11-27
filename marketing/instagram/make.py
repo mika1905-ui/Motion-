@@ -275,11 +275,11 @@ if __name__ == '__main__':
              post_prices(),
              post_process(),
              post_project(4, 'aurene', 'PARFUM-SHOP', 'AURÈNE', 'Maison de Parfum · Online-Shop', (200, 164, 106)),
-             post_project(5, 'lamome', 'GASTRONOMIE', 'La Môme Plage', 'Strandrestaurant · Cannes', (212, 99, 62)),
+             post_project(5, 'lamome', 'KONZEPT · GASTRO', 'La Môme Plage', 'Website-Konzept · Cannes', (212, 99, 62), spec='Unbeauftragtes Konzept · keine Verbindung zu La Môme Plage'),
              post_chatbot(),
              post_project(7, 'redbull', '3D-PRODUKTSEITE', 'Red Bull in 3D', 'Dose dreht sich, Tray füllt sich – beim Scrollen', (61, 107, 255),
                           spec='Unbeauftragte Spec-Arbeit · keine Verbindung zu Red Bull'),
-             post_project(8, 'beschte', 'HANDWERK', 'Elektrotechnik Beschte', 'Website + Chatbot für den Meisterbetrieb', (255, 201, 60)),
+             post_project(8, 'beschte', 'KONZEPT · HANDWERK', 'Elektrotechnik Beschte', 'Website-Konzept mit Chatbot', (255, 201, 60), spec='Konzeptprojekt · Kontaktdaten sind Platzhalter'),
              post_project(9, 'vestier', 'IMMOBILIEN', 'VÉSTIER', 'Website für Luxus-Immobilien', (184, 155, 106))]
     reel_cover()
     preview(pf, posts, covers)

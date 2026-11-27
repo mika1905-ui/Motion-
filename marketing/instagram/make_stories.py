@@ -48,14 +48,17 @@ def projekte(D):
         p = P[pid]
         im = M.canvas(W, H, (0.5, 0.55), ga=85)
         head(im, i, n)
-        M.pill(im, kick, 64, 400)
+        M.pill(im, 'KONZEPT · ' + kick, 64, 400)
         y = title(im, p['title'], 490, 100)
         M.text(im, (64, y + 6), p['sub'], 34, 'semi', LV)
         img = lambda s: os.path.join(M.ROOT, 'portfolio', s)
-        M.laptop(im, img(p['images'][0]), 120, y + 130, 700)
-        M.phone(im, img(p['mobile']), 720, y + 260, 250)
-        if pid == 'redbull':
-            M.text(im, (64, 1390), 'Unbeauftragte Spec-Arbeit · keine Verbindung zu Red Bull', 24, 'semi', (130, 130, 140))
+        big = y < 640                                   # einzeilige Überschrift → mehr Platz für die Geräte
+        M.laptop(im, img(p['images'][0]), 120, y + (130 if big else 100), 700 if big else 640)
+        M.phone(im, img(p['mobile']), 720 if big else 700, y + (260 if big else 200), 250 if big else 215)
+        SPEC = {'redbull': 'Unbeauftragte Spec-Arbeit · keine Verbindung zu Red Bull', 'lamome': 'Unbeauftragtes Konzept · keine Verbindung zu La Môme Plage',
+                'beschte': 'Konzeptprojekt · Kontaktdaten sind Platzhalter', 'vestier': 'Konzeptprojekt mit fiktiver Marke', 'aurene': 'Konzeptprojekt mit fiktiver Marke'}
+        if pid in SPEC:
+            M.text(im, (64, 1390), SPEC[pid], 24, 'semi', (130, 130, 140))
         sticker(im, 1440, 'Link-Sticker hierhin ↓', 'Live ansehen')
         save(im, 'projekte', i)
 

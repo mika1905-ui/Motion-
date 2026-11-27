@@ -192,15 +192,18 @@ Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: 3D-Flakon, Duftfinder,
 Wisch durch für mehr Screens 👉
 
 #onlineshop #webdesign #parfum #luxus #ecommerce #shopdesign #3dwebsite {TAGS_LOCAL}"""))
-POSTS.append(('05-la-mome-plage', project(5, 'lamome', 'RESTAURANT · CANNES', 'La Môme Plage', 'Strandrestaurant an der Croisette',
-    [('Golden Hour', 'Creme, Terrakotta, Gold – die Seite fühlt sich nach Abendsonne an.'), ('Ganze Karte online', 'Alle Gerichte mit Preisen, sortiert nach Kategorie.'), ('Reservierung · FR/EN', 'Tisch oder Transat anfragen, zweisprachig auf Knopfdruck.')]),
-f"""Neue Website für ein Strandrestaurant in Cannes 🌅
+POSTS.append(('05-la-mome-plage', project(5, 'lamome', 'KONZEPT · GASTRONOMIE', 'La Môme Plage', 'Website-Konzept für ein Strandrestaurant',
+    [('Golden Hour', 'Creme, Terrakotta, Gold – die Seite fühlt sich nach Abendsonne an.'), ('Ganze Karte online', 'Alle Gerichte mit Preisen, sortiert nach Kategorie.'), ('Reservierung · FR/EN', 'Tisch oder Transat anfragen, zweisprachig auf Knopfdruck.')],
+    spec='Unbeauftragtes Konzept · keine Verbindung zu La Môme Plage'),
+f"""Wie würde ich die Website eines Strandrestaurants in Cannes neu denken? 🌅
 
-Für La Môme Plage an der Croisette habe ich die Website komplett neu gestaltet: Golden-Hour-Look, ein Tag zum Durchwischen vom ersten Café bis zum Feuerwerk über der Bucht, die ganze Karte online und Reservierung auf Französisch und Englisch.
+Mein Konzept für La Môme Plage an der Croisette: Golden-Hour-Look, ein Tag zum Durchwischen vom ersten Café bis zum Feuerwerk über der Bucht, die ganze Karte online und Reservierung auf Französisch und Englisch.
+
+Unbeauftragtes Konzept – keine Verbindung zu La Môme Plage. Gemacht, um zu zeigen, was für Restaurants möglich ist.
 
 Wisch durch für mehr Screens 👉
 
-#restaurantwebsite #webdesign #gastronomie #cannes #cotedazur #frenchriviera #website {TAGS_LOCAL}"""))
+#restaurantwebsite #webdesign #gastronomie #cannes #cotedazur #konzept #website {TAGS_LOCAL}"""))
 chat = P['assistent']
 POSTS.append(('06-chatbot', [
     shot_slide('Dein Betrieb\nantwortet um\n3 Uhr nachts.', None, mobile=chat['mobile'], kicker='CHATBOT'),
@@ -228,13 +231,16 @@ Unbeauftragte Spec-Arbeit, keine Verbindung zu Red Bull. Gemacht, um zu zeigen, 
 Soll ich so etwas für dein Produkt bauen? Schreib mir 👇
 
 #3dwebsite #threejs #webdesign #produktdesign #creativecoding #specwork #webdevelopment #motiondesign {TAGS_LOCAL}"""))
-POSTS.append(('08-elektrotechnik-beschte', project(8, 'beschte', 'HANDWERK', 'Elektrotechnik Beschte', 'Website + Chatbot für den Meisterbetrieb',
-    [('24/7-Notdienst oben', 'Die wichtigste Nummer sofort sichtbar.'), ('9 Leistungen', 'Von Photovoltaik bis Wallbox – klar sortiert.'), ('Chatbot & Karriere', 'Anfragen auch nach Feierabend, Bewerber inklusive.')]),
-f"""Website für einen Elektro-Meisterbetrieb ⚡
+POSTS.append(('08-elektrotechnik-beschte', project(8, 'beschte', 'KONZEPT · HANDWERK', 'Elektrotechnik Beschte', 'Website-Konzept für einen Meisterbetrieb',
+    [('24/7-Notdienst oben', 'Die wichtigste Nummer sofort sichtbar.'), ('9 Leistungen', 'Von Photovoltaik bis Wallbox – klar sortiert.'), ('Chatbot & Karriere', 'Anfragen auch nach Feierabend, Bewerber inklusive.')],
+    spec='Konzeptprojekt · Kontaktdaten sind Platzhalter'),
+f"""So würde ich die Website eines Elektro-Meisterbetriebs bauen ⚡
 
 24/7-Notdienst ganz oben, neun Leistungen von Photovoltaik bis Wallbox, Karriere-Bereich und ein Chatbot, der Anfragen auch nach Feierabend annimmt.
 
 Handwerk braucht keine Spielerei – sondern eine Seite, die schnell lädt, gefunden wird und Anfragen bringt.
+
+Konzeptprojekt zur Demonstration.
 
 #handwerk #elektriker #website #webdesign #handwerker #meisterbetrieb #photovoltaik {TAGS_LOCAL}"""))
 POSTS.append(('09-vestier', project(9, 'vestier', 'IMMOBILIEN', 'VÉSTIER', 'Website für Luxus-Immobilien',
