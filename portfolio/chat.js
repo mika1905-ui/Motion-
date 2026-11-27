@@ -14,7 +14,6 @@ const L = (label, href) => ({ label, href });
 
 /* ───────── entities ───────── */
 const BSYN = {
-  automotive: ['auto', 'autohaus', 'kfz', 'fahrzeug', 'werkstatt', 'automotive', 'car'],
   tech: ['tech', 'elektronik', 'handy', 'smartphone', 'iphone', 'gadget', 'software', 'app'],
   food: ['food', 'getraenk', 'drink', 'lebensmittel', 'energy', 'cola', 'kaffee', 'baeckerei'],
   lifestyle: ['lifestyle', 'konsum', 'produkt', 'snus', 'pouch', 'kosmetikprodukt', 'marke'],
@@ -159,8 +158,8 @@ const INTENTS = [
   { id: 'work', keys: [['arbeiten', 3], ['projekte', 3], ['referenz', 3], ['portfolio', 3], ['beispiel', 3], ['was hast du gemacht', 4], ['kunden', 2], ['zeig mir', 2], ['showreel', 3]],
     answer: t => { const b = findBranche(t); if (b) return brancheAnswer(b);
       return { text: `Im Portfolio sind ${P.length} Arbeiten aus ${new Set(P.map(p => p.branche)).size} Branchen:<ul>${P.map(p => `<li><b>${esc(p.title)}</b> – ${esc(p.sub)}</li>`).join('')}</ul>Auf der Seite <b>Arbeiten</b> kannst du nach Branche filtern.`, actions: [L('Alle Arbeiten', 'arbeiten.html'), L('Nur Werbespots', 'arbeiten.html#spots'), L('Nur Webseiten', 'arbeiten.html#web')], chips: B.slice(0, 4).map(b => 'Arbeiten für ' + b.name) }; } },
-  { id: 'spec', keys: [['fuer bmw', 4], ['fuer ferrari', 4], ['fuer porsche', 4], ['fuer apple', 4], ['echte kunden', 4], ['offiziell', 3], ['beauftragt', 3], ['gearbeitet fuer', 4], ['spec', 3], ['fake', 3], ['echt', 1]],
-    answer: () => ({ text: `Ehrliche Antwort: Die gezeigten Marken-Spots (BMW, Ferrari, Porsche, iPhone) und Konzeptseiten sind <b>unbeauftragte Spec-Arbeiten</b> – sie zeigen, was möglich ist, ohne Verbindung zu den Marken. Die Fotos sind echt und frei lizenziert (siehe Bildnachweise). Die ersten Kundenprojekte erscheinen bald im Portfolio.`, actions: [L('Bildnachweise', 'bildnachweise.html')] }) },
+  { id: 'spec', keys: [['fuer apple', 4], ['fuer openai', 4], ['fuer anthropic', 4], ['echte kunden', 4], ['offiziell', 3], ['beauftragt', 3], ['gearbeitet fuer', 4], ['spec', 3], ['fake', 3], ['echt', 1]],
+    answer: () => ({ text: `Ehrliche Antwort: Die gezeigten Marken- und Branchen-Projekte sind <b>Konzepte bzw. unbeauftragte Spec-Arbeiten</b> – sie zeigen, was möglich ist, ohne Verbindung zu den Marken oder Betrieben. Die ersten Kundenprojekte erscheinen bald im Portfolio.`, actions: [L('Bildnachweise', 'bildnachweise.html')] }) },
   { id: 'aiq', keys: [['ki generiert', 4], ['mit ki', 3], ['kuenstliche intelligenz', 3], ['ai ', 2]],
     answer: () => ({ text: `Die Spots entstehen aus <b>echten Produktfotos</b>, die freigestellt, retuschiert und in einem virtuellen Studio inszeniert werden – keine erfundenen Fantasie-Produkte. Moderne Werkzeuge helfen beim Freistellen und Rendern, die Gestaltung macht ${esc(first)} selbst.` }) },
   { id: 'process', keys: [['ablauf', 4], ['wie laeuft', 4], ['schritte', 3], ['prozess', 3], ['vorgehen', 3], ['wie geht', 2], ['wie funktioniert', 2], ['wie arbeitest', 4]],
