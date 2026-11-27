@@ -3,10 +3,10 @@
 # gh-pages-Wurzel = Inhalt von portfolio/, plus CNAME und Weiterleitungen für alte Links (…/Motion-/portfolio/…, /kryo/).
 set -euo pipefail
 cd "$(dirname "$0")"
-W="$(mktemp -d)"
+W="${DEPLOY_DIR:-$(mktemp -d)}"
 git fetch -q origin gh-pages
 git worktree add -q "$W" origin/gh-pages --detach
-find "$W" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+( cd "$W" && git rm -rq --ignore-unmatch . )   # alten Stand aus dem Index nehmen, danach neu befüllen
 cp -r portfolio/. "$W/"
 echo "scrollwerk.de" > "$W/CNAME"
 touch "$W/.nojekyll"
