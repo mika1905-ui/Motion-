@@ -44,8 +44,8 @@ Websites & Werbespots, die verkaufen.
 👇 Kostenloses Erstgespräch
 ```
 
-**Link:** `https://mika1905-ui.github.io/Motion-/portfolio/`
-(Sobald du eine eigene Domain hast, z. B. `scrollwerk.de`, die hier eintragen – wirkt seriöser.)
+**Link:** `https://scrollwerk.de`
+
 
 **Kontakt-Buttons:** E-Mail + „Termin buchen“ (Cal.com-Link, sobald vorhanden). Adresse nur anzeigen, wenn du Kunden vor Ort empfängst.
 
@@ -55,14 +55,14 @@ Websites & Werbespots, die verkaufen.
 |---|---|---|---|
 | Projekte | projekte.png | `projekte/` – VÉSTIER, Beschte, La Môme, AURÈNE, Red Bull | jeweils Live-Seite des Projekts |
 | Spots | spots.png | `spots/` – 3 Videos (Scrollwerk, Claude, GPT) · neue Branchen-Spots folgen | – |
-| Preise | preise.png | `preise/` – Preisliste + Branchen-Pakete | Story 2 → `…/portfolio/pakete.html` |
-| Ablauf | ablauf.png | `ablauf/` – 4 Schritte | → `…/portfolio/kontakt.html#termin` |
+| Preise | preise.png | `preise/` – Preisliste + Branchen-Pakete | Story 2 → `scrollwerk.de/pakete.html` |
+| Ablauf | ablauf.png | `ablauf/` – 4 Schritte | → `scrollwerk.de/kontakt.html#termin` |
 | Kunden | kunden.png | `kunden/` – 5 Kundenstimmen | – |
 | Chatbot | chatbot.png | `chatbot/` – Chatbot + „Frag meinen Assistenten“ | Story 2 → Startseite (Chat unten rechts) |
-| Über mich | ueber-mich.png | `ueber-mich/` – Foto + Warum | Story 2 → `…/portfolio/kontakt.html#termin` |
-| Karriere | karriere.png | `karriere/` – 3 Stellen + Bewerbung | Story 5 → `…/portfolio/karriere.html` |
+| Über mich | ueber-mich.png | `ueber-mich/` – Foto + Warum | Story 2 → `scrollwerk.de/kontakt.html#termin` |
+| Karriere | karriere.png | `karriere/` – 3 Stellen + Bewerbung | Story 5 → `scrollwerk.de/karriere.html` |
 
-`…` = `https://mika1905-ui.github.io/Motion-` (später deine Domain).
+Alle Links laufen über deine Domain `scrollwerk.de`.
 
 ---
 
@@ -174,7 +174,7 @@ Wisch durch für mehr Screens 👉
 ## Highlight „Karriere“
 
 1. Die 5 Bilder aus `stories-karriere/` nacheinander als Story posten.
-2. Auf **Story 5** einen **Link-Sticker** in den markierten Rahmen setzen: Link zur Karriere-Seite (`…/portfolio/karriere.html`), Sticker-Text „Jetzt bewerben“.
+2. Auf **Story 5** einen **Link-Sticker** in den markierten Rahmen setzen: Link zur Karriere-Seite (`scrollwerk.de/karriere.html`), Sticker-Text „Jetzt bewerben“.
 3. Optional auf Story 1 eine **Umfrage** („Kennst du jemanden?“ – Ja / Ich bin's) für mehr Reichweite.
 4. Alle 5 Stories als Highlight **„Karriere“** speichern, Cover: `highlights/karriere.png`.
 5. Neue oder geänderte Stellen? In `portfolio/data.js` (JOBS) ändern, `python3 make_karriere.py` ausführen – Website und Stories sind wieder gleich.

@@ -265,7 +265,7 @@ def preview(profile_img, posts, covers):
     save(im.convert('RGBA'), 'vorschau/profil-vorschau.png')
 
 BIO = '🎬 Werbespots · 💻 Websites · 🤖 Chatbots\n📍 Bielefeld, OWL & remote\n💸 Websites ab 690 € · Antwort in 24 h\n👇 Kostenloses Erstgespräch'
-LINK_LABEL = 'mika1905-ui.github.io/Motion-/portfolio'
+LINK_LABEL = 'scrollwerk.de'
 
 if __name__ == '__main__':
     pf = profile()
