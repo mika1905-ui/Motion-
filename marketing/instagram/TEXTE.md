@@ -54,7 +54,7 @@ Websites & Werbespots, die verkaufen.
 | Highlight | Cover | Stories (Ordner `stories/…`) | Link-Sticker |
 |---|---|---|---|
 | Projekte | projekte.png | `projekte/` – VÉSTIER, Beschte, La Môme, AURÈNE, Red Bull | jeweils Live-Seite des Projekts |
-| Spots | spots.png | `spots/` – 7 Videos (Scrollwerk, BMW, iPhone, Ferrari, Porsche, Claude, GPT) | – |
+| Spots | spots.png | `spots/` – 3 Videos (Scrollwerk, Claude, GPT) · neue Branchen-Spots folgen | – |
 | Preise | preise.png | `preise/` – Preisliste + Branchen-Pakete | Story 2 → `…/portfolio/pakete.html` |
 | Ablauf | ablauf.png | `ablauf/` – 4 Schritte | → `…/portfolio/kontakt.html#termin` |
 | Kunden | kunden.png | `kunden/` – 5 Kundenstimmen | – |
@@ -166,7 +166,7 @@ Wisch durch für mehr Screens 👉
 ## 5. Rechtliches (wichtig in Deutschland)
 
 - **Impressum** muss vom Profil aus mit 2 Klicks erreichbar sein → im Link-Ziel (Portfolio-Footer) ist das Impressum verlinkt. ✅ Es braucht aber noch deine **echten Daten** (Name, Anschrift, E-Mail).
-- Spec-Arbeiten mit echten Marken (Red Bull, BMW …) immer als solche kennzeichnen, Marken nicht markieren, keine Werbung *für* die Marke behaupten.
+- Spec-Arbeiten mit echten Marken (Red Bull, Claude, GPT …) immer als solche kennzeichnen, Marken nicht markieren, keine Werbung *für* die Marke behaupten.
 - Kundenbewertungen nur mit Einverständnis und echt.
 - Musik: Nur Sounds aus der App-Bibliothek oder den eigenen Sound aus dem Spot verwenden (der ist selbst erzeugt und lizenzfrei).
 

@@ -67,7 +67,7 @@ def projekte(D):
 def spots(D):
     P = {p['id']: p for p in D['P']}
     d = os.path.join(OUT, 'spots'); os.makedirs(d, exist_ok=True)
-    order = ['scrollwerk', 'bmw', 'iphone', 'ferrari', 'porsche', 'claude', 'gpt']
+    order = ['scrollwerk', 'claude', 'gpt']
     for i, pid in enumerate(order, 1):
         p = P[pid]; src = os.path.join(M.ROOT, 'portfolio', p['video']); dst = os.path.join(d, f'story-{i}-{pid}.mp4')
         if not p.get('wide'):
