@@ -95,7 +95,7 @@ def preise(D):
             (PR['chatbots']['items'][2]['name'], PR['chatbots']['items'][2]['price'], ''), (PR['social']['items'][0]['name'], PR['social']['items'][0]['price'], ' / Mon.')]
     im = M.canvas(W, H, (0.5, 0.25), ga=80); head(im, 1, 2)
     M.pill(im, 'PREISE', 64, 400)
-    M.text(im, (64, 490), 'Faire Preise.\nOhne Kleingedrucktes.', 76, 'black', spacing=-2)
+    M.text(im, (64, 490), 'Preise, die du\nvorher kennst.', 76, 'black', spacing=-2)
     d = ImageDraw.Draw(im)
     for k, (a, p, u) in enumerate(rows):
         y = 720 + k * 96
@@ -124,7 +124,7 @@ def preise(D):
 def ablauf(D):
     im = M.canvas(W, H, (0.2, 0.75), gc=(255, 107, 44), ga=55); head(im, 1, 1)
     M.pill(im, 'SO LÄUFT’S', 64, 400)
-    M.text(im, (64, 490), 'Von der Idee\nzum Launch.', 100, 'black', spacing=-4)
+    M.text(im, (64, 490), 'In vier Schritten\nonline.', 100, 'black', spacing=-4)
     steps = [('01', 'Erstgespräch', '15–30 Minuten, kostenlos'), ('02', 'Festes Angebot', 'schriftlich, ohne Überraschungen'),
              ('03', 'Umsetzung', 'mit Zwischenständen zum Anklicken'), ('04', 'Launch', 'und danach bin ich weiter da')]
     d = ImageDraw.Draw(im)
@@ -194,8 +194,8 @@ def ueber(D):
     save(im, 'ueber-mich', 1)
     im = M.canvas(W, H, (0.3, 0.7), gc=(255, 107, 44), ga=50); head(im, 2, 2)
     M.pill(im, 'WARUM', 64, 400)
-    M.text(im, (64, 490), 'Gute Betriebe\nverdienen einen\nguten Auftritt.', 88, 'black', spacing=-4)
-    bullets(im, ['Ein Ansprechpartner – von der Idee bis zum Launch', 'Antwort auf jede Anfrage in 24 Stunden', 'Festes Angebot vor dem Start, keine Überraschungen',
+    M.text(im, (64, 490), 'Gute Arbeit\nverdient\nAufmerksamkeit.', 88, 'black', spacing=-4)
+    bullets(im, ['Du schreibst direkt mit dem, der baut', 'Antwort auf jede Anfrage in 24 Stunden', 'Festes Angebot vor dem Start, keine Überraschungen',
                  'Aus Bielefeld – vor Ort in OWL und remote'], 64, 860, W - 128, 40, 30)
     sticker(im, 1430, 'Link-Sticker hierhin ↓', 'Kostenloses Erstgespräch')
     save(im, 'ueber-mich', 2)

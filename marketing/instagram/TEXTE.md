@@ -77,7 +77,7 @@ Hi, ich bin Mika 👋
 
 20, BWL-Student an der FHM Bielefeld – und ich baue Websites, Werbespots und Chatbots für Betriebe, die online endlich so gut aussehen wollen, wie sie wirklich sind.
 
-Keine Agentur mit zwölf Ansprechpartnern. Einer, der zuhört, schnell antwortet und faire Festpreise macht.
+Bei mir schreibst du direkt mit dem, der dein Projekt baut – mit fester Preisabsprache und Antwort innerhalb von 24 Stunden.
 
 Hier zeige ich dir ab jetzt meine Projekte, Tipps für deinen Auftritt und wie viel eine gute Website wirklich kostet.
 
@@ -90,7 +90,7 @@ Hier zeige ich dir ab jetzt meine Projekte, Tipps für deinen Auftritt und wie v
 ```
 Was kostet eine Website? 💸
 
-Hier sind meine Startpreise – ohne Kleingedrucktes:
+Hier siehst du, wo meine Preise starten:
 • Social-Spot ab 249 €
 • Onepager ab 690 €
 • Website (bis 5 Seiten) ab 1.290 €

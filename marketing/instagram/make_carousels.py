@@ -132,17 +132,17 @@ intro = M.canvas(W, H, (0.7, 0.35), gc=M.VIOLET, ga=90)
 me = Image.open(os.path.join(M.IMG, 'team', 'mika.png')).convert('RGBA'); me = me.resize((int(760 * me.width / me.height), 760), Image.LANCZOS)
 intro.alpha_composite(me, (W - me.width + 40, H - me.height - 150)); M.pill(intro, 'NEU HIER', 64, 70)
 M.text(intro, (64, 160), 'Hi, ich bin\nMika.', 120, 'black', spacing=-6)
-M.text(intro, (64, 470), 'Ich baue Webseiten,\nWerbespots und Chatbots\nfür Betriebe, die nicht\nim Feed untergehen.', 40, 'semi', (210, 210, 214), spacing=10)
+M.text(intro, (64, 470), 'Ich baue Websites,\nWerbeclips und Chatbots\nfür Betriebe, die mehr\ndraufhaben, als man sieht.', 40, 'semi', (210, 210, 214), spacing=10)
 M.text(intro, (64, 800), 'Bielefeld · OWL · remote', 32, 'bold', LV); M.footer(intro)
 POSTS.append(('01-hi-ich-bin-mika', [intro,
-    text_slide('WAS ICH MACHE', 'Alles aus\neiner Hand.', [('Web', 'Websites, Online-Shops, 3D-Seiten'), ('Video & Motion', 'Werbespots, Erklär- und Produktvideos'), ('Marke & Social', 'Logo, Branding, Social-Media-Betreuung'), ('Tools', 'Chatbots, digitale Speisekarte, Betreuung')]),
-    text_slide('WARUM', 'Gute Betriebe\nverdienen mehr.', [('Gesehen werden', 'Auftritte, die im Feed und bei Google auffallen.'), ('Mehr Anfragen', 'Klare Wege zur Anfrage – auch nachts per Chatbot.'), ('Faire Festpreise', 'Bezahlbar auch für kleine Betriebe.')]),
+    text_slide('WAS ICH MACHE', 'Vier Bereiche,\nein Plan.', [('Web', 'Websites, Online-Shops, 3D-Seiten'), ('Video & Motion', 'Werbespots, Erklär- und Produktvideos'), ('Marke & Social', 'Logo, Branding, Social-Media-Betreuung'), ('Tools', 'Chatbots, digitale Speisekarte, Betreuung')]),
+    text_slide('WARUM', 'Gute Arbeit\nverdient Aufmerksamkeit.', [('Auffallen', 'Bei Google und auf Instagram so wirken, wie du wirklich bist.'), ('Anfragen bekommen', 'Der Weg zu dir ist nie weit – auch nachts per Chat.'), ('Klare Preise', 'Der Preis steht fest, bevor es losgeht.')]),
     cta('Lass uns\nkennenlernen.', 'BWL-Student an der FHM Bielefeld · Gründer von Scrollwerk.')],
 f"""Hi, ich bin Mika 👋
 
 20, BWL-Student an der FHM Bielefeld – und Gründer von Scrollwerk. Ich baue Websites, Werbespots, Logos und Chatbots für Betriebe, die online endlich so gut aussehen wollen, wie sie wirklich sind.
 
-Keine Agentur mit zwölf Ansprechpartnern. Einer, der zuhört, schnell antwortet und faire Festpreise macht.
+Bei mir schreibst du direkt mit dem, der dein Projekt baut – mit fester Preisabsprache und Antwort innerhalb von 24 Stunden.
 
 👉 Wisch durch und folge, wenn du ein Unternehmen hast oder gründen willst.
 
@@ -158,7 +158,7 @@ POSTS.append(('02-preise', [
     cta('Was kostet\ndein Projekt?', 'Schreib „PREIS“ in die Kommentare – ich sag’s dir.')],
 f"""Was kostet eine Website – oder ein Logo, ein Werbespot, ein Chatbot? 💸
 
-Hier sind alle meine Startpreise, ohne Kleingedrucktes. Wisch durch 👉
+Hier siehst du, wo meine Preise starten – für alle vier Bereiche. Wisch durch 👉
 
 Nach einem kostenlosen Erstgespräch bekommst du ein festes Angebot. Kein Stundenzettel, keine Überraschung.
 
@@ -168,8 +168,8 @@ Nach einem kostenlosen Erstgespräch bekommst du ein festes Angebot. Kein Stunde
 
 # 03 – Ablauf
 POSTS.append(('03-ablauf', [
-    text_slide('SO LÄUFT’S', 'Von der Idee\nzum Launch.', [('Erstgespräch', '15–30 Minuten, kostenlos'), ('Festes Angebot', 'schriftlich, ohne Überraschungen'), ('Umsetzung', 'mit Zwischenständen zum Anklicken'), ('Launch', 'und danach bin ich weiter da')], numbered=True),
-    text_slide('VERSPRECHEN', 'Darauf kannst\ndu dich verlassen.', [('Antwort in 24 h', 'Auf jede Anfrage.'), ('Ein Ansprechpartner', 'Von der Idee bis zum Launch.'), ('2 Korrekturrunden', 'Bei jedem Projekt inklusive.')]),
+    text_slide('SO LÄUFT’S', 'In vier Schritten\nonline.', [('Erstgespräch', '15–30 Minuten, kostenlos'), ('Festes Angebot', 'schriftlich, ohne Überraschungen'), ('Umsetzung', 'mit Zwischenständen zum Anklicken'), ('Launch', 'und danach bin ich weiter da')], numbered=True),
+    text_slide('VERSPRECHEN', 'Darauf kannst\ndu dich verlassen.', [('Antwort in 24 h', 'Auf jede Anfrage.'), ('Direkter Draht', 'Du schreibst mit dem, der baut.'), ('2 Korrekturrunden', 'Bei jedem Projekt inklusive.')]),
     cta()],
 f"""So läuft ein Projekt bei mir ab 👇
 

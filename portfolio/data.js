@@ -79,27 +79,27 @@ window.PROJECTS = [
 
 window.PRICES = {
   spots: { label: 'Video & Spots', items: [
-    { name: 'Social Spot', price: 249, unit: '', text: 'Ein Spot für TikTok, Reels oder Ads – Animation, Texte und eigener Sound.', list: ['10–20 Sekunden', '9:16', '2 Korrekturrunden'] },
-    { name: 'Produkt-Spot', price: 449, unit: '', badge: 'Beliebt', text: 'Dein Produkt im Studio-Look: freigestellt, inszeniert, mit Kamerafahrt.', list: ['Bis 20 Sekunden', '9:16 + 16:9', 'Freisteller & Retusche', '2 Korrekturrunden'] },
+    { name: 'Social Spot', price: 249, unit: '', text: 'Ein kurzer Clip für TikTok, Reels oder Anzeigen – mit Hingucker am Anfang, Text und eigenem Sound.', list: ['10–20 Sekunden', '9:16', '2 Korrekturrunden'] },
+    { name: 'Produkt-Spot', price: 449, unit: '', badge: 'Beliebt', text: 'Dein Produkt groß in Szene gesetzt: freigestellt, gut ausgeleuchtet, mit Kamerafahrt.', list: ['Bis 20 Sekunden', '9:16 + 16:9', 'Freisteller & Retusche', '2 Korrekturrunden'] },
     { name: 'Erklärvideo', price: 690, unit: '', text: 'Animiertes Video, das dein Angebot in 60 Sekunden verständlich macht – für Website, Social Media und Präsentationen.', list: ['Bis 60 Sekunden', 'Skript & Storyboard', 'Animation & Sound', 'Sprecher optional'] },
     { name: 'Produktvideo', price: 890, unit: '', text: 'Dein Produkt in 3D oder im Studio-Look: drehen, zoomen, Details zeigen – für Shop, Ads und Messe.', list: ['20–40 Sekunden', '3D oder Foto-Studio', 'Quer- und Hochformat', '2 Korrekturrunden'] },
-    { name: 'Reel-Abo', price: 690, unit: '/ Monat', text: 'Jeden Monat vier frische Spots im gleichen Look – einer pro Woche. Ideal für Gastro, Clubs und lokale Betriebe.', list: ['4 Spots pro Monat', 'Planung inklusive', 'Monatlich kündbar'] },
-    { name: 'Kampagne', price: 990, unit: '', text: 'Fünf Spots aus einem Guss für einen Launch oder eine Aktion.', list: ['5 Spots', 'Alle Formate', 'Untertitel', 'Thumbnail-Set'] },
+    { name: 'Reel-Abo', price: 690, unit: '/ Monat', text: 'Vier neue Clips pro Monat, einer pro Woche, alle im gleichen Stil. Passt gut zu Gastro, Clubs und lokalen Läden.', list: ['4 Spots pro Monat', 'Planung inklusive', 'Monatlich kündbar'] },
+    { name: 'Kampagne', price: 990, unit: '', text: 'Fünf zusammengehörige Clips für eine Eröffnung, einen Launch oder eine Aktion.', list: ['5 Spots', 'Alle Formate', 'Untertitel', 'Thumbnail-Set'] },
   ]},
   web: { label: 'Webseiten', items: [
-    { name: 'Onepager', price: 690, unit: '', text: 'Eine moderne Seite mit allem Wichtigen – ideal für kleine Betriebe und Selbstständige.', list: ['1 Seite, mehrere Bereiche', 'Kontaktformular', 'Mobil optimiert', 'Hosting-Setup'] },
-    { name: 'Website', price: 1290, unit: '', badge: 'Beliebt', text: 'Klassische Unternehmens-Website mit mehreren Unterseiten – schnell, modern, ohne Baukasten.', list: ['Bis 5 Seiten', 'Kontaktformular', 'SEO-Basics', 'Impressum & Datenschutz eingebunden'] },
-    { name: '3D-Website', price: 1990, unit: '', text: 'Produkt- oder Markenseite mit echter 3D-Szene und Scroll-Animation – für den Wow-Effekt.', list: ['Bis 5 Bereiche', '3D-Szene', 'Kontaktformular', 'SEO-Basics'] },
+    { name: 'Onepager', price: 690, unit: '', text: 'Eine einzige, gut aufgebaute Seite mit allem, was Kunden wissen müssen – perfekt für den Start.', list: ['1 Seite, mehrere Bereiche', 'Kontaktformular', 'Mobil optimiert', 'Hosting-Setup'] },
+    { name: 'Website', price: 1290, unit: '', badge: 'Beliebt', text: 'Firmen-Website mit mehreren Unterseiten, individuell programmiert und schnell geladen.', list: ['Bis 5 Seiten', 'Kontaktformular', 'SEO-Basics', 'Impressum & Datenschutz eingebunden'] },
+    { name: '3D-Website', price: 1990, unit: '', text: 'Markenseite mit 3D-Szene, die sich beim Scrollen bewegt – für Produkte, die auffallen sollen.', list: ['Bis 5 Bereiche', '3D-Szene', 'Kontaktformular', 'SEO-Basics'] },
     { name: 'Online-Shop', price: 2490, unit: '', text: 'Shop mit sicherer Zahlung (Karte, PayPal, Apple Pay) über Stripe oder Shopify.', list: ['Produktseiten', 'Warenkorb & Checkout', 'Rechtstexte-Einbindung', 'Einweisung'] },
   ]},
   marke: { label: 'Logo & Branding', items: [
     { name: 'Logo', price: 290, unit: '', text: 'Ein eigenständiges Logo, das klein und groß funktioniert – auf Schild, Website und Instagram.', list: ['3 Entwürfe', '2 Korrekturrunden', 'Hell- & Dunkel-Version', 'SVG, PNG, PDF'] },
-    { name: 'Branding-Paket', price: 690, unit: '', badge: 'Beliebt', text: 'Der komplette Look: Logo, Farben, Schriften und Vorlagen – damit alles nach dir aussieht.', list: ['Logo + Bildzeichen', 'Farben & Schriften', 'Visitenkarte & Briefpapier', 'Brand-Guide als PDF'] },
+    { name: 'Branding-Paket', price: 690, unit: '', badge: 'Beliebt', text: 'Logo, Farben, Schriften und Vorlagen als Gesamtpaket – für einen einheitlichen Auftritt.', list: ['Logo + Bildzeichen', 'Farben & Schriften', 'Visitenkarte & Briefpapier', 'Brand-Guide als PDF'] },
     { name: 'Social-Media-Kit', price: 190, unit: '', text: 'Profilbild, Highlight-Cover und Post-Vorlagen im eigenen Look – startklar für Instagram & TikTok.', list: ['Profilbild & Bio-Text', '7 Highlight-Cover', '9 Post-Vorlagen', 'Reel-Cover'] },
   ]},
   social: { label: 'Social Media', items: [
-    { name: 'Social Starter', price: 390, unit: '/ Monat', text: 'Regelmäßig sichtbar, ohne selbst zu posten: Beiträge und Reels, geplant und veröffentlicht.', list: ['8 Beiträge / Monat', '2 Reels / Monat', 'Redaktionsplan', 'Texte & Hashtags'] },
-    { name: 'Social Pro', price: 790, unit: '/ Monat', badge: 'Empfohlen', text: 'Volle Betreuung für Instagram & TikTok – mit Stories, Community und Auswertung.', list: ['12 Beiträge / Monat', '4 Reels / Monat', 'Stories & Kommentare', 'Monatliche Auswertung'] },
+    { name: 'Social Starter', price: 390, unit: '/ Monat', text: 'Feste Beiträge und Reels jeden Monat – ich plane, gestalte und poste, du gibst frei.', list: ['8 Beiträge / Monat', '2 Reels / Monat', 'Redaktionsplan', 'Texte & Hashtags'] },
+    { name: 'Social Pro', price: 790, unit: '/ Monat', badge: 'Empfohlen', text: 'Rundum-Betreuung für Instagram und TikTok, inklusive Stories, Antworten auf Kommentare und Auswertung.', list: ['12 Beiträge / Monat', '4 Reels / Monat', 'Stories & Kommentare', 'Monatliche Auswertung'] },
     { name: 'Profil-Setup', price: 149, unit: '', text: 'Einmalig: Profil einrichten oder aufräumen – Bio, Highlights, Link und Kontakt-Buttons.', list: ['Profil & Bio', 'Highlights', 'Link & Buttons', 'Posting-Plan für 2 Wochen'] },
   ]},
   chatbots: { label: 'Chatbots & Tools', items: [
@@ -111,12 +111,12 @@ window.PRICES = {
   pakete: { label: 'Pakete', items: [
     { name: 'Starter', price: 890, unit: '', text: 'Für den Start: Onepager und ein passender Spot.', list: ['Onepager', '1 Social Spot', 'Einheitlicher Look'] },
     { name: 'Business', price: 1990, unit: '', badge: 'Empfohlen', text: 'Website, Chatbot und drei Spots – der komplette Auftritt für lokale Betriebe.', list: ['Website (bis 5 Seiten)', 'FAQ-Chatbot', '3 Social Spots', 'Alle Social-Formate'] },
-    { name: 'Launch', price: 3490, unit: '', text: 'Der große Auftritt: 3D-Website oder Shop, fünf Spots und drei Monate Betreuung.', list: ['3D-Website oder Shop', '5 Spots', 'FAQ-Chatbot', '3 Monate Betreuung Plus'] },
+    { name: 'Launch', price: 3490, unit: '', text: 'Für einen großen Start: 3D-Website oder Shop, fünf Clips und drei Monate Betreuung.', list: ['3D-Website oder Shop', '5 Spots', 'FAQ-Chatbot', '3 Monate Betreuung Plus'] },
   ]},
   betreuung: { label: 'Betreuung', items: [
     { name: 'Basic', price: 29, unit: '/ Monat', text: 'Deine Seite bleibt sicher, schnell und erreichbar.', list: ['Hosting & Domain-Verwaltung', 'Updates & Backups', 'Erreichbarkeits-Check'] },
     { name: 'Plus', price: 69, unit: '/ Monat', badge: 'Beliebt', text: 'Wie Basic – plus kleine Änderungen jeden Monat.', list: ['Alles aus Basic', '1 Stunde Änderungen', 'Chatbot-Pflege inklusive'] },
-    { name: 'Content', price: 249, unit: '/ Monat', text: 'Website-Betreuung und ein frischer Spot pro Monat.', list: ['Alles aus Plus', '1 Social Spot / Monat', 'Priorisierte Antwort'] },
+    { name: 'Content', price: 249, unit: '/ Monat', text: 'Betreuung deiner Website plus ein neuer Clip pro Monat.', list: ['Alles aus Plus', '1 Social Spot / Monat', 'Priorisierte Antwort'] },
   ]},
 };
 /* Katalog zum Dazunehmen – mit „+“ landet ein Punkt in der Anfrage. */
@@ -132,7 +132,7 @@ window.CATALOG = [
     { name: 'Terminbuchung einbinden', price: '79 €', text: 'Kunden buchen direkt freie Termine auf deiner Seite.', why: 'Weniger Hin-und-her per Telefon, mehr Termine auch abends und am Wochenende.' },
     { name: 'WhatsApp-Button', price: '29 €', text: 'Ein Tipp, und Kunden schreiben dir direkt auf WhatsApp.', why: 'Für viele Kunden ist WhatsApp die bequemste Art, Kontakt aufzunehmen.' },
     { name: 'Google-Unternehmensprofil', price: '99 €', text: 'Einrichten oder überarbeiten, mit Fotos und Öffnungszeiten.', why: 'Bei „in der Nähe“-Suchen ist das Profil oft wichtiger als die Website.' },
-    { name: 'SEO-Grundpaket', price: 'ab 199 €', text: 'Titel, Beschreibungen, Struktur und Ladezeit optimiert.', why: 'Eine schöne Seite, die keiner findet, verkauft nichts.' },
+    { name: 'SEO-Grundpaket', price: 'ab 199 €', text: 'Titel, Beschreibungen, Struktur und Ladezeit optimiert.', why: 'Damit deine Seite bei Google auch auftaucht, wenn jemand nach dir sucht.' },
     { name: 'Barrierefreiheits-Check', price: 'ab 249 €', text: 'Kontraste, Tastaturbedienung, Alternativtexte geprüft und verbessert.', why: 'Für viele Online-Shops gilt seit Juni 2025 das Barrierefreiheitsstärkungsgesetz.' },
     { name: 'Mehrsprachigkeit', price: 'ab 290 €', text: 'Deine Seite zusätzlich auf Englisch oder einer weiteren Sprache.', why: 'Touristen, internationale Kunden und Fachkräfte erreichen.' },
     { name: 'Rechtstexte einbinden', price: '49 €', text: 'Impressum, Datenschutz & AGB von einem Rechtstexte-Anbieter, sauber eingebunden.', why: 'Fehlende Pflichtangaben gehören zu den häufigsten Abmahngründen.' },
@@ -141,7 +141,7 @@ window.CATALOG = [
     { name: 'Express in 48 Stunden', price: '+ 30 %', text: 'Dein Projekt rückt in der Planung nach vorne.', why: 'Für Aktionen, Events und kurzfristige Launches.' },
     { name: 'Zusätzliche Korrekturrunde', price: '49 €', text: 'Eine weitere Feedbackschleife nach den inklusiven Runden.', why: 'Wenn mehrere Leute mitentscheiden.' },
     { name: 'Zusätzliche Arbeit', price: '65 € / Std.', text: 'Alles außerhalb des Angebots – fair nach Aufwand abgerechnet.', why: 'Transparent statt Pauschale: Du zahlst nur, was wirklich anfällt.' },
-    { name: 'Texte & Copywriting', price: 'ab 99 €', text: 'Headlines und Texte, die verkaufen – statt Füllwörtern.', why: 'Gute Gestaltung braucht gute Worte.' },
+    { name: 'Texte & Copywriting', price: 'ab 99 €', text: 'Überschriften und Texte, die klar sagen, was du anbietest.', why: 'Besucher lesen nur kurz – jedes Wort muss sitzen.' },
   ]},
 ];
 
@@ -169,7 +169,7 @@ window.JOBS = [
 
 /* Team. Foto: Datei in img/team/ ablegen und Pfad eintragen. */
 window.TEAM = [
-  { name: 'Mika Wittenborn', role: 'Gründer · Konzept, Motion & Web', photo: 'img/team/mika.png', text: 'BWL-Student an der FHM Bielefeld. Baut Werbespots, Webseiten und Chatbots, die man nicht wegscrollt – und kümmert sich persönlich um jedes Projekt.' },
+  { name: 'Mika Wittenborn', role: 'Gründer · Konzept, Motion & Web', photo: 'img/team/mika.png', text: 'BWL-Student an der FHM Bielefeld und Gründer von Scrollwerk. Plant, gestaltet und baut jedes Projekt selbst – vom ersten Gespräch bis zum Start.' },
 ];
 
 /* Kundenstimmen, die auf der Website erscheinen.
@@ -200,13 +200,13 @@ window.FAQ = [
   { cat: 'Chatbots', q: 'Was ist der Unterschied zwischen FAQ- und KI-Chatbot?', a: 'Der FAQ-Chatbot (ab 390 €) antwortet mit festgelegten Antworten und hat keine laufenden Kosten. Der KI-Chatbot (ab 890 €) formuliert frei auf Basis deiner Inhalte; dafür fallen kleine KI-Kosten je nach Nutzung an, meist wenige Euro im Monat.' },
   { cat: 'Chatbots', q: 'Ist ein Chatbot datenschutzkonform?', a: 'Der FAQ-Chatbot läuft komplett im Browser und sendet keine Daten nach außen. Beim KI-Chatbot gibt es einen Datenschutz-Hinweis und einen Anbieter mit Auftragsverarbeitungsvertrag.' },
   { cat: 'Preise & Zahlung', q: 'Wie läuft die Bezahlung?', a: '50 % bei Auftrag, 50 % bei Abnahme. Abos und Betreuung monatlich im Voraus.' },
-  { cat: 'Preise & Zahlung', q: 'Sind die Preise Festpreise?', a: 'Die genannten Preise sind Startpreise und orientieren sich an marktüblichen Freelancer-Preisen in Deutschland. Nach dem Erstgespräch bekommst du ein festes Angebot – ohne versteckte Kosten.' },
-  { cat: 'Preise & Zahlung', q: 'Warum bist du günstiger als eine Agentur?', a: 'Kein Büro, kein Vertriebsteam, kein Projektmanager dazwischen – du arbeitest direkt mit mir. Agenturen liegen für vergleichbare Leistungen oft beim Doppelten.' },
+  { cat: 'Preise & Zahlung', q: 'Sind die Preise Festpreise?', a: 'Die Preise auf der Seite sind Startpreise. Nach dem Gespräch bekommst du einen festen Preis für genau dein Projekt – und der ändert sich nicht, solange der Umfang gleich bleibt.' },
+  { cat: 'Preise & Zahlung', q: 'Warum bist du günstiger als eine Agentur?', a: 'Ich habe keine Büromiete und kein großes Team, das mitbezahlt werden muss. Du arbeitest direkt mit mir – das hält die Kosten niedrig. Agenturen verlangen für Vergleichbares oft deutlich mehr.' },
   { cat: 'Rechtliches', q: 'Wem gehören die Rechte am Ende?', a: 'Nach vollständiger Bezahlung darfst du Spots und Website zeitlich unbegrenzt für deine Marke nutzen. Musik und Bilder sind lizenziert oder selbst erstellt.' },
   { cat: 'Rechtliches', q: 'Schreibst du auch Impressum und Datenschutzerklärung?', a: 'Nein, Rechtstexte schreibe ich nicht. Ich binde aber Texte von Anbietern wie eRecht24 oder IT-Recht-Kanzlei sauber ein (49 €).' },
   { cat: 'Branding & Social Media', q: 'Was bekomme ich beim Logo genau?', a: 'Drei Entwürfe, zwei Korrekturrunden und am Ende alle Dateien: SVG, PNG und PDF, jeweils in Hell- und Dunkel-Version – fertig für Schild, Website, Instagram und Druck. Die Nutzungsrechte gehen vollständig an dich.' },
   { cat: 'Branding & Social Media', q: 'Was ist der Unterschied zwischen Logo und Branding-Paket?', a: 'Das Logo ist das Zeichen. Das Branding-Paket legt zusätzlich Farben, Schriften, Visitenkarte, Briefpapier und Social-Media-Vorlagen fest und fasst alles in einem Brand-Guide zusammen – damit dein Auftritt überall gleich aussieht.' },
-  { cat: 'Branding & Social Media', q: 'Postest du auch für mich?', a: 'Ja. Bei der Social-Media-Betreuung plane, gestalte und veröffentliche ich Beiträge und Reels für dich – inklusive Texten und Hashtags. Du gibst nur kurz frei. Monatlich kündbar.' },
+  { cat: 'Branding & Social Media', q: 'Postest du auch für mich?', a: 'Ja. Ich plane die Beiträge, gestalte sie, schreibe die Texte und veröffentliche sie. Du siehst vorher alles und gibst frei. Monatlich kündbar.' },
   { cat: 'Branding & Social Media', q: 'Wie funktioniert die digitale Speisekarte?', a: 'Du bekommst eine Speisekarte fürs Handy und druckfertige QR-Aufsteller für die Tische. Gäste scannen und sehen die Karte – mit Suche, Vegan-Filter, Allergenen und auf Wunsch auf Englisch. Preise ändern sich ohne Neudruck.' },
   { cat: 'Werbespots', q: 'Was ist ein Erklärvideo?', a: 'Ein kurzes animiertes Video (meist bis 60 Sekunden), das dein Angebot einfach erklärt – ideal für die Startseite, Social Media oder Präsentationen. Skript, Storyboard, Animation und Sound kommen von mir, ein Sprecher ist optional.' },
 ];

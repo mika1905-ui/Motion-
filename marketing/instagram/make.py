@@ -173,7 +173,7 @@ def post_intro():
     im.alpha_composite(me, (W - me.width + 40, H - me.height - 150))
     pill(im, 'NEU HIER', 64, 70)
     text(im, (64, 160), 'Hi, ich bin\nMika.', 120, 'black', spacing=-6)
-    text(im, (64, 470), 'Ich baue Webseiten,\nWerbespots und Chatbots\nfür Betriebe, die nicht\nim Feed untergehen.', 40, 'semi', (210, 210, 214), spacing=10)
+    text(im, (64, 470), 'Ich baue Websites,\nWerbeclips und Chatbots\nfür Betriebe, die mehr\ndraufhaben, als man sieht.', 40, 'semi', (210, 210, 214), spacing=10)
     text(im, (64, 800), 'Bielefeld · OWL · remote', 32, 'bold', LIME)
     footer(im)
     save(im, 'posts/01-intro.jpg'); return im
@@ -193,7 +193,7 @@ def post_chatbot():
 def post_prices():
     im = canvas(W, H, (0.5, 0.2), ga=60)
     pill(im, 'PREISE', 64, 70)
-    text(im, (64, 150), 'Faire Preise.\nKein Kleingedrucktes.', 78, 'black', spacing=-2)
+    text(im, (64, 150), 'Preise, die du\nvorher kennst.', 78, 'black', spacing=-2)
     rows = [('Social-Spot', 'ab 249 €'), ('Onepager', 'ab 690 €'), ('Website', 'ab 1.290 €'), ('3D-Website', 'ab 1.990 €'), ('Online-Shop', 'ab 2.490 €'), ('Chatbot', 'ab 390 €'), ('Betreuung', 'ab 29 € / Monat')]
     ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for k in range(len(rows)):
@@ -212,7 +212,7 @@ def post_prices():
 def post_process():
     im = canvas(W, H, (0.2, 0.8), gc=(255, 107, 44), ga=50)
     pill(im, 'SO LÄUFT’S', 64, 70)
-    text(im, (64, 150), 'Von der Idee\nzum Launch.', 92, 'black', spacing=-4)
+    text(im, (64, 150), 'In vier Schritten\nonline.', 92, 'black', spacing=-4)
     steps = [('01', 'Erstgespräch', '15–30 Min., kostenlos'), ('02', 'Festes Angebot', 'schriftlich, ohne Überraschungen'),
              ('03', 'Umsetzung', 'Zwischenstände zum Klicken'), ('04', 'Launch', 'und danach bin ich weiter da')]
     d = ImageDraw.Draw(im)
