@@ -15,7 +15,7 @@
 <link rel="icon" href="brand/scrollwerk-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261127f">
+<link rel="stylesheet" href="styles.css?v=20261128a">
 </head>
 <body data-page="start">
 <main>
@@ -197,17 +197,15 @@
   </section>
 </main>
 
-<script src="config.js?v=20261127f"></script>
-<script src="data.js?v=20261127f"></script>
-<script src="site.js?v=20261127f"></script>
-<script src="carousel.js?v=20261127f"></script>
+<script src="config.js?v=20261128a"></script>
+<script src="data.js?v=20261128a"></script>
+<script src="site.js?v=20261128a"></script>
+<script src="carousel.js?v=20261128a"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
   // Hero: Vertrauens-Leiste + Fächer aus Handy-Screens
-  const T = window.TESTIMONIALS || [];
-  document.getElementById('heroTrust').innerHTML = `${T.length ? `<span class="ht"><i class="ht-stars" aria-hidden="true">★★★★★</i><b>5,0</b> aus ${T.length} Kundenstimmen</span>` : ''}
-    <span class="ht"><b>${PROJECTS.length}</b> Arbeiten</span><span class="ht"><b>24 h</b> Antwort</span><span class="ht"><b>Festpreis</b> vor Start</span>`;
+  document.getElementById('heroTrust').innerHTML = `<span class="ht"><b>${PROJECTS.length}</b> Arbeiten</span><span class="ht"><b>24 h</b> Antwort</span><span class="ht"><b>Festpreis</b> vor Start</span><span class="ht"><b>Bielefeld</b> &amp; OWL</span>`;
   const fanIds = ['aurene', 'beschte', 'lamome', 'vestier', 'redbull'];
   const fan = fanIds.map(id => PROJECTS.find(p => p.id === id)).filter(p => p && p.mobile);
   document.getElementById('heroFan').innerHTML = fan.map((p, i) => `<span class="hf" style="--i:${i - (fan.length - 1) / 2};--a:${Math.abs(i - (fan.length - 1) / 2)};--z:${10 - Math.abs(i - (fan.length - 1) / 2)};--c:${p.color}"><img src="${esc(p.mobile)}" alt="" decoding="async" fetchpriority="${i === 2 ? 'high' : 'low'}"></span>`).join('');
