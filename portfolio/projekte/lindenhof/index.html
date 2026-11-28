@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINDENHOF · Wohnen am Johannisberg · Bielefeld</title>
+<meta name="description" content="LINDENHOF – sechs Eigentumswohnungen am Johannisberg in Bielefeld-West. Konzeptprojekt von Scrollwerk.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ece8e1">
+<style>
+@font-face { font-family: 'ID'; src: url(fonts/InterDisplay-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'ID'; src: url(fonts/InterDisplay-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'ID'; src: url(fonts/InterDisplay-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'ID'; src: url(fonts/InterDisplay-Black.woff2) format('woff2'); font-weight: 900; font-display: swap; }
+:root { --bg: #ece8e1; --ink: #1d1b18; --mut: #6d685f; --line: rgba(29,27,24,.12); --acc: #8c6f47; --sage: #6f7d63; --card: rgba(250,248,244,.86); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 'ID', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+.veil { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(236,232,225,.55), rgba(236,232,225,0) 46%); }
+/* nav */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(16px, 4vw, 48px); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .18em; font-size: 15px; text-decoration: none; }
+.brand i { width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 7px; font-style: normal; font-size: 11px; letter-spacing: 0; }
+.nav nav { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+.nav nav a { text-decoration: none; opacity: .75; } .nav nav a:hover { opacity: 1; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font: 600 15px 'ID', sans-serif; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: #fff; transition: transform .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: rgba(255,255,255,.7); color: var(--ink); border: 1px solid var(--line); }
+.btn.sm { padding: 10px 16px; font-size: 14px; }
+/* progress */
+.rail { position: fixed; right: clamp(14px, 2.4vw, 30px); top: 50%; transform: translateY(-50%); z-index: 15; display: grid; gap: 10px; }
+.rail button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; opacity: .45; transition: all .3s; }
+.rail button.on { background: var(--ink); opacity: 1; transform: scale(1.2); }
+/* sections */
+main { position: relative; z-index: 5; }
+.stop { min-height: 135vh; display: flex; align-items: center; padding: 90px clamp(16px, 5vw, 72px); }
+.stop.tall { min-height: 160vh; }
+.card { width: min(460px, 100%); padding: clamp(22px, 3vw, 34px); border-radius: 24px; background: var(--card); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 24px 60px -28px rgba(40,30,20,.35); }
+.stop.right { justify-content: flex-end; padding-right: clamp(40px, 7vw, 110px); }
+.kick { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+h1, h2 { margin: 0; letter-spacing: -.035em; line-height: 1.02; }
+h1 { font-size: clamp(44px, 6.4vw, 92px); font-weight: 900; }
+h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 900; }
+.lead { color: var(--mut); font-size: clamp(16px, 1.4vw, 19px); margin: 16px 0 0; }
+.hero { min-height: 100vh; align-items: flex-end; padding-bottom: 12vh; }
+.hero .wrap { max-width: 640px; }
+.hero .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.hint { margin-top: 34px; font-size: 13px; font-weight: 600; color: var(--mut); display: flex; align-items: center; gap: 10px; }
+.hint::before { content: ''; width: 22px; height: 34px; border: 1.5px solid var(--mut); border-radius: 12px; background: linear-gradient(var(--mut), var(--mut)) center 8px / 2px 7px no-repeat; animation: wheel 1.6s infinite; }
+@keyframes wheel { 50% { background-position: center 15px; } }
+.facts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 0; }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.facts li b { font-weight: 700; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chips span { font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); }
+/* units */
+.units { width: min(720px, 100%); }
+.filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
+.filter button { font: 600 13px 'ID', sans-serif; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.7); cursor: pointer; color: var(--ink); }
+.filter button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 6px; }
+th { text-align: left; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); font-weight: 700; padding: 8px 6px; }
+td { padding: 12px 6px; border-top: 1px solid var(--line); }
+tr.u { cursor: pointer; transition: background .2s; }
+tr.u:hover, tr.u.on { background: rgba(140,111,71,.1); }
+tr.u[hidden] { display: none; }
+.st { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(111,125,99,.16); color: #4c5a42; white-space: nowrap; }
+.st.res { background: rgba(140,111,71,.15); color: #7a5d36; }
+.price { font-weight: 700; white-space: nowrap; }
+.unit-note { font-size: 13px; color: var(--mut); margin: 12px 0 0; }
+/* contact */
+form { display: grid; gap: 12px; margin-top: 18px; }
+form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+input, select, textarea { font: 400 16px 'ID', sans-serif; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); width: 100%; }
+.sent { display: none; padding: 14px 16px; border-radius: 14px; background: rgba(111,125,99,.15); color: #3f4c36; font-size: 15px; }
+form.done .sent { display: block; } form.done .fields { display: none; }
+footer { position: relative; z-index: 5; padding: 40px clamp(16px, 5vw, 72px) 90px; font-size: 13px; color: var(--mut); background: linear-gradient(transparent, var(--bg) 40%); }
+footer a { text-decoration: underline; }
+.concept-pill { position: fixed; left: 12px; bottom: 12px; z-index: 30; padding: 6px 11px; border-radius: 999px; background: rgba(29,27,24,.88); color: #f2eee6; font: 600 11px/1.3 'ID', sans-serif; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
+.concept-pill a { color: #fff; }
+.loader { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: var(--bg); transition: opacity .6s; font-weight: 900; letter-spacing: .3em; font-size: 14px; }
+.loader.done { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  .nav nav { display: none; }
+  .veil { background: linear-gradient(0deg, rgba(236,232,225,.75), rgba(236,232,225,0) 55%); }
+  .stop, .stop.right { align-items: flex-end; justify-content: center; padding: 70px 14px 70px; min-height: 120vh; }
+  .stop.tall { min-height: 140vh; }
+  .card { padding: 20px; border-radius: 20px; }
+  .hero { align-items: flex-end; padding-bottom: 80px; }
+  .rail { display: none; }
+  form .row { grid-template-columns: 1fr; }
+  table { font-size: 14px; } th.hide, td.hide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hint::before { animation: none; } }
+</style>
+</head>
+<body>
+<div class="loader" id="loader">LINDENHOF</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top"><i>LH</i>LINDENHOF</a>
+  <nav><a href="#lage">Lage</a><a href="#architektur">Architektur</a><a href="#wohnen">Wohnen</a><a href="#wohnungen">Wohnungen</a></nav>
+  <a class="btn sm" href="#kontakt">Exposé anfordern</a>
+</header>
+<div class="rail" id="rail" aria-label="Kapitel"></div>
+
+<main id="top">
+  <section class="stop hero" data-stop="0">
+    <div class="wrap">
+      <p class="kick">Neubau · Bielefeld-West · Fertigstellung Herbst 2027</p>
+      <h1>Wohnen, wo die Stadt leiser wird.</h1>
+      <p class="lead">Sechs Eigentumswohnungen am Fuß des Johannisbergs – mit viel Licht, Holz und einem Garten, der allen gehört.</p>
+      <div class="cta"><a class="btn" href="#wohnungen">Wohnungen ansehen</a><a class="btn ghost" href="#kontakt">Exposé anfordern</a></div>
+      <p class="hint">Scrollen und durchs Haus gehen</p>
+    </div>
+  </section>
+
+  <section class="stop" id="lage" data-stop="1">
+    <div class="card">
+      <p class="kick">01 · Lage</p>
+      <h2>Fünf Minuten zum Siegfried&shy;platz. Zwei zum Wald.</h2>
+      <p class="lead">Ruhige Seitenstraße, alles Wichtige in der Nähe.</p>
+      <ul class="facts">
+        <li><span>Teutoburger Wald</span><b>2 Min. zu Fuß</b></li>
+        <li><span>Siegfriedplatz</span><b>5 Min. mit dem Rad</b></li>
+        <li><span>Kita &amp; Grundschule</span><b>400 m</b></li>
+        <li><span>Hauptbahnhof</span><b>12 Min. mit der Stadtbahn</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stop right" id="architektur" data-stop="2">
+    <div class="card">
+      <p class="kick">02 · Architektur</p>
+      <h2>Klar gebaut. Warm gedacht.</h2>
+      <p class="lead">Holz-Hybrid-Bauweise, bodentiefe Fenster und Fassaden aus heller Lärche, die mit den Jahren silbern wird.</p>
+      <div class="chips"><span>Effizienzhaus 40</span><span>Wärmepumpe</span><span>Photovoltaik</span><span>Aufzug</span><span>Tiefgarage</span></div>
+    </div>
+  </section>
+
+  <section class="stop" id="wohnen" data-stop="3">
+    <div class="card">
+      <p class="kick">03 · Wohnen</p>
+      <h2>Licht von zwei Seiten.</h2>
+      <p class="lead">Offener Wohn- und Essbereich mit 2,80 m Deckenhöhe, Eichenparkett und einer Fensterfront, die den Garten ins Zimmer holt.</p>
+      <ul class="facts"><li><span>Wohnen &amp; Essen</span><b>bis 42 m²</b></li><li><span>Deckenhöhe</span><b>2,80 m</b></li><li><span>Boden</span><b>Eiche, geölt</b></li></ul>
+    </div>
+  </section>
+
+  <section class="stop right" data-stop="4">
+    <div class="card">
+      <p class="kick">04 · Küche</p>
+      <h2>Kochen mit Blick ins Grüne.</h2>
+      <p class="lead">Kochinsel als Mittelpunkt, dahinter eine Speisekammer – und die Terrasse nur einen Schritt entfernt.</p>
+    </div>
+  </section>
+
+  <section class="stop" data-stop="5">
+    <div class="card">
+      <p class="kick">05 · Schlafen</p>
+      <h2>Ruhe nach hinten raus.</h2>
+      <p class="lead">Schlafzimmer zur Gartenseite, begehbarer Kleiderschrank und ein Bad mit bodengleicher Dusche.</p>
+    </div>
+  </section>
+
+  <section class="stop right" data-stop="6">
+    <div class="card">
+      <p class="kick">06 · Penthouse</p>
+      <h2>Ganz oben: 60 m² Himmel.</h2>
+      <p class="lead">Die Dachterrasse des Penthouse schaut über die Dächer bis zum Wald – mit Pflanzbeeten und eigenem Sonnenschutz.</p>
+    </div>
+  </section>
+
+  <section class="stop tall" id="wohnungen" data-stop="7">
+    <div class="card units">
+      <p class="kick">07 · Wohnungen</p>
+      <h2>Sechs Wohnungen. Eine passt.</h2>
+      <div class="filter" id="filter" role="group" aria-label="Zimmer filtern">
+        <button class="on" data-z="all" type="button">Alle</button><button data-z="2" type="button">2 Zimmer</button><button data-z="3" type="button">3 Zimmer</button><button data-z="4" type="button">4+ Zimmer</button>
+      </div>
+      <table>
+        <thead><tr><th>Wohnung</th><th>Zimmer</th><th>Fläche</th><th class="hide">Außen</th><th>Preis</th><th>Status</th></tr></thead>
+        <tbody id="units"></tbody>
+      </table>
+      <p class="unit-note">Tipp: Tippe auf eine Wohnung – sie leuchtet im Modell auf.</p>
+    </div>
+  </section>
+
+  <section class="stop right" id="kontakt" data-stop="8">
+    <div class="card">
+      <p class="kick">08 · Exposé</p>
+      <h2>Lust auf einen Rundgang?</h2>
+      <p class="lead">Fordere das Exposé mit allen Grundrissen an – oder vereinbare einen Termin auf der Baustelle.</p>
+      <form id="form" novalidate>
+        <div class="fields" style="display:grid;gap:12px">
+          <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>E-Mail<input name="email" type="email" required autocomplete="email"></label></div>
+          <label>Wohnung<select name="we" id="we"><option>Noch offen</option></select></label>
+          <label>Nachricht (optional)<textarea name="msg" rows="2"></textarea></label>
+          <button class="btn" type="submit" style="justify-self:start">Exposé anfordern →</button>
+        </div>
+        <p class="sent">Demo: Dies ist ein Konzept – es wurde nichts gesendet. In einem echten Projekt käme die Anfrage direkt beim Vertrieb an.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  LINDENHOF ist ein <b>fiktives Bauvorhaben</b> und ein Konzeptprojekt von <a href="../../index.html">Scrollwerk</a>. Alle Angaben, Preise und das 3D-Modell dienen nur der Demonstration.
+</footer>
+<div class="concept-pill"><a href="../../index.html">Scrollwerk</a>-Konzept · fiktives Bauvorhaben</div>
+
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+/* ───────── Daten ───────── */
+const UNITS = [
+  { id: 'WE 1', floor: 0, side: 'L', rooms: 2, area: 68, out: 'Garten 45 m²', price: 389000, st: 'frei' },
+  { id: 'WE 2', floor: 0, side: 'R', rooms: 3, area: 84, out: 'Garten 60 m²', price: 459000, st: 'reserviert' },
+  { id: 'WE 3', floor: 1, side: 'L', rooms: 3, area: 92, out: 'Loggia 9 m²', price: 498000, st: 'frei' },
+  { id: 'WE 4', floor: 1, side: 'R', rooms: 2, area: 64, out: 'Loggia 7 m²', price: 359000, st: 'frei' },
+  { id: 'WE 5', floor: 2, side: 'A', rooms: 4, area: 112, out: 'Balkon 14 m²', price: 619000, st: 'frei' },
+  { id: 'WE 6', floor: 3, side: 'A', rooms: 3, area: 118, out: 'Dach 60 m²', price: 789000, st: 'reserviert' },
+];
+const eur = n => n.toLocaleString('de-DE') + ' €';
+const tb = document.getElementById('units');
+tb.innerHTML = UNITS.map((u, i) => `<tr class="u" data-i="${i}" data-z="${u.rooms}" tabindex="0"><td><b>${u.id}</b><br><small style="color:var(--mut)">${['Erdgeschoss', '1. OG', '2. OG', 'Penthouse'][u.floor]}</small></td><td>${u.rooms}</td><td>${u.area} m²</td><td class="hide">${u.out}</td><td class="price">${eur(u.price)}</td><td><span class="st ${u.st === 'frei' ? '' : 'res'}">${u.st}</span></td></tr>`).join('');
+document.getElementById('we').insertAdjacentHTML('beforeend', UNITS.map(u => `<option>${u.id} · ${u.rooms} Zi. · ${u.area} m²</option>`).join(''));
+
+/* ───────── 3D-Szene ───────── */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const mobile = matchMedia('(max-width: 760px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const BG = new THREE.Color('#ece8e1');
+scene.background = BG; scene.fog = new THREE.Fog(BG, 110, 230);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
+
+scene.add(new THREE.HemisphereLight('#fff8ec', '#a89c8a', 0.55));
+const sun = new THREE.DirectionalLight('#ffeed6', 3.4);
+sun.position.set(-26, 40, 22); sun.castShadow = true;
+sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 120 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun);
+
+const mat = {
+  clay: new THREE.MeshStandardMaterial({ color: '#efeae2', roughness: .92, envMapIntensity: .35 }),
+  slab: new THREE.MeshStandardMaterial({ color: '#d6cec2', roughness: .9, envMapIntensity: .3 }),
+  wood: new THREE.MeshStandardMaterial({ color: '#c49a6c', roughness: .75 }),
+  floor: new THREE.MeshStandardMaterial({ color: '#c9a477', roughness: .7 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#4a4540', roughness: .6 }),
+  fabric: new THREE.MeshStandardMaterial({ color: '#8f877b', roughness: 1 }),
+  sage: new THREE.MeshStandardMaterial({ color: '#8c9c7b', roughness: .95, envMapIntensity: .3 }),
+  ground: new THREE.MeshStandardMaterial({ color: '#d9d1c4', roughness: 1, envMapIntensity: .3 }),
+  lawn: new THREE.MeshStandardMaterial({ color: '#b9c3a8', roughness: 1, envMapIntensity: .3 }),
+  glass: new THREE.MeshStandardMaterial({ color: '#cfe0e4', roughness: .05, metalness: .2, transparent: true, opacity: .28, envMapIntensity: 1.4 }),
+};
+const box = (w, h, d, m, x, y, z, parent = scene, shadow = true) => {
+  const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y, z);
+  g.castShadow = shadow; g.receiveShadow = true; parent.add(g); return g;
+};
+
+// Gelände
+const gnd = new THREE.Mesh(new THREE.CircleGeometry(120, 64), mat.ground); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
+const lawn = new THREE.Mesh(new THREE.CircleGeometry(24, 48), mat.lawn); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, .01, -2); lawn.receiveShadow = true; scene.add(lawn);
+box(3, .05, 14, mat.slab, 0, .03, 16, scene, false);           // Weg zum Eingang
+// Bäume
+const tree = (x, z, s = 1) => {
+  box(.35 * s, 3 * s, .35 * s, mat.wood, x, 1.5 * s, z);
+  const c = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2 * s, 1), mat.sage); c.position.set(x, 4.3 * s, z); c.castShadow = true; scene.add(c);
+};
+[[-16, 8, 1.1], [-19, -6, 1.3], [17, -9, 1.2], [20, 6, .9], [-9, -15, 1], [10, -16, 1.2], [-24, 14, .9], [26, -2, 1.1]].forEach(t => tree(...t));
+// Nachbarhäuser als einfache Volumen
+[[-34, 6, 10, 7, 12], [32, 10, 12, 9, 10], [-6, -36, 14, 8, 10], [22, -30, 10, 10, 9]].forEach(([x, z, w, h, d]) => box(w, h, d, mat.clay, x, h / 2, z));
+
+// Gebäude
+const W = 18, D = 12, FH = 3.2, house = new THREE.Group(); scene.add(house);
+const cut = new THREE.Group(); house.add(cut);               // wird im Inneren ausgeblendet
+for (let f = 0; f <= 3; f++) box(W + .4, .3, D + .4, mat.slab, 0, f * FH, 0, f >= 2 ? cut : house);
+// Erdgeschoss: Stützen + Glas
+for (let x = -8.5; x <= 8.5; x += 4.25) { box(.35, FH, .35, mat.clay, x, FH / 2, D / 2 - .2); box(.35, FH, .35, mat.clay, x, FH / 2, -D / 2 + .2); }
+box(W - .4, FH - .3, .06, mat.glass, 0, FH / 2, D / 2 - .25, house, false);
+box(W - .4, FH - .3, .06, mat.glass, 0, FH / 2, -D / 2 + .25, house, false);
+// Obergeschosse: Wandscheiben mit Fensterbändern (vorne = Schnitt-Seite für das 1. OG)
+const facade = (f, front, parent) => {
+  const y0 = f * FH + .15, z = front ? D / 2 - .15 : -D / 2 + .15;
+  const piers = [-9, -5.2, -1.4, 2.4, 6.2, 9];
+  for (let i = 0; i < piers.length - 1; i++) {
+    const a = piers[i], b = piers[i + 1], gap = 2.6, cx = (a + b) / 2, pw = (b - a - gap) / 2;
+    box(pw, FH - .3, .3, mat.clay, a + pw / 2, y0 + (FH - .3) / 2, z, parent);
+    box(pw, FH - .3, .3, mat.clay, b - pw / 2, y0 + (FH - .3) / 2, z, parent);
+    box(gap, .5, .3, mat.clay, cx, y0 + FH - .55, z, parent);
+    box(gap, FH - .85, .05, mat.glass, cx, y0 + (FH - .85) / 2, z, parent, false);
+    // Holzlamellen vor jedem zweiten Fenster
+    if (i % 2 === 1) for (let k = 0; k < 6; k++) box(.07, FH - .4, .14, mat.wood, cx - 1.1 + k * .44, y0 + (FH - .4) / 2, z + (front ? .32 : -.32), parent);
+  }
+};
+facade(1, true, cut); facade(1, false, house); facade(2, true, cut); facade(2, false, cut);
+// Seitenwände
+for (let f = 1; f <= 2; f++) for (const sx of [-1, 1]) {
+  const p = f === 2 ? cut : house;
+  box(.3, FH - .3, D - .3, mat.clay, sx * (W / 2 - .15), f * FH + .15 + (FH - .3) / 2, 0, p);
+}
+// Penthouse (zurückgesetzt) + Dachterrasse
+const ph = new THREE.Group(); scene.add(ph);
+box(10, FH - .3, D - 2, mat.clay, -4, 3 * FH + .15 + (FH - .3) / 2, -1, ph);
+box(10.4, .3, D - 1.6, mat.slab, -4, 4 * FH, -1, ph);
+box(7.2, FH - .9, .05, mat.glass, -4, 3 * FH + .15 + (FH - .9) / 2, 4.05, ph, false);
+for (let x = 1.4; x <= 8.8; x += .6) box(.5, .06, D - .6, mat.wood, x, 3 * FH + .2, 0, ph);  // Holzdeck
+box(.05, 1.0, D, mat.glass, 9, 3 * FH + .65, 0, ph, false);                                  // Glasbrüstung
+box(8, 1.0, .05, mat.glass, 5, 3 * FH + .65, D / 2, ph, false);
+for (const [x, z] of [[2.2, -4.6], [8.2, -4.6], [8.2, 4.4]]) { box(1.4, .6, 1.4, mat.clay, x, 3 * FH + .45, z, ph); const b2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.8, 1), mat.sage); b2.position.set(x, 3 * FH + 1.2, z); b2.castShadow = true; ph.add(b2); }
+for (const z of [-1.2, .8]) { box(1.9, .25, .8, mat.fabric, 5.6, 3 * FH + .4, z, ph); box(.25, .5, .8, mat.fabric, 4.75, 3 * FH + .6, z, ph); }
+box(3, .06, 3, mat.dark, 5.8, 3 * FH + 3, -.2, ph); box(.08, 2.7, .08, mat.dark, 5.8, 3 * FH + 1.6, -.2, ph); // Sonnenschirm
+
+// Innenausbau 1. OG (Musterwohnung)
+const it = new THREE.Group(); house.add(it); const fy = FH + .15;
+box(W - .8, .03, D - .8, mat.floor, 0, fy + .01, 0, it, false);
+// Wohnen (Sofa blickt zur Fensterfront)
+box(3.8, .45, 1, mat.fabric, -5.4, fy + .3, -1.2, it); box(3.8, .55, .3, mat.fabric, -5.4, fy + .6, -1.75, it); box(1, .45, 2.2, mat.fabric, -7.8, fy + .3, -.2, it);
+box(1.5, .35, .9, mat.wood, -5.3, fy + .2, .6, it); box(4.4, .02, 3.2, mat.sage, -5.6, fy + .03, .2, it, false);
+box(.45, 1.1, 2.6, mat.wood, -8.55, fy + .55, 2.6, it);
+const plant = new THREE.Mesh(new THREE.IcosahedronGeometry(.45, 1), mat.sage); plant.position.set(-2.8, fy + .95, -1.6); plant.castShadow = true; it.add(plant); box(.45, .5, .45, mat.clay, -2.8, fy + .25, -1.6, it);
+// Essen + Küche
+box(2.4, .06, 1, mat.wood, -.4, fy + .76, 1.6, it); for (const x of [-1.2, .4]) for (const z of [.9, 2.3]) box(.45, .45, .45, mat.dark, x, fy + .23, z, it);
+box(3, .9, 1.1, mat.clay, -.4, fy + .45, -1.6, it); box(3.1, .05, 1.2, mat.slab, -.4, fy + .92, -1.6, it);
+box(5, .9, .65, mat.clay, -.8, fy + .45, -5.2, it); box(5, .9, .4, mat.clay, -.8, fy + 2.2, -5.35, it);
+// Trennwand + Schlafen
+box(.15, FH - .3, 5, mat.clay, 3.6, fy + (FH - .3) / 2, -3.2, it);
+box(2.2, .4, 2.4, mat.fabric, 6.2, fy + .25, -3.4, it); box(2.4, .9, .15, mat.wood, 6.2, fy + .7, -4.7, it); box(2.1, .12, 1.4, mat.clay, 6.2, fy + .5, -2.7, it);
+box(.5, .5, .5, mat.wood, 4.6, fy + .25, -4.4, it); box(.5, .5, .5, mat.wood, 7.8, fy + .25, -4.4, it);
+box(1.8, 2.2, .6, mat.clay, 7.6, fy + 1.1, -.4, it);
+// Lampen
+for (const [x, z] of [[-5.3, .4], [-.4, 1.6]]) { box(.03, 1.4, .03, mat.dark, x, fy + 2.2, z, it, false); const l = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), new THREE.MeshStandardMaterial({ color: '#fff4dd', emissive: '#ffd9a0', emissiveIntensity: 1.4 })); l.position.set(x, fy + 1.45, z); it.add(l); }
+
+// Hervorhebung der Wohnungen
+const hiMat = new THREE.MeshBasicMaterial({ color: '#c08a4a', transparent: true, opacity: 0, depthWrite: false });
+const hi = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), hiMat); hi.renderOrder = 5; scene.add(hi);
+const zoneOf = u => {
+  if (u.floor === 3) return { x: -4, y: 3 * FH + FH / 2, z: -1, w: 10.6, h: FH, d: D - 1.4 };
+  const w = u.side === 'A' ? W + .6 : W / 2 + .3, x = u.side === 'L' ? -W / 4 : u.side === 'R' ? W / 4 : 0;
+  return { x, y: u.floor * FH + FH / 2, z: 0, w, h: FH + .1, d: D + .6 };
+};
+let hiTarget = 0;
+const setHi = i => {
+  document.querySelectorAll('tr.u').forEach(r => r.classList.toggle('on', +r.dataset.i === i));
+  if (i < 0) { hiTarget = 0; return; }
+  const z = zoneOf(UNITS[i]); hi.position.set(z.x, z.y, z.z); hi.scale.set(z.w, z.h, z.d); hiTarget = .34;
+};
+tb.addEventListener('click', e => { const r = e.target.closest('tr.u'); if (r) setHi(+r.dataset.i); });
+tb.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('tr.u'); if (r) setHi(+r.dataset.i); } });
+document.getElementById('filter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filter button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('tr.u').forEach(r => { const z = +r.dataset.z; r.hidden = !(b.dataset.z === 'all' || (b.dataset.z === '4' ? z >= 4 : z === +b.dataset.z)); });
+  setHi(-1);
+});
+
+/* ───────── Kamerafahrt ───────── */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const KEYS = [   // pos, Blickziel, Schnitt (1 = Front/obere Geschosse ausgeblendet), sx = Versatz neben die Textkarte
+  { p: V(40, 24, 46), t: V(-1, 5, 0), c: 0, sx: -1 },
+  { p: V(8, 66, 34), t: V(0, 0, -2), c: 0, sx: -1 },
+  { p: V(19, 7, 24), t: V(-1, 6, 0), c: 0, sx: 1 },
+  { p: V(-3, 8.2, 16), t: V(-4.6, 3.6, -.6), c: 1, sx: -1 },
+  { p: V(4, 8, 14), t: V(-.6, 3.8, -2.6), c: 1, sx: 1 },
+  { p: V(12, 8.6, 11), t: V(5.8, 3.6, -3.2), c: 1, sx: -1 },
+  { p: V(24, 21, 20), t: V(3, 10, -1), c: 0, sx: 1 },
+  { p: V(34, 16, 38), t: V(0, 6, 0), c: 0, sx: -1.25 },
+  { p: V(-34, 24, 40), t: V(0, 5, 0), c: 0, sx: 1 },
+];
+const stops = [...document.querySelectorAll('[data-stop]')];
+const rail = document.getElementById('rail');
+rail.innerHTML = stops.map((s, i) => `<button type="button" aria-label="Kapitel ${i + 1}" data-i="${i}"></button>`).join('');
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) stops[+b.dataset.i].scrollIntoView({ behavior: 'smooth' }); });
+const ss = x => x * x * (3 - 2 * x);
+const progress = () => {
+  const mid = innerHeight * .5;
+  for (let i = stops.length - 1; i >= 0; i--) {
+    const r = stops[i].getBoundingClientRect();
+    if (r.top <= mid || i === 0) { const local = Math.min(1, Math.max(0, (mid - r.top) / r.height)); return Math.min(KEYS.length - 1, i + ss(Math.min(1, Math.max(0, (local - .5) / .5)))); }
+  }
+  return 0;
+};
+const camPos = KEYS[0].p.clone(), camTgt = KEYS[0].t.clone(); let camCut = 0, lastRail = -1;
+const cutMats = new Set(); cut.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; cutMats.add(o.material); } });
+const cutBase = new Map([...cutMats].map(m => [m, m.opacity]));
+const aspectK = () => camera.aspect < .8 ? 1.55 : camera.aspect < 1.2 ? 1.22 : 1;
+
+const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+const tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3();
+let t0 = performance.now();
+const frame = now => {
+  const dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+  const p = progress(), i = Math.floor(p), f = p - i, a = KEYS[i], b = KEYS[Math.min(KEYS.length - 1, i + 1)];
+  tmpT.lerpVectors(a.t, b.t, f);
+  tmpP.lerpVectors(a.p, b.p, f).sub(tmpT).multiplyScalar(aspectK()).add(tmpT);
+  // Blickziel seitlich (Desktop) bzw. nach unten (Handy) verschieben, damit das Gebäude neben bzw. über der Karte steht
+  const dist = tmpP.distanceTo(tmpT), dir = tmpT.clone().sub(tmpP).normalize(), right = dir.clone().cross(V(0, 1, 0)).normalize();
+  if (camera.aspect >= 1) tmpT.addScaledVector(right, (a.sx + (b.sx - a.sx) * f) * dist * .2);
+  else tmpT.y -= dist * .16;
+  if (i === 0 && f < .001) { const ang = now * .00005; tmpP.sub(tmpT).applyAxisAngle(V(0, 1, 0), Math.sin(ang * 6) * .12).add(tmpT); }   // ruhiges Schweben im Hero
+  const k = 1 - Math.exp(-dt * 4.5);
+  camPos.lerp(tmpP, k); camTgt.lerp(tmpT, k);
+  camCut += ((a.c + (b.c - a.c) * f) - camCut) * k;
+  camera.position.copy(camPos); camera.lookAt(camTgt);
+  for (const m of cutMats) { m.opacity = cutBase.get(m) * (1 - camCut); }
+  cut.visible = camCut < .97; ph.visible = camCut < .97;
+  hiMat.opacity += (hiTarget * (p > 6.5 && p < 7.6 ? 1 : 0) - hiMat.opacity) * k;
+  const ri = Math.round(p); if (ri !== lastRail) { lastRail = ri; rail.querySelectorAll('button').forEach((x, j) => x.classList.toggle('on', j === ri)); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(now => { t0 = now; frame(now); document.getElementById('loader').classList.add('done'); });
+
+/* Formular (Demo) */
+const form = document.getElementById('form');
+form.addEventListener('submit', e => { e.preventDefault(); if (!form.reportValidity()) return; form.classList.add('done'); });
+</script>
+</body>
+</html>
