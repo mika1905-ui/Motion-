@@ -20,8 +20,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 '
 a { color: inherit; }
 /* Bühne mit Vollbildfotos */
 .stage { position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: #2a241d; }
-.slide { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
-.slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(var(--z, 1.04)); transform-origin: var(--o, 50% 50%); will-change: transform; }
+.slide { position: absolute; inset: 0; opacity: 0; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(var(--z, 1)); transform-origin: var(--o, 50% 50%); backface-visibility: hidden; }
 .veil { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(20,16,12,.58), rgba(20,16,12,.12) 50%, rgba(20,16,12,0) 70%), linear-gradient(0deg, rgba(20,16,12,.3), rgba(20,16,12,0) 35%); }
 /* Navigation */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(16px, 4vw, 48px); color: #fff; transition: background .3s, color .3s; }
@@ -201,7 +201,7 @@ footer a { text-decoration: underline; }
       <div>
         <p class="kick">08 · Wohnungen</p>
         <h2>Fünf Wohnungen. Eine passt.</h2>
-        <div class="pic" id="pic"><img src="img/haus-sm.webp" alt="Ansicht des Hauses mit markierten Wohnungen" loading="lazy"></div>
+        <div class="pic" id="pic"><img src="img/haus.webp" alt="Ansicht des Hauses mit markierten Wohnungen" loading="lazy"></div>
         <p class="unit-note">Tippe auf eine Wohnung – sie wird im Bild markiert.</p>
       </div>
       <div>
@@ -243,9 +243,8 @@ footer a { text-decoration: underline; }
 (() => {
   /* Bilder der Kapitel – Ursprung des Zooms je Bild */
   const SL = [['haus', '55% 55%'], ['lage', '60% 60%'], ['fassade', '40% 50%'], ['wohnen', '55% 60%'], ['kueche', '60% 55%'], ['schlafen', '45% 55%'], ['bad', '55% 50%'], ['dach', '70% 45%'], ['haus', '50% 40%'], ['dach', '35% 60%']];
-  const small = matchMedia('(max-width: 760px)').matches;
   const stage = document.getElementById('stage');
-  stage.innerHTML = SL.map(([n, o], i) => `<div class="slide" style="--o:${o}"><img src="img/${n}${small ? '-sm' : ''}.webp" alt="" decoding="async" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`).join('');
+  stage.innerHTML = SL.map(([n, o], i) => `<div class="slide" style="--o:${o}"><img src="img/${n}.webp" alt="" decoding="async" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`).join('');
   const slides = [...stage.children], imgs = slides.map(s => s.querySelector('img'));
   // nach dem Start die übrigen Bilder vorladen, damit das Überblenden nie leer ist
   addEventListener('load', () => imgs.forEach(i => { i.loading = 'eager'; }));
@@ -294,7 +293,7 @@ footer a { text-decoration: underline; }
     slides.forEach((s, k) => {
       const o = k === i ? 1 : k === i + 1 ? fade : 0;
       s.style.opacity = o; s.style.visibility = o > 0 ? 'visible' : 'hidden';
-      if (o > 0 && !reduce) imgs[k].style.setProperty('--z', (1.04 + .1 * (k === i ? local : 0)).toFixed(4));
+      if (o > 0 && !reduce) imgs[k].style.setProperty('--z', (1 + .05 * (k === i ? local : 0)).toFixed(4));
     });
     // das obere Bild liegt beim Überblenden vorne
     slides.forEach((s, k) => { s.style.zIndex = k === i + 1 ? 2 : k === i ? 1 : 0; });
