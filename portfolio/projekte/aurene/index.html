@@ -416,7 +416,6 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
 .at-copy{position:absolute;left:28px;bottom:12%;z-index:2;max-width:560px}
 .at-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.4vw,124px);line-height:.88;margin:14px 0 18px}
 .at-copy p{max-width:420px;line-height:1.6;opacity:.82}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 28px;margin-top:-60px;position:relative;z-index:3}
 .note{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#000;cursor:default;isolation:isolate}
 .note img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s var(--ease),filter 1s}
 .note::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,11,9,.86),rgba(13,11,9,0) 55%);z-index:1}
@@ -448,10 +447,45 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
   .at-hero::after{background:linear-gradient(0deg,var(--ink2) 4%,rgba(22,19,15,.9) 36%,rgba(22,19,15,.2) 62%,rgba(22,19,15,0))}
   .note img{object-position:50% 20%}
   .paris::after{background:linear-gradient(0deg,rgba(13,11,9,.85),rgba(13,11,9,.3) 45%,rgba(13,11,9,0) 65%)}
-  .notes{grid-template-columns:1fr;padding:0 18px;margin-top:-40px;gap:12px}.note{aspect-ratio:4/3}
   .gift{grid-template-columns:1fr}.gift .ph{min-height:300px}
   .paris{height:70vh}.paris blockquote{left:18px;right:18px}
   .ai-note{padding:12px 18px 0}
+}
+
+/* ═══ Foto-Bühne statt 3D ═══ */
+.hero{overflow:clip}
+.hero-right{overflow:visible}
+.ph-hero{position:absolute;inset:4vh 0 4vh 6%;border-radius:28px;overflow:hidden;box-shadow:0 50px 120px -40px rgba(0,0,0,.8);will-change:transform}
+.ph-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s var(--ease),transform 2.4s var(--ease)}
+.ph-hero img.on{opacity:1;transform:none}
+.ph-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,11,9,.55),rgba(13,11,9,0) 40%)}
+.scent-ui{right:22px;bottom:calc(4vh + 22px)}
+.akte .left{overflow:hidden}
+.ph-notes{position:absolute;inset:12vh 4% 12vh 0;border-radius:26px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(0,0,0,.8)}
+.ph-notes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}
+.ph-notes img.on{opacity:1}
+.ph-notes::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(13,11,9,0) 30%,rgba(13,11,9,.45))}
+.floaters span{text-shadow:0 2px 20px rgba(0,0,0,.55);z-index:2}
+.flakon .sticky{isolation:isolate}
+.ph-flakon{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.ph-flakon img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.ph-flakon::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,.78),rgba(13,11,9,.15) 35%,rgba(13,11,9,.2) 65%,rgba(13,11,9,.85))}
+.disc .vis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;padding:28px}
+.dv{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/5;position:relative;transform:translateY(calc(var(--i) * -10px));box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.dv img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1s var(--ease)}
+.dv:hover img{transform:scale(1.08)}
+.dv figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;letter-spacing:.14em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.card .media img{object-fit:cover!important;width:100%;height:100%}
+.pv-media img,.item img,.result img{object-fit:cover}
+@media (max-width:900px){
+  .ph-hero{inset:0;border-radius:0}
+  .ph-hero::after{background:linear-gradient(0deg,rgba(13,11,9,.92) 30%,rgba(13,11,9,.55) 60%,rgba(13,11,9,.25))}
+  .scent-ui{right:18px;bottom:22px}
+  .ph-notes{inset:0;border-radius:0}
+  .ph-notes::after{background:linear-gradient(0deg,rgba(13,11,9,.94) 28%,rgba(13,11,9,.35) 60%,rgba(13,11,9,.15))}
+  .disc .vis{gap:5px;padding:18px}
+  .ph-flakon::after{background:linear-gradient(180deg,rgba(13,11,9,.9),rgba(13,11,9,.45) 45%,rgba(13,11,9,.3) 65%,rgba(13,11,9,.9))}
+  .ph-notes img{object-position:50% 70%}
 }
 </style>
 </head>
@@ -460,12 +494,10 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
 <div id="loader">
   <div class="row"><span>Maison de Parfum</span><span>Berlin — Est. 2026</span></div>
   <div class="lg">AURÈNE</div>
-  <div class="row"><span>Flakon wird gegossen …</span><span class="pct" id="pct">0</span></div>
+  <div class="row"><span>Maison de Parfum</span><span class="pct" id="pct">0</span></div>
 </div>
 
 <div id="glow"></div>
-<canvas id="gl"></canvas>
-<div id="hotspots"></div>
 <div id="cur"></div>
 
 <div class="announce"><div class="track" id="ann"></div></div>
@@ -501,10 +533,9 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
     </div>
   </div>
   <div class="hero-right">
-    <div class="drag-area" id="drag"></div>
-    <button class="spray" id="spray" style="z-index:2"><span class="ring"></span>Sprühen</button>
+    <div class="ph-hero" id="phHero"><img data-s="0" class="on" src="img/basis.webp" alt="" fetchpriority="high"><img data-s="1" class="" src="img/flakon.webp" alt="" loading="lazy"><img data-s="2" class="" src="img/kopf.webp" alt="" loading="lazy"><img data-s="3" class="" src="img/herz.webp" alt="" loading="lazy"><img data-s="4" class="" src="img/paris.webp" alt="" loading="lazy"></div>
     <div class="scent-ui" style="z-index:2">
-      <div class="scent-name" id="scentName"><small>Ziehen zum Drehen</small>Nuit d'Ambre</div>
+      <div class="scent-name" id="scentName"><small>Nº 01 · Bergamotte · Ambra</small>Nuit d'Ambre</div>
       <div class="dots" id="dots"></div>
     </div>
   </div>
@@ -516,29 +547,12 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
 <!-- AKTE / NOTES -->
 <section class="akte" id="duefte" data-stage="akte">
   <div class="sticky">
-    <div class="left"><div class="floaters" id="floaters"></div></div>
+    <div class="left"><div class="ph-notes" id="phNotes"><img class="on" src="img/kopf.webp" alt="Kopfnote: Bergamotte und Grapefruit" loading="lazy"><img src="img/herz.webp" alt="Herznote: Pfingstrose und Jasmin" loading="lazy"><img src="img/basis.webp" alt="Basisnote: Sandelholz, Ambra und Vanille" loading="lazy"></div><div class="floaters" id="floaters"></div></div>
     <div class="right" id="acts"></div>
     <div class="progress"><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
 </section>
 
-
-<!-- ATELIER (Fotos) -->
-<section class="atelier" id="atelier">
-  <div class="at-hero" data-par>
-    <picture><source media="(max-width:900px)" srcset="img/flakon-sm.webp"><img src="img/flakon.webp" alt="AURÈNE Flakon aus facettiertem Glas mit Goldkappe auf Travertin" loading="lazy"></picture>
-    <div class="at-copy">
-      <div class="kicker">Komponiert in Grasse</div>
-      <h2>Licht, das<br>man <em>trägt</em>.</h2>
-      <p>Facettiertes Flintglas, eine schwere Kappe aus gebürstetem Messing – und darin ein Duft, der sich über den Tag verändert. Von frisch zu warm, Stunde für Stunde.</p>
-    </div>
-  </div>
-  <div class="notes">
-    <article class="note reveal"><img src="img/kopf-sm.webp" alt="Bergamotte und Grapefruit neben dem Flakon" loading="lazy"><div class="nt"><small>Kopfnote · die ersten Minuten</small><b>Bergamotte &amp; Grapefruit</b><span>Hell, saftig, ein bisschen bitter – wie der erste Sonnenstrahl am Morgen.</span></div></article>
-    <article class="note reveal"><img src="img/herz-sm.webp" alt="Pfingstrosen und Jasmin neben dem Flakon" loading="lazy"><div class="nt"><small>Herznote · nach einer Stunde</small><b>Pfingstrose &amp; Jasmin</b><span>Weich und blumig, nie süßlich. Der Teil, nach dem man dich fragt.</span></div></article>
-    <article class="note reveal"><img src="img/basis-sm.webp" alt="Sandelholz, Ambra und Vanille neben dem Flakon" loading="lazy"><div class="nt"><small>Basisnote · bis in den Abend</small><b>Sandelholz &amp; Ambra</b><span>Warm, cremig, mit einem Hauch Vanille – bleibt auf der Haut bis zuletzt.</span></div></article>
-  </div>
-</section>
 
 <!-- SHOP -->
 <section class="shop" id="shop">
@@ -587,10 +601,10 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
 
 <!-- FLAKON -->
 <section class="flakon" id="flakon" data-stage="flakon">
-  <div class="sticky">
+  <div class="sticky"><div class="ph-flakon" id="phFlakon"><img src="img/flakon.webp" alt="AURÈNE Flakon aus facettiertem Glas mit Goldkappe auf Travertin" loading="lazy"></div>
     <div class="top">
       <div><div class="kicker">Der Flakon</div><h2>Gebaut,<br>um <em>zu bleiben</em>.</h2></div>
-      <p style="max-width:340px;line-height:1.6;opacity:.75">Scroll weiter – der Flakon zerlegt sich. Schwerer Glasboden, magnetische Kappe, nachfüllbar in 20 Sekunden.</p>
+      <p style="max-width:340px;line-height:1.6;opacity:.75">Facettiertes Flintglas, schwerer Glasboden, magnetische Kappe aus gebürstetem Messing – und nachfüllbar in 20 Sekunden.</p>
     </div>
     <div class="specs">
       <div><b>420 g</b>Gewicht des 50-ml-Flakons</div>
@@ -684,26 +698,24 @@ footer{background:var(--ink);padding:96px 28px 28px;position:relative;z-index:2;
 <div class="toast" id="toast"><i>✓</i><span id="toastTxt"></span></div>
 <div class="cookie" id="cookie">Wir nutzen Cookies, um den Shop zu verbessern und dir passende Düfte zu zeigen. Mehr in der Datenschutzerklärung.<div><button class="btn solid" data-ck>Alle akzeptieren</button><button class="btn ghost" data-ck>Nur notwendige</button></div></div>
 
-<script src="vendor/three.min.js"></script>
-<script src="vendor/RoomEnvironment.js"></script>
 <script>
 /* ================= DATA ================= */
 const P = [
  {id:'n01',no:'Nº 01',name:"Nuit d'Ambre",fam:'warm',tag:'Bestseller',liquid:'#c9741f',cap:'#c9a35c',bg:'#e8c99a',accent:'#d08a3c',rating:4.9,reviews:2184,
   top:['Bergamotte','Safran'],heart:['Damaszener Rose','Labdanum'],base:['Ambra','Bourbon-Vanille','Sandelholz'],
-  desc:'Warm, harzig, ein bisschen gefährlich. Ein Ambra-Duft für die Stunden nach Mitternacht – mit Safran, der wie Leder auf der Haut liegt.'},
- {id:'n02',no:'Nº 02',name:'Figue Fumée',fam:'holzig',tag:'Neu',liquid:'#7d8a3a',cap:'#5a5a58',bg:'#cfd2b0',accent:'#a3b04a',rating:4.8,reviews:964,
-  top:['Grüne Feige','Rosa Pfeffer'],heart:['Feigenblatt','Iris'],base:['Vetiver','Atlas-Zeder','Weihrauch'],
-  desc:'Eine reife Feige im Rauch eines Lagerfeuers. Milchig-grün zu Beginn, dann trocken, holzig und erstaunlich sexy.'},
- {id:'n03',no:'Nº 03',name:'Bleu Sel',fam:'frisch',tag:'',liquid:'#5fa0bf',cap:'#c9ccd1',bg:'#c8dbe2',accent:'#6fb3d2',rating:4.7,reviews:1311,
-  top:['Meersalz','Pink Grapefruit'],heart:['Muskatellersalbei','Neroli'],base:['Ambroxan','Treibholz','Weißer Moschus'],
-  desc:'Haut nach einem Tag am Meer. Salzig, sonnig, mineralisch – der Duft, nach dem dich Fremde im Aufzug fragen.'},
- {id:'n04',no:'Nº 04',name:'Rose Noire',fam:'blumig',tag:'Limited',liquid:'#8e1b3c',cap:'#1d1b1a',bg:'#e2b6bf',accent:'#d0476e',rating:4.9,reviews:1702,
-  top:['Himbeere','Litschi'],heart:['Türkische Rose','Pfingstrose'],base:['Patchouli','Oud-Akkord','Wildleder'],
-  desc:'Keine Großmutter-Rose. Dunkel, fruchtig, mit Oud und Leder – eine Rose, die um drei Uhr nachts noch tanzt.'},
- {id:'n05',no:'Nº 05',name:'Soie Blanche',fam:'frisch',tag:'',liquid:'#e9dcc6',cap:'#d8c7a8',bg:'#ece3d4',accent:'#cdb48a',rating:4.8,reviews:876,
+  desc:'Warm, harzig, ein bisschen gefährlich. Ein Ambra-Duft für die Stunden nach Mitternacht – mit Safran, der wie Leder auf der Haut liegt.',img:'basis'},
+ {id:'n02',no:'Nº 02',name:'Pierre Dorée',fam:'holzig',tag:'Neu',liquid:'#d9a53f',cap:'#c9a35c',bg:'#e6d3b3',accent:'#c49a5a',rating:4.8,reviews:964,
+  top:['Bergamotte','Rosa Pfeffer'],heart:['Iris','Mineralakkord'],base:['Vetiver','Atlas-Zeder','Weißer Moschus'],
+  desc:'Warmer Stein in der Nachmittagssonne. Trocken, mineralisch, holzig – ein Duft, der ruhig macht und trotzdem auffällt.',img:'flakon'},
+ {id:'n03',no:'Nº 03',name:'Soleil Vert',fam:'frisch',tag:'',liquid:'#e2b54a',cap:'#c9a35c',bg:'#efe0c2',accent:'#e08a5a',rating:4.7,reviews:1311,
+  top:['Bergamotte','Pink Grapefruit'],heart:['Neroli','Orangenblüte'],base:['Ambroxan','Treibholz','Weißer Moschus'],
+  desc:'Saftige Grapefruit, grüne Bergamotte, ein Hauch Orangenblüte – der Duft, nach dem dich Fremde im Aufzug fragen.',img:'kopf'},
+ {id:'n04',no:'Nº 04',name:'Pivoine Nue',fam:'blumig',tag:'Limited',liquid:'#e8a3b0',cap:'#c9a35c',bg:'#efd6d6',accent:'#d97a8e',rating:4.9,reviews:1702,
+  top:['Himbeere','Litschi'],heart:['Pfingstrose','Jasmin'],base:['Kaschmirholz','Moschus','Wildleder'],
+  desc:'Pfingstrose mit Tau, Jasmin und ein weicher, pudriger Fond. Blumig, aber nie süßlich – eher Haut als Blumenladen.',img:'herz'},
+ {id:'n05',no:'Nº 05',name:'Soie Blanche',fam:'frisch',tag:'',liquid:'#efe2c6',cap:'#c9a35c',bg:'#ece3d4',accent:'#cdb48a',rating:4.8,reviews:876,
   top:['Aldehyde','Birne'],heart:['Orangenblüte','Iris-Butter'],base:['Kaschmirholz','Weißer Moschus','Tonka'],
-  desc:'Frisch gewaschene Seide auf warmer Haut. Ein Skin-Scent, der näher kommt, je länger du ihn trägst.'}
+  desc:'Frisch gewaschene Seide auf warmer Haut. Ein Skin-Scent, der näher kommt, je länger du ihn trägst.',img:'paris'}
 ];
 const SIZES=[{ml:30,f:.69},{ml:50,f:1},{ml:100,f:1.47}];
 const BASE=129;
@@ -729,13 +741,14 @@ const smooth=t=>t*t*(3-2*t);
 let store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const isMobile=()=>innerWidth<=900;
 let current=0; // hero scent
-const images={}; // product snapshots
+const images={}; // Produktfotos
+P.forEach(p=>images[p.id]='img/'+p.img+'-sm.webp');
 
 /* ================= STATIC UI ================= */
-$('#ann').innerHTML=Array(2).fill('<span>Gratis Versand ab 79 €</span><span>✦</span><span>2 Proben zu jeder Bestellung</span><span>✦</span><span>Nº 04 Rose Noire – limitiert auf 3.000 Flakons</span><span>✦</span><span>Kauf auf Rechnung mit Klarna</span><span>✦</span>').join('');
+$('#ann').innerHTML=Array(2).fill('<span>Gratis Versand ab 79 €</span><span>✦</span><span>2 Proben zu jeder Bestellung</span><span>✦</span><span>Nº 04 Pivoine Nue – limitiert auf 3.000 Flakons</span><span>✦</span><span>Kauf auf Rechnung mit Klarna</span><span>✦</span>').join('');
 $('#marq').innerHTML=Array(2).fill(`<span>Kopfnote</span><i class="star"></i><b>Herznote</b><i class="star"></i><span>Basisnote</span><i class="star"></i><b>Sillage</b><i class="star"></i><span>Nachfüllbar</span><i class="star"></i><b>Vegan</b><i class="star"></i>`).join('');
 $('#dots').innerHTML=P.map((p,i)=>`<button aria-label="${p.name}" data-i="${i}" class="${i?'':'on'}"><i style="background:${p.liquid}"></i></button>`).join('');
-$('#vials').innerHTML=P.map((p,i)=>`<div class="vial" style="--c:${p.liquid};animation-delay:${i*.3}s"></div>`).join('');
+$('#vials').innerHTML=P.map((p,i)=>`<figure class="dv" style="--i:${i}"><img src="${images[p.id]}" alt="${p.name}" loading="lazy"><figcaption>${p.no}</figcaption></figure>`).join('');
 $('#ingGrid').innerHTML=ING.map(g=>`<div class="ing reveal" style="--c1:${g.c1};--c2:${g.c2}"><span class="pct">${g.pct}</span><div class="orb"></div><div><div class="lat">${g.lat}</div><div class="meta">${g.de} · ${g.o}</div><p>${g.t}</p></div></div>`).join('');
 const acts=[['I. Kopfnote','Der erste<br>Eindruck.','Die ersten 15 Minuten. Flüchtige, helle Moleküle – das, was im Raum ankommt, bevor du es tust.','top'],
             ['II. Herznote','Der<br>Charakter.','Von 15 Minuten bis drei Stunden. Hier entscheidet sich, wer der Duft wirklich ist.','heart'],
@@ -749,7 +762,7 @@ function renderActs(){const p=P[current];
 }
 const reels=[['Der Aufzug-Test','@lina.scent','Nº 03 · 1,2 Mio Aufrufe','linear-gradient(160deg,#5fa0bf,#1a3440)'],['Blind Test mit Freunden','@jonas_riecht','Nº 01 · 860 Tsd.','linear-gradient(160deg,#c9741f,#2a1607)'],['Nachfüllen in 20 Sek.','@aurene','Refill · 2,4 Mio','linear-gradient(160deg,#d8c7a8,#3d3324)'],['Date-Night Duft?','@mira.notes','Nº 04 · 540 Tsd.','linear-gradient(160deg,#8e1b3c,#1b0610)'],['Feige oder Rauch?','@tobi.wears','Nº 02 · 410 Tsd.','linear-gradient(160deg,#7d8a3a,#141808)']];
 $('#reels').innerHTML=reels.map(r=>`<div class="reel" style="--g:${r[3]}"><div class="big">${r[0]}</div><div class="play"></div><div class="who"><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
-const revs=[['Ich wurde dreimal an einem Tag gefragt, was ich trage. Hält locker bis abends.','Sarah K. · Nº 01 · Verifizierter Kauf'],['Endlich ein frischer Duft, der nicht nach Duschgel riecht. Der Flakon ist ein Kunstwerk.','Daniel M. · Nº 03 · Verifizierter Kauf'],['Das Discovery Set hat mich überzeugt – Rose Noire ist jetzt mein Signature-Duft.','Aylin T. · Nº 04 · Verifizierter Kauf']];
+const revs=[['Ich wurde dreimal an einem Tag gefragt, was ich trage. Hält locker bis abends.','Sarah K. · Nº 01 · Verifizierter Kauf'],['Endlich ein frischer Duft, der nicht nach Duschgel riecht. Der Flakon ist ein Kunstwerk.','Daniel M. · Nº 03 · Verifizierter Kauf'],['Das Discovery Set hat mich überzeugt – Pivoine Nue ist jetzt mein Signature-Duft.','Aylin T. · Nº 04 · Verifizierter Kauf']];
 $('#reviews').innerHTML=revs.map(r=>`<div class="review reveal"><div class="stars"><i>★★★★★</i></div><q>${r[0]}</q><div class="by">${r[1]}</div></div>`).join('');
 
 /* ================= SHOP ================= */
@@ -851,7 +864,7 @@ function renderQuiz(){
   if(qi<Q.length){const s=Q[qi];
     $('#quiz').innerHTML=`<div class="qstep on"><h4>Frage ${qi+1} / ${Q.length} — ${s.q}</h4><div class="qopts">${s.o.map((o,i)=>`<button data-o="${i}">${o[0]}<small>${o[1]}</small></button>`).join('')}</div></div>`;
   }else{const best=P.slice().sort((a,b)=>(score[b.id]||0)-(score[a.id]||0))[0];const pct=Math.min(98,82+(score[best.id]||0)*2);
-    $('#quiz').innerHTML=`<div class="qstep on"><div class="result"><img src="${images[best.id]||''}" style="--bgc:${best.bg}" alt=""><div><div class="match">${pct} % Match</div><h3>${best.no}<br>${best.name}</h3><p>${best.desc}</p><div class="r-actions"><button class="btn dark" data-qadd="${best.id}">50 ml · ${eur(129)}</button><button class="btn ghost" style="border-color:rgba(13,11,9,.3)" data-q3d="${P.indexOf(best)}">In 3D ansehen</button><button class="btn" data-qre style="text-decoration:underline">Neu starten</button></div></div></div></div>`;}
+    $('#quiz').innerHTML=`<div class="qstep on"><div class="result"><img src="${images[best.id]||''}" style="--bgc:${best.bg}" alt=""><div><div class="match">${pct} % Match</div><h3>${best.no}<br>${best.name}</h3><p>${best.desc}</p><div class="r-actions"><button class="btn dark" data-qadd="${best.id}">50 ml · ${eur(129)}</button><button class="btn ghost" style="border-color:rgba(13,11,9,.3)" data-q3d="${P.indexOf(best)}">Im Bild ansehen</button><button class="btn" data-qre style="text-decoration:underline">Neu starten</button></div></div></div></div>`;}
 }
 $('#quiz').addEventListener('click',e=>{const o=e.target.closest('[data-o]');
   if(o){Object.entries(Q[qi].o[+o.dataset.o][2]).forEach(([k,v])=>score[k]=(score[k]||0)+v);qi++;renderQuiz()}
@@ -887,181 +900,44 @@ function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&2
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScent(+b.dataset.i)});
 let lastAct=-1;renderActs();
 
-/* ================= THREE ================= */
-function makeLabel(p){
-  const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');
-  const light=p.id==='n05';x.fillStyle=light?'rgba(30,24,18,.92)':'rgba(246,238,224,.95)';x.textAlign='center';
-  x.font='400 70px "Instrument Serif", Georgia, serif';
-  const s='AURÈNE';let w=0;const sp=10;for(const ch of s)w+=x.measureText(ch).width+sp;let px=256-w/2;x.textAlign='left';
-  for(const ch of s){x.fillText(ch,px,180);px+=x.measureText(ch).width+sp}
-  x.textAlign='center';x.fillRect(206,214,100,1.5);
-  x.font='italic 400 54px "Instrument Serif", Georgia, serif';x.fillText(p.name,256,300);
-  x.font='500 20px "Inter Tight", sans-serif';x.fillText(p.no+'  ·  EAU DE PARFUM',256,360);
-  x.font='400 17px "Inter Tight", sans-serif';x.globalAlpha=.7;x.fillText('50 ML  ·  1.7 FL.OZ.  ·  BERLIN',256,395);
-  const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t;
-}
-function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
-function box(w,h,d,r,b){const g=new THREE.ExtrudeGeometry(rr(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:6,curveSegments:16});g.center();return g}
-function makeEnv(renderer,scene){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;pm.dispose()}
-function createBottle(p){
-  const g=new THREE.Group();
-  const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,thickness:.9,ior:1.5,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.4,specularIntensity:1,attenuationColor:new THREE.Color('#f4efe6'),attenuationDistance:4});
-  const body=new THREE.Mesh(box(1.5,1.9,.82,.16,.07),glass);g.add(body);
-  const liqMat=new THREE.MeshPhysicalMaterial({color:new THREE.Color(p.liquid),roughness:.18,metalness:0,clearcoat:1,clearcoatRoughness:.1,sheen:1,sheenColor:new THREE.Color(p.liquid),envMapIntensity:.9});
-  liqMat.emissive=new THREE.Color(p.liquid);liqMat.emissiveIntensity=.12;
-  const liq=new THREE.Mesh(box(1.24,1.32,.56,.1,.03),liqMat);liq.position.y=-.2;g.add(liq);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.28,48),glass);neck.position.y=1.08;g.add(neck);
-  const capMat=new THREE.MeshPhysicalMaterial({color:new THREE.Color(p.cap),metalness:1,roughness:.22,clearcoat:.6,envMapIntensity:1.3});
-  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.19,.21,.1,48),capMat);collar.position.y=1.06;g.add(collar);
-  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.12,24),capMat);stem.position.y=1.2;g.add(stem);
-  const cap=new THREE.Group();const capM=new THREE.Mesh(box(.78,.62,.78,.08,.03),capMat);cap.add(capM);
-  const capTop=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.02,48),new THREE.MeshPhysicalMaterial({color:new THREE.Color(p.cap),metalness:1,roughness:.55}));capTop.position.y=.33;cap.add(capTop);
-  cap.position.y=1.47;cap.userData.y=1.47;g.add(cap);
-  const label=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.15),new THREE.MeshBasicMaterial({map:makeLabel(p),transparent:true,depthWrite:false}));
-  label.position.set(0,.02,.485);g.add(label);
-  return {g,liqMat,capMat,cap,label,capTopMat:capTop.material};
-}
-
-function initThree(){
-  const canvas=$('#gl');
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile()?1.6:2));
-  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-  const scene=new THREE.Scene();makeEnv(renderer,scene);
-  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9);
-  const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(3,4,5);scene.add(key);
-  const rim=new THREE.PointLight(new THREE.Color(P[0].accent),6,12);rim.position.set(-3,1,-2);scene.add(rim);
-  const rim2=new THREE.PointLight(0xffffff,3,12);rim2.position.set(3,-1,-3);scene.add(rim2);
-  // backdrop disc (gives refraction something to bend)
-  const bd=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:new THREE.Color(P[0].accent),transparent:true,opacity:.0}));
-  const B0=createBottle(P[0]);const root=new THREE.Group();root.add(B0.g);scene.add(root);
-  // background stripes behind bottle for refraction
-  const stripes=new THREE.Group();for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.05,5),new THREE.MeshBasicMaterial({color:0xefe7da,transparent:true,opacity:.18}));m.position.set(-1.5+i*.5,0,-1.4);stripes.add(m)}root.add(stripes);
-  // dust
-  const N=isMobile()?350:800;const pg=new THREE.BufferGeometry();const pos=new Float32Array(N*3),spd=new Float32Array(N);
-  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6-1;spd[i]=.1+Math.random()*.4}
-  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const sc=document.createElement('canvas');sc.width=sc.height=64;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,64,64);
-  const spr=new THREE.CanvasTexture(sc);
-  const dustMat=new THREE.PointsMaterial({size:.05,map:spr,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(P[0].accent),opacity:.8});
-  scene.add(new THREE.Points(pg,dustMat));
-  // spray particles
-  const SN=500;const sgeo=new THREE.BufferGeometry();const sp=new Float32Array(SN*3),sv=new Float32Array(SN*3),sl=new Float32Array(SN);
-  for(let i=0;i<SN;i++){sp[i*3+1]=-999}
-  sgeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
-  const sprayMat=new THREE.PointsMaterial({size:.09,map:spr,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffffff,opacity:.55});
-  scene.add(new THREE.Points(sgeo,sprayMat));let sIdx=0;
-  function spray(){const np=new THREE.Vector3(0,1.25,0);B0.g.localToWorld(np);
-    for(let k=0;k<260;k++){const i=sIdx++%SN;sp[i*3]=np.x;sp[i*3+1]=np.y;sp[i*3+2]=np.z;
-      const a=(Math.random()-.5)*.9,b=(Math.random()-.5)*.6;sv[i*3]=-Math.cos(a)*(2+Math.random()*3);sv[i*3+1]=Math.sin(b)*2+.6;sv[i*3+2]=Math.sin(a)*2+1;sl[i]=1+Math.random()*.8}
-    tCap=.5;setTimeout(()=>tCap=0,700)}
-  $('#spray').onclick=spray;
-
-  // snapshots for product imagery
-  (function snapshots(){const r2=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r2.setSize(600,750,false);r2.setPixelRatio(1);
-    r2.outputEncoding=THREE.sRGBEncoding;r2.toneMapping=THREE.ACESFilmicToneMapping;
-    const s2=new THREE.Scene();makeEnv(r2,s2);const c2=new THREE.PerspectiveCamera(30,600/750,.1,100);c2.position.set(0,.1,8.2);
-    const l=new THREE.DirectionalLight(0xffffff,1.3);l.position.set(3,4,5);s2.add(l);
-    P.forEach(p=>{const b=createBottle(p);b.g.rotation.set(.05,-.45,0);b.g.position.y=-.15;s2.add(b.g);
-      const sh=new THREE.Mesh(new THREE.CircleGeometry(1.3,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.2;sh.scale.set(1,.35,1);s2.add(sh);
-      // backdrop stripes so glass reads
-      const bgp=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshBasicMaterial({color:new THREE.Color(p.bg)}));bgp.position.z=-3;s2.add(bgp);
-      r2.render(s2,c2);images[p.id]=r2.domElement.toDataURL('image/jpeg',.88);
-      s2.remove(b.g);s2.remove(sh);s2.remove(bgp)});
-    r2.dispose();r2.forceContextLoss&&r2.forceContextLoss();
-    $$('img[data-img]').forEach(im=>im.src=images[im.dataset.img]);
-  })();
-
-  // state
-  let tColor=new THREE.Color(P[0].liquid),tCapC=new THREE.Color(P[0].cap),tAcc=new THREE.Color(P[0].accent),tCap=0,capLift=0;
-  window.B={setScent(p){tColor.set(p.liquid);tCapC.set(p.cap);tAcc.set(p.accent);
-      B0.label.material.map.dispose();B0.label.material.map=makeLabel(p);B0.label.material.needsUpdate=true;
-      spin+=Math.PI*1.2;pulse=1}};
-  let spin=0,dragV=0,dragging=false,lastX=0,pulse=0;
-  const drag=$('#drag');
-  drag.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX});
-  addEventListener('pointerup',()=>dragging=false);
-  addEventListener('pointermove',e=>{if(dragging){dragV=(e.clientX-lastX)*.012;spin+=dragV;lastX=e.clientX}});
-  let tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
-
-  function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-  resize();addEventListener('resize',resize);
-
-  // stages
-  const stageEls=$$('[data-stage]');
-  const S=()=>isMobile()?{hero:{x:0,y:.95,s:.72,r:-.3,cap:0},akte:{x:0,y:1.15,s:.6,r:0,cap:0},flakon:{x:0,y:-.35,s:.82,r:-.5,cap:1}}
-                       :{hero:{x:1.55,y:-.05,s:1.05,r:-.35,cap:0},akte:{x:-1.75,y:-.05,s:1.05,r:0,cap:0},flakon:{x:0,y:-.45,s:1.12,r:-.5,cap:1}};
-  const st={x:1.55,y:0,s:1,r:0,cap:0,op:1};
-  const hs=[['Magnetkappe aus Zamak',0,1.8,0,1],['Schraubhals – nachfüllbar',0.2,1.1,0,0],['12 mm massiver Glasboden',.6,-.98,.4,0],['100 % recyceltes Glas',-.75,.4,.4,1]];
-  $('#hotspots').innerHTML=hs.map(h=>`<div class="hs ${h[4]?'l':''}"><i></i><span>${h[0]}</span></div>`).join('');
-  const hsEls=$$('#hotspots .hs');const v=new THREE.Vector3();
-
-  let last=performance.now();
-  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-    // stage weights
-    const vh=innerHeight,mid=vh/2;let W={},tot=0,akteP=0,flakP=0;
-    stageEls.forEach(el=>{const r=el.getBoundingClientRect();let w;
-      if(mid>=r.top&&mid<=r.bottom)w=1;else{const d=mid<r.top?r.top-mid:mid-r.bottom;w=clamp(1-d/(vh*.55))}
-      W[el.dataset.stage]=w;tot+=w;
-      if(el.dataset.stage==='akte')akteP=clamp(-r.top/(r.height-vh));
-      if(el.dataset.stage==='flakon')flakP=clamp(-r.top/(r.height-vh));});
-    const stages=S();const tgt={x:0,y:0,s:0,r:0,cap:0};
-    if(tot>0){for(const k in W){const w=W[k]/tot;for(const p in tgt)tgt[p]+=stages[k][p]*w}}
-    else Object.assign(tgt,stages.flakon);
-    tgt.cap*=smooth(clamp(flakP*1.6));
-    const k=1-Math.pow(.0015,dt);
-    for(const p in tgt)st[p]=lerp(st[p],tgt[p],k);
-    st.op=lerp(st.op,clamp(Math.max(...Object.values(W))*1.4),k);
-    canvas.style.opacity=st.op.toFixed(3);
-    // akte progress
-    if(W.akte>0.5){const a=Math.min(2,Math.floor(akteP*3));if(a!==lastAct){lastAct=a;$$('.act').forEach((el,i)=>el.classList.toggle('on',i===a));
-        $$('#floaters span').forEach((s,i)=>{const on=+s.dataset.g<=a;s.style.opacity=on?(+s.dataset.g===a?1:.35):0})}
+/* ================= FOTO-BÜHNE (statt 3D) ================= */
+function initPhotos(){
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroImgs=$$('#phHero img'), noteImgs=$$('#phNotes img'), fl=$('#phFlakon img');
+  window.B={setScent(p){const i=P.indexOf(p);heroImgs.forEach((im,j)=>im.classList.toggle('on',j===i))}};
+  let tx=0,ty=0,sx=0,sy=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  const akte=$('#duefte'), flak=$('#flakon'), hero=$('#hero');
+  function frame(){
+    const vh=innerHeight;
+    sx+=(tx-sx)*.06;sy+=(ty-sy)*.06;
+    // Hero: leichtes Schweben + Maus-Parallax + Zoom beim Rausscrollen
+    const hr=hero.getBoundingClientRect(), hp=clamp(-hr.top/vh);
+    if(!rm)$('#phHero').style.transform=`translate3d(${(-sx*18).toFixed(1)}px,${(-sy*14+hp*60).toFixed(1)}px,0) scale(${(1.04+hp*.08).toFixed(3)})`;
+    // Akte: Foto je Duftnote, Ken-Burns-Zoom
+    const ar=akte.getBoundingClientRect(), akteP=clamp(-ar.top/(ar.height-vh)), inA=ar.top<vh*.5&&ar.bottom>vh*.5;
+    if(inA){const a=Math.min(2,Math.floor(akteP*3));if(a!==lastAct){lastAct=a;$$('.act').forEach((el,i)=>el.classList.toggle('on',i===a));noteImgs.forEach((im,i)=>im.classList.toggle('on',i===a));
+        $$('#floaters span').forEach(s=>{const on=+s.dataset.g<=a;s.style.opacity=on?(+s.dataset.g===a?1:.35):0})}
       $$('.progress b').forEach((b,i)=>b.style.transform=`scaleY(${clamp(akteP*3-i)})`);
-      const F=$$('#floaters span');F.forEach((s,i)=>{const ang=+s.dataset.a+akteP*2.4;const R=isMobile()?Math.min(innerWidth*.38,170):Math.min(innerWidth*.2,260);
+      if(!rm)noteImgs.forEach(im=>im.style.transform=`scale(${(1.04+(akteP*3%1)*.06).toFixed(3)}) translate3d(${(-sx*10).toFixed(1)}px,${(-sy*8).toFixed(1)}px,0)`);
+      const F=$$('#floaters span');F.forEach((s,i)=>{const ang=+s.dataset.a+akteP*2.4;const R=isMobile()?Math.min(innerWidth*.36,160):Math.min(innerWidth*.2,250);
         const cxp=isMobile()?innerWidth/2:innerWidth*.24,cyp=isMobile()?innerHeight*.28:innerHeight/2;
         s.style.transform=`translate(${cxp+Math.cos(ang)*R-40}px,${cyp+Math.sin(ang)*R*.75}px)`});
     }
-    // motion
-    spin+=dragV;dragV*=.92;
-    const auto=dragging?0:dt*.35;spin+=auto*(W.flakon>.5?.4:1);
-    const rotY=st.r+spin+(W.akte>.5?akteP*Math.PI*2:0);
-    root.position.set(st.x,st.y+Math.sin(now/1400)*.06,0);
-    root.scale.setScalar(st.s*(1+pulse*.06));pulse*=.92;
-    B0.g.rotation.y=lerp(B0.g.rotation.y,rotY,k*1.5);
-    B0.g.rotation.x=lerp(B0.g.rotation.x,ty*.25+.06,k);B0.g.rotation.z=lerp(B0.g.rotation.z,-tx*.12,k);
-    capLift=lerp(capLift,st.cap*.95+tCap*.1,k);B0.cap.position.y=B0.cap.userData.y+capLift;B0.cap.rotation.y=capLift*1.2;
-    stripes.rotation.y=-B0.g.rotation.y*.0;
-    B0.liqMat.color.lerp(tColor,k);B0.liqMat.emissive.lerp(tColor,k);B0.liqMat.sheenColor.lerp(tColor,k);
-    B0.capMat.color.lerp(tCapC,k);B0.capTopMat.color.lerp(tCapC,k);
-    rim.color.lerp(tAcc,k);dustMat.color.lerp(tAcc,k);
-    // dust drift
-    const a=pg.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=spd[i]*dt*.3;a[i*3]+=Math.sin(now/2000+i)*dt*.03;if(a[i*3+1]>4.5)a[i*3+1]=-4.5}
-    pg.attributes.position.needsUpdate=true;
-    // spray
-    for(let i=0;i<SN;i++){if(sl[i]>0){sl[i]-=dt*.9;sp[i*3]+=sv[i*3]*dt;sp[i*3+1]+=sv[i*3+1]*dt;sp[i*3+2]+=sv[i*3+2]*dt;sv[i*3]*=.96;sv[i*3+1]=sv[i*3+1]*.96-.15*dt;sv[i*3+2]*=.96;if(sl[i]<=0)sp[i*3+1]=-999}}
-    sgeo.attributes.position.needsUpdate=true;
-    cam.position.x=lerp(cam.position.x,tx*.4,k*.5);cam.position.y=lerp(cam.position.y,-ty*.3,k*.5);cam.lookAt(0,0,0);
-    renderer.render(scene,cam);
-    // hotspots
-    const hop=clamp((W.flakon-.6)*2.5)*smooth(clamp(flakP*2));$('#hotspots').style.opacity=hop.toFixed(2);
-    if(hop>0){root.updateMatrixWorld();hsEls.forEach((el,i)=>{const h=hs[i];v.set(h[1],h[2]+(i===0?capLift:0),h[3]);B0.g.localToWorld(v);v.project(cam);
-      let x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;const off=h[4]?-el.offsetWidth+6:-6;
-      el.style.transform=`translate(${x+off}px,${y-6}px)`})}
-    document.documentElement.style.setProperty('--gx',((root.position.x/8+.5)*100).toFixed(1)+'%');
-    // cursor
-    cx+= (mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;
+    // Flakon: Zoom & Aufhellen beim Scrollen
+    const fr=flak.getBoundingClientRect(), fp=clamp(-fr.top/(fr.height-vh));
+    if(fr.top<vh&&fr.bottom>0&&!rm)fl.style.transform=`scale(${(1.18-fp*.16).toFixed(3)}) translate3d(${(-sx*12).toFixed(1)}px,${(fp*-30).toFixed(1)}px,0)`;
+    cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }
 
 /* ================= BOOT ================= */
-let pct=0;const pi=setInterval(()=>{pct=Math.min(pct+Math.random()*12,window.THREE?96:80);$('#pct').textContent=Math.floor(pct)},90);
+let pct=0;const pi=setInterval(()=>{pct=Math.min(pct+Math.random()*16,96);$('#pct').textContent=Math.floor(pct)},90);
 function finish(){clearInterval(pi);$('#pct').textContent=100;setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},250)}
 function fallbackCursor(){(function f(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})()}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
-  try{if(!window.THREE||!THREE.RoomEnvironment)throw 0;initThree()}
-  catch(e){console.warn('3D nicht verfügbar',e);$('#gl').style.display='none';fallbackCursor();}
+  initPhotos();
   finish();
 });
 setTimeout(()=>{if(!document.body.classList.contains('ready'))finish()},5000);
@@ -1071,7 +947,7 @@ setTimeout(()=>{if(!document.body.classList.contains('ready'))finish()},5000);
 (()=>{const els=[...document.querySelectorAll('[data-par]')];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 let raf=0;const upd=()=>{raf=0;const vh=innerHeight;els.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const k=(r.top+r.height/2-vh/2)/vh;const img=el.querySelector('img');img.style.setProperty('--py',(k*-60).toFixed(1)+'px');img.style.setProperty('--ps',(1.06-Math.max(-.04,Math.min(.04,k*.04))).toFixed(3));});};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.note.reveal').forEach(n=>io.observe(n));})();
+})();
 </script>
 </body>
 </html>

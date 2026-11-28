@@ -184,14 +184,14 @@ Speicher dir den Beitrag, wenn du bald eine Website oder ein neues Logo brauchst
 
 # 04–09 – Projekte
 POSTS.append(('04-aurene', project(4, 'aurene', 'PARFUM-SHOP', 'AURÈNE', 'Maison de Parfum · Online-Shop',
-    [('3D-Flakon', 'Der Duft dreht sich in 3D – man will ihn anfassen.'), ('Duftfinder', 'In 30 Sekunden zum passenden Parfum.'), ('Shop & Warenkorb', 'Kaufen ohne Umwege.')]),
+    [('Kampagnen-Look', 'Jeder Duft mit eigenem Bild – wie im Magazin.'), ('Duftfinder', 'In 30 Sekunden zum passenden Parfum.'), ('Shop & Warenkorb', 'Kaufen ohne Umwege.')]),
 f"""Ein Parfum-Shop, der sich nach Luxus anfühlt ✨
 
-Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: 3D-Flakon, Duftfinder, Warenkorb – und eine Seite, auf der man einfach länger bleiben will.
+Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: Kampagnen-Look, Duftnoten als Foto-Story, Duftfinder, Warenkorb – und eine Seite, auf der man einfach länger bleiben will.
 
 Wisch durch für mehr Screens 👉
 
-#onlineshop #webdesign #parfum #luxus #ecommerce #shopdesign #3dwebsite {TAGS_LOCAL}"""))
+#onlineshop #webdesign #parfum #luxus #ecommerce #shopdesign {TAGS_LOCAL}"""))
 POSTS.append(('05-la-mome-plage', project(5, 'lamome', 'KONZEPT · GASTRONOMIE', 'La Môme Plage', 'Website-Konzept für ein Strandrestaurant',
     [('Golden Hour', 'Creme, Terrakotta, Gold – die Seite fühlt sich nach Abendsonne an.'), ('Ganze Karte online', 'Alle Gerichte mit Preisen, sortiert nach Kategorie.'), ('Reservierung · FR/EN', 'Tisch oder Transat anfragen, zweisprachig auf Knopfdruck.')],
     spec='Unbeauftragtes Konzept · keine Verbindung zu La Môme Plage'),
@@ -230,7 +230,7 @@ Unbeauftragte Spec-Arbeit, keine Verbindung zu Red Bull. Gemacht, um zu zeigen, 
 
 Soll ich so etwas für dein Produkt bauen? Schreib mir 👇
 
-#3dwebsite #threejs #webdesign #produktdesign #creativecoding #specwork #webdevelopment #motiondesign {TAGS_LOCAL}"""))
+#threejs #webdesign #produktdesign #creativecoding #specwork #webdevelopment #motiondesign {TAGS_LOCAL}"""))
 POSTS.append(('08-elektrotechnik-beschte', project(8, 'beschte', 'KONZEPT · HANDWERK', 'Elektrotechnik Beschte', 'Website-Konzept für einen Meisterbetrieb',
     [('24/7-Notdienst oben', 'Die wichtigste Nummer sofort sichtbar.'), ('9 Leistungen', 'Von Photovoltaik bis Wallbox – klar sortiert.'), ('Chatbot & Karriere', 'Anfragen auch nach Feierabend, Bewerber inklusive.')],
     spec='Konzeptprojekt · Kontaktdaten sind Platzhalter'),

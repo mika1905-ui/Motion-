@@ -126,7 +126,7 @@ Speicher dir den Beitrag, wenn du bald eine Website brauchst 📌
 ```
 Parfum-Shop, der sich nach Luxus anfühlt ✨
 
-Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: 3D-Flakon, Duftfinder, Warenkorb – und eine Seite, auf der man einfach länger bleiben will.
+Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: Kampagnen-Look, Duftnoten als Foto-Story, Duftfinder, Warenkorb – und eine Seite, auf der man einfach länger bleiben will.
 
 Wischen für mehr Screens 👉
 
