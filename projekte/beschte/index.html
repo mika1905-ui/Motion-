@@ -241,6 +241,20 @@ footer a:hover{color:var(--volt)}
 .chat-input input:focus{border-color:var(--volt-2)}
 .chat-input button{width:44px;height:44px;border-radius:50%;border:0;background:var(--volt);color:var(--navy);cursor:pointer;display:grid;place-items:center;flex:none}
 @media(max-width:520px){.chat{right:12px;bottom:92px;height:calc(100vh - 120px)}.chat-teaser{display:none}}
+
+/* Fotos */
+.hero{background:linear-gradient(90deg,rgba(14,23,38,.97) 0%,rgba(14,23,38,.9) 38%,rgba(14,23,38,.55) 70%,rgba(14,23,38,.35) 100%),url(img/elektriker.webp) 70% 30%/cover no-repeat,var(--navy)}
+.hero .bolt-bg{opacity:.04}
+.svc .ph{margin:-30px -30px 22px;height:180px;overflow:hidden;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;position:relative}
+.svc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.svc:hover .ph img{transform:scale(1.06)}
+.svc .ph + .ico{margin-top:-50px;position:relative;z-index:2;box-shadow:0 8px 20px rgba(14,23,38,.25)}
+.about-visual{background:var(--navy)}
+.about-visual > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,23,38,.85),rgba(14,23,38,.1) 55%)}
+.about-visual .seal,.about-visual .tag{z-index:2}
+.about-visual .seal{position:absolute;top:22px;right:22px;width:150px;height:150px}.about-visual .seal b{font-size:42px}
+@media(max-width:900px){.hero{background:linear-gradient(180deg,rgba(14,23,38,.82) 0%,rgba(14,23,38,.95) 55%,var(--navy) 100%),url(img/elektriker-sm.webp) 70% 0/cover no-repeat,var(--navy)}.svc .ph{height:160px}}
 </style>
 </head>
 <body>
@@ -327,24 +341,28 @@ footer a:hover{color:var(--volt)}
     </div>
     <div class="services-grid">
       <article class="svc">
+        <div class="ph"><img src="img/elektriker-sm.webp" alt="" loading="lazy"></div>
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/></svg></div>
         <h3>Elektroinstallation</h3>
         <p>Neubau, Umbau und Altbausanierung – fachgerecht geplant und sauber ausgeführt.</p>
         <ul><li>Neubau & Sanierung</li><li>Zählerschrank & Unterverteilung</li><li>Beleuchtungskonzepte</li></ul>
       </article>
       <article class="svc feature">
+        <div class="ph"><img src="img/photovoltaik-sm.webp" alt="" loading="lazy"></div>
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
         <h3>Photovoltaik & Speicher</h3>
         <p>Eigener Strom vom Dach – inklusive Planung, Anmeldung beim Netzbetreiber und Batteriespeicher.</p>
         <ul><li>PV-Anlagen & Balkonkraftwerke</li><li>Stromspeicher</li><li>Energiemanagement</li></ul>
       </article>
       <article class="svc">
+        <div class="ph"><img src="img/wallbox-sm.webp" alt="" loading="lazy"></div>
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14l-1.5-6h-11z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M13 3l-2 4h3l-2 4"/></svg></div>
         <h3>Wallbox & E-Mobilität</h3>
         <p>Laden Sie Ihr E-Auto bequem zu Hause oder am Firmenparkplatz.</p>
         <ul><li>Beratung & Installation</li><li>Anmeldung beim Netzbetreiber</li><li>Lastmanagement für mehrere Ladepunkte</li></ul>
       </article>
       <article class="svc">
+        <div class="ph"><img src="img/smarthome-sm.webp" alt="" loading="lazy"></div>
         <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 14a4 4 0 0 1 6 0M10.5 16.5a1.5 1.5 0 0 1 3 0"/></svg></div>
         <h3>Smart Home</h3>
         <p>Licht, Heizung, Rollläden und Sicherheit intelligent vernetzt – per App oder Sprache.</p>
@@ -402,7 +420,8 @@ footer a:hover{color:var(--volt)}
 <section id="ueber-uns" class="about">
   <div class="wrap about-grid">
     <div class="about-visual">
-      <svg class="circuit" viewBox="0 0 400 500" fill="none" stroke="#FFC93C" stroke-width="1.5">
+      <img src="img/transporter-sm.webp" alt="Servicefahrzeug mit Werkzeug vor einem Einfamilienhaus" loading="lazy">
+      <svg class="circuit" style="display:none" viewBox="0 0 400 500" fill="none" stroke="#FFC93C" stroke-width="1.5">
         <path d="M0 80h120v80h100V40h180M0 260h60v-60h140v120h200M40 500V380h120v-60h120v180M300 0v120h-60v60"/>
         <circle cx="120" cy="80" r="5"/><circle cx="220" cy="160" r="5"/><circle cx="200" cy="320" r="5"/><circle cx="160" cy="380" r="5"/><circle cx="240" cy="180" r="5"/>
       </svg>
