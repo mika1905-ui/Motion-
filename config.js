@@ -12,7 +12,7 @@ window.CONFIG = {
 
   email: '',                             // z. B. 'hallo@scrollwerk.de'  ← sobald du die Mail-Adresse hast
   phone: '',                             // z. B. '+49 170 1234567'
-  whatsapp: '',                          // nur Ziffern mit Ländervorwahl, z. B. '491701234567'
+  whatsapp: '491621921155',                        // nur Ziffern mit Ländervorwahl, z. B. '491701234567'
 
   // Impressum-Anschrift (Pflicht für Geschäftsseiten)
   street: '',                            // z. B. 'Musterstraße 1'
