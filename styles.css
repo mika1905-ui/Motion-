@@ -1237,7 +1237,7 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
   border: calc(var(--w) * .035) solid #0d0d12; background: #0d0d12;
   box-shadow: 0 34px 70px -26px rgba(18,18,30,.5), 0 0 0 1px rgba(255,255,255,.08), 0 0 60px -10px color-mix(in srgb, var(--c) 45%, transparent);
   transform: translateX(-50%) translateX(calc(var(--i) * var(--w) * (.8 + .2 * var(--s)))) translateY(calc(var(--a) * var(--w) * (.13 + .04 * var(--s)) - var(--s) * var(--w) * .1)) rotate(calc(var(--i) * (7deg + 3deg * var(--s))));
-  transition: transform .15s linear; will-change: transform; }
+  transition: transform .15s linear; }
 .hf img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .hero .hero-trust.reveal { transition-delay: .6s; }
 .hero .hero-fan.reveal { transition-delay: .75s; }
@@ -1535,3 +1535,7 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
 @media (max-width: 760px) { .hero-bg img { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .hero-bg picture, .hero-bg img { animation: none; } .hero-bg picture:not(:first-child) { display: none; } }
 html.still .hero-bg picture, html.still .hero-bg img { animation-play-state: paused; }
+
+/* Handys im Fächer gestochen scharf (kein Rastern der Ebene) */
+.hf { will-change: auto; backface-visibility: hidden; -webkit-font-smoothing: antialiased; }
+.hf img { image-rendering: auto; }
