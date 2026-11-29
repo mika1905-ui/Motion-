@@ -30,7 +30,7 @@ Danke dir! Ich bin gerade nicht am Handy, melde mich aber spätestens am nächst
 - `/pakete` → Fertige Pakete für deine Branche (Gastro, Handwerk, Praxis, Beauty, Immobilien, Shop): scrollwerk.de/pakete.html
 - `/danke` → Danke für dein Vertrauen! Ich melde mich mit dem nächsten Schritt.
 
-**Katalog** (optional): 4 Einträge – Website (ab 1.290 €), Onepager (ab 690 €), Werbeclip (ab 249 €), Chatbot (ab 390 €), jeweils mit einem Bild aus dem Portfolio und Link zu scrollwerk.de.
+**Katalog:** komplett fertig im Ordner `katalog/` – 19 Bilder (1200 × 1200) und alle Texte in `katalog/Katalog-Texte.md`. Schnellantwort `/katalog` siehe dort.
 
 ## Rechtlich
 - Werbung per WhatsApp nur an Kontakte, die dir **selbst geschrieben** oder zugestimmt haben (siehe Notiz zur Akquise).
