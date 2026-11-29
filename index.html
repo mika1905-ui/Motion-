@@ -15,14 +15,14 @@
 <link rel="icon" href="brand/scrollwerk-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261129h">
+<link rel="stylesheet" href="styles.css?v=20261129j">
 </head>
 <body data-page="start">
 <main>
 
   <!-- ───────── EINSTIEG + PROJEKT-KARUSSELL ───────── -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><video id="heroBg" muted loop playsinline preload="metadata" poster="img/hero-bg.jpg"></video></div>
+    <div class="hero-bg" aria-hidden="true"><picture style="--k:0"><source media="(max-width: 760px)" srcset="img/hb1-m.webp"><img src="img/hb1.webp" alt="" decoding="async" fetchpriority="high"></picture><picture style="--k:1"><source media="(max-width: 760px)" srcset="img/hb2-m.webp"><img src="img/hb2.webp" alt="" decoding="async" loading="lazy"></picture><picture style="--k:2"><source media="(max-width: 760px)" srcset="img/hb3-m.webp"><img src="img/hb3.webp" alt="" decoding="async" loading="lazy"></picture><picture style="--k:3"><source media="(max-width: 760px)" srcset="img/hb4-m.webp"><img src="img/hb4.webp" alt="" decoding="async" loading="lazy"></picture><picture style="--k:4"><source media="(max-width: 760px)" srcset="img/hb5-m.webp"><img src="img/hb5.webp" alt="" decoding="async" loading="lazy"></picture></div>
     <p class="eyebrow reveal"><span class="pulse"></span><span>Freie Kapazitäten</span><span class="eb-reg">&nbsp;·&nbsp;<span data-cfg="region">Bielefeld, OWL &amp; remote</span></span></p>
     <h1 class="hero-title">
       <span class="line"><span>Hier hört das</span></span>
@@ -213,10 +213,10 @@
   </section>
 </main>
 
-<script src="config.js?v=20261129h"></script>
-<script src="data.js?v=20261129h"></script>
-<script src="site.js?v=20261129h"></script>
-<script src="carousel.js?v=20261129h"></script>
+<script src="config.js?v=20261129j"></script>
+<script src="data.js?v=20261129j"></script>
+<script src="site.js?v=20261129j"></script>
+<script src="carousel.js?v=20261129j"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
@@ -226,12 +226,6 @@
   const fan = fanIds.map(id => PROJECTS.find(p => p.id === id)).filter(p => p && p.mobile);
   document.getElementById('heroFan').innerHTML = fan.map((p, i) => `<span class="hf" style="--i:${i - (fan.length - 1) / 2};--a:${Math.abs(i - (fan.length - 1) / 2)};--z:${10 - Math.abs(i - (fan.length - 1) / 2)};--c:${p.color}"><img src="${esc(p.mobile)}" alt="" decoding="async" fetchpriority="${i === 2 ? 'high' : 'low'}"></span>`).join('');
   const fanEl = document.getElementById('heroFan');
-  // Hintergrund-Video: passende Datei je Bildschirm, nur ohne „Bewegung reduzieren“
-  const hv = document.getElementById('heroBg');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('still')) {
-    hv.src = matchMedia('(max-width: 760px)').matches ? 'video/hero-bg-m.mp4' : 'video/hero-bg.mp4';
-    hv.play().catch(() => {});
-  }
   // Handys folgen dezent der Maus (nur mit Maus/Trackpad)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let tx = 0, ty = 0, cx = 0, cy = 0, run = false;
