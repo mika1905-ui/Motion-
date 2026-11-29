@@ -32,7 +32,7 @@ window.PROJECTS = [
     text: 'Website-Konzept für ein Strandrestaurant an der Croisette: Golden-Hour-Look in Creme und Terrakotta, Tagesverlauf zum Wischen, die komplette Saisonkarte mit Kategorie-Leiste, Midô-Sushi, Reservierungsanfrage und Französisch/Englisch auf Knopfdruck.',
     tags: ['Konzept', 'Gastronomie', 'Zweisprachig', 'Reservierung'], note: 'Unbeauftragtes Konzept (Spec-Arbeit) – keine Verbindung zu La Môme Plage. Name, Marke und Fotos gehören ihren Inhabern.' },
   { id: 'speisekarte', kind: 'web', branche: 'gastro', title: 'Café Weidenhof', sub: 'Digitale Speisekarte mit QR-Code', color: '#b4532a',
-    live: 'projekte/speisekarte/', images: ['img/speisekarte-2.webp', 'img/speisekarte-1.webp', 'img/speisekarte-3.webp'], mobile: 'img/speisekarte-mobile.webp',
+    live: 'projekte/speisekarte/', images: ['img/speisekarte-1.webp', 'img/speisekarte-3.webp', 'img/speisekarte-2.webp'], mobile: 'img/speisekarte-mobile.webp',
     text: 'QR-Code auf den Tisch, Gäste scannen – fertig. Kategorien zum Wischen, Suche, Vegan- und Vegetarisch-Filter, Allergene, „Jetzt geöffnet“ nach Uhrzeit und Deutsch/Englisch auf Knopfdruck. Preise ändern ohne Neudruck.',
     tags: ['QR-Code', 'Mobil zuerst', 'Zweisprachig'], note: 'Demo mit fiktivem Café.' },
   { id: 'redbull', kind: 'web', branche: 'food', title: 'Red Bull', sub: '3D-Produktseite · Spec-Arbeit', color: '#3d6bff', featured: true,

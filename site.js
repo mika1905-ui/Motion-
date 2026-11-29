@@ -336,7 +336,7 @@ updSel();
 if (!['kontakt', 'danke', 'preise'].includes(page) && !document.getElementById('pkMbar')) {
   const sb = document.createElement('a');
   sb.className = 'sticky-cta'; sb.href = 'kontakt.html#termin'; sb.hidden = true;
-  sb.innerHTML = `<img src="img/team/mika.png" alt="" width="36" height="36"><span><b>Gratis-Erstgespräch</b><small>15 Min. · kostenlos</small></span><i aria-hidden="true">→</i>`;
+  sb.innerHTML = `<img src="img/team/mika-avatar.webp" alt="" width="36" height="36"><span><b>Gratis-Erstgespräch</b><small>15 Min. · kostenlos</small></span><i aria-hidden="true">→</i>`;
   document.body.appendChild(sb);
   const mq = matchMedia('(max-width: 760px)');
   let footIn = false, raf = 0;
