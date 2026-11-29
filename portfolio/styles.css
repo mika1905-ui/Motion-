@@ -1511,3 +1511,9 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
 .hero-fan .hf { transform: translateX(-50%) translateX(calc(var(--i) * var(--w) * (.8 + .2 * var(--s)))) translateY(calc(var(--a) * var(--w) * (.13 + .04 * var(--s)) - var(--s) * var(--w) * .1)) rotate(calc(var(--i) * (7deg + 3deg * var(--s)))) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) * (1 + var(--a) * .25))); transition: transform .12s linear; }
 @media (max-width: 760px) { .hero-bg video { opacity: .16; } }
 .hero { overflow-x: visible; }
+/* Hintergrund sichtbarer, Text bleibt lesbar */
+.hero-bg video { opacity: .62; filter: saturate(.95); }
+.hero-bg::after { background:
+  radial-gradient(60% 52% at 50% 40%, rgba(246,245,240,.82), rgba(246,245,240,.35) 70%, rgba(246,245,240,.15)),
+  linear-gradient(180deg, rgba(246,245,240,.5) 0%, rgba(246,245,240,0) 25%, rgba(246,245,240,0) 70%, var(--bg) 100%); }
+@media (max-width: 760px) { .hero-bg video { opacity: .5; } }
