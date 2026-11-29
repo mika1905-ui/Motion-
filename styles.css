@@ -1484,3 +1484,6 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
 }
 @media (max-width: 760px) { .bx .ba-after { object-position: center top !important; } }
 @media (max-width: 760px) { .bx-stats small { font-size: 10.5px; } .bx-stats b { font-size: 24px; } }
+/* Handy-Screenshots nie strecken: immer zuschneiden statt verzerren */
+.web-card .pmob, .pcard img, .pm-slides img, .ba img, .hf img, .pj-cover, .pj-phone img, .pj-mphone img, .pj-browser img, .pk-ref img, .feature-media img { object-fit: cover; }
+.web-card .pmob, .hf img, .pj-phone img, .pj-mphone img, .pk-ref img { object-position: top center; }
