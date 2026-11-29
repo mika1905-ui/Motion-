@@ -1517,3 +1517,21 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
   radial-gradient(60% 52% at 50% 40%, rgba(246,245,240,.82), rgba(246,245,240,.35) 70%, rgba(246,245,240,.15)),
   linear-gradient(180deg, rgba(246,245,240,.5) 0%, rgba(246,245,240,0) 25%, rgba(246,245,240,0) 70%, var(--bg) 100%); }
 @media (max-width: 760px) { .hero-bg video { opacity: .5; } }
+/* Projekt-Reise: Pfeile */
+.pj-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.pj-nav { display: flex; gap: 8px; }
+.pj-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.85); color: var(--ink); font: 400 26px/1 'Inter Display', sans-serif; display: grid; place-items: center; padding: 0 0 3px; cursor: pointer; box-shadow: var(--shadow); transition: background .2s, transform .2s, opacity .2s; -webkit-tap-highlight-color: transparent; }
+.pj-arrow:hover:not(:disabled) { background: var(--ink); color: #fff; transform: translateY(-1px); }
+.pj-arrow:disabled { opacity: .35; cursor: default; box-shadow: none; }
+@media (max-width: 700px) { .pj-side { gap: 8px; } .pj-arrow { width: 40px; height: 40px; font-size: 22px; } }
+/* Hero-Hintergrund: Fotos per GPU überblenden + langsamer Zoom (statt Video → ruckelfrei) */
+.hero-bg picture { position: absolute; inset: 0; opacity: 0; animation: hbFade 30s linear infinite; animation-delay: calc(var(--k) * 6s); }
+.hero-bg picture:first-child { opacity: 1; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .62; filter: saturate(.95); transform: scale(1); animation: hbZoom 30s linear infinite; animation-delay: calc(var(--k) * 6s); will-change: transform; backface-visibility: hidden; }
+@keyframes hbFade { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes hbZoom { 0% { transform: scale(1); } 24% { transform: scale(1.08); } 100% { transform: scale(1.08); } }
+.hero-bg picture:first-child { animation-name: hbFade0; }
+@keyframes hbFade0 { 0% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 96% { opacity: 0; } 100% { opacity: 1; } }
+@media (max-width: 760px) { .hero-bg img { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .hero-bg picture, .hero-bg img { animation: none; } .hero-bg picture:not(:first-child) { display: none; } }
+html.still .hero-bg picture, html.still .hero-bg img { animation-play-state: paused; }

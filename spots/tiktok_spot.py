@@ -70,7 +70,7 @@ shot(5, 'clip', name='beschte', tag='HANDWERK', cap=[('Elektro-Meister', None), 
 shot(4, 'clip', name='redbull', tag='3D-PRODUKTSEITE', cap=[('Echte Dose.', None), ('In 3D.', G)], spec=True, speed=1.0)
 shot(3, 'clip', name='redflav', tag='3D-PRODUKTSEITE', cap=[('1 Tap –', None), ('neue Sorte.', G)], spec=True, speed=1.0, skip=4)
 shot(6, 'clip', name='redtray', tag='3D-PRODUKTSEITE', cap=[('24 Dosen.', None), ('1 Scroll.', G)], spec=True, speed=1.15, skip=4)
-for nm, label in [('aurene', 'PARFUM-SHOP'), ('vestier', 'LUXUS-IMMOBILIEN'), ('schwarzstich', 'TATTOO-STUDIO'), ('lumyx', 'SAAS · PRAXIS'), ('kryo', '3D-SHOP'), ('pablo', 'REBRAND')]:
+for nm, label in [('aurene', 'PARFUM-SHOP'), ('vestier', 'LUXUS-IMMOBILIEN'), ('schwarzstich', 'TATTOO-STUDIO'), ('lumyx', 'SAAS · PRAXIS'), ('kryo', '3D-SHOP')]:
     shot(1, 'clip', name=nm, tag=label, cap=[('Shops. Marken.', None), ('Studios.', G)], speed=1.0, montage=True)
 shot(6, 'clip', name='chat', tag='CHATBOT', cap=[('Antwortet', None), ('um 3 Uhr nachts.', G)], speed=0.72, skip=0, inset=True)
 END = shots[-1][1]

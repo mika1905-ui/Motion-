@@ -34,7 +34,8 @@
     <div class="pj-pin">
       <div class="pj-head">
         <div class="pj-title"><p class="kicker">Projekte</p><h2>Scroll dich <mark>durch</mark>.</h2></div>
-        <div class="pj-count" aria-hidden="true"><b>01</b><span>/ ${pad(N)}</span></div>
+        <div class="pj-side"><div class="pj-count" aria-hidden="true"><b>01</b><span>/ ${pad(N)}</span></div>
+          <div class="pj-nav"><button class="pj-arrow" type="button" data-dir="-1" aria-label="Vorheriges Projekt">‹</button><button class="pj-arrow" type="button" data-dir="1" aria-label="Nächstes Projekt">›</button></div></div>
       </div>
       <div class="pj-chips" role="tablist" aria-label="Nach Branche springen">
         <button class="pj-chip on" type="button" data-to="0" data-all>Alle <i>${N}</i></button>
@@ -85,6 +86,7 @@
     if (i === cur) return;
     if (cur >= 0) { items[cur].classList.remove('cur'); play(cur, false); }
     cur = i; const it = items[i]; it.classList.add('cur');
+    if (typeof updArrows === 'function') updArrows();
     const p = P[i];
     host.style.setProperty('--hc', p ? p.color : '#6A3BFF');
     countEl.textContent = pad(Math.min(N, i + 1));
@@ -118,6 +120,12 @@
     else view.scrollTo({ left: tx, behavior: 'smooth' });
   };
   chips.forEach(c => c.addEventListener('click', () => goTo(+c.dataset.to)));
+  // Pfeile links/rechts + Tastatur
+  const arrows = [...host.querySelectorAll('.pj-arrow')];
+  const stepTo = d => goTo(Math.max(0, Math.min(items.length - 1, (cur < 0 ? 0 : cur) + d)));
+  arrows.forEach(b => b.addEventListener('click', () => stepTo(+b.dataset.dir)));
+  host.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stepTo(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stepTo(-1); } });
+  const updArrows = () => { arrows[0].disabled = cur <= 0; arrows[1].disabled = cur >= items.length - 1; };
 
   // seitliches Wischen / Ziehen / Trackpad bewegt trotzdem mit (übersetzt in Scrollen)
   if (pinned) {
