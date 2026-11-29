@@ -179,6 +179,125 @@ window.SITE.soonCard = b => `
     <span class="soon-link">Projekt anfragen →</span>
   </a>`;
 
+/* ───────── Projektfenster-Galerie: wischen, Pfeile, antippen = Vollbild mit Zoom ───────── */
+const isPhone = () => matchMedia('(max-width: 700px)').matches;
+const shotsOf = p => {
+  const d = p.images.map(src => ({ src, m: false }));
+  if (!p.mobile) return d;
+  const m = { src: p.mobile, m: true };
+  return isPhone() ? [m, ...d] : [...d, m];   // Handy: zuerst die Handy-Ansicht, die ist in Originalgröße lesbar
+};
+const galleryHTML = p => {
+  const sh = shotsOf(p);
+  return `<div class="pm-media web"><div class="pm-gal">
+      <div class="pm-track">${sh.map((s, i) => `<button class="pm-shot${s.m ? ' is-m' : ''}" type="button" data-z="${i}" aria-label="${esc(p.title)}: Bild ${i + 1} vergrößern">
+        <img src="${s.src}" alt="${esc(p.title)} ${s.m ? 'Handy-Ansicht' : 'Ansicht ' + (i + 1)}" ${i ? 'loading="lazy"' : ''} decoding="async" draggable="false"></button>`).join('')}</div>
+      ${sh.length > 1 ? '<button class="pm-nav prev" type="button" aria-label="Vorheriges Bild">‹</button><button class="pm-nav next" type="button" aria-label="Nächstes Bild">›</button>' : ''}
+    </div>
+    <div class="pm-bar">${sh.length > 1 ? `<div class="pm-dots">${sh.map((_, i) => `<button type="button" aria-label="Bild ${i + 1}" class="${i ? '' : 'on'}" data-i="${i}"></button>`).join('')}</div>` : ''}
+      <span class="pm-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm1 2.5v2h2v2h-2v2h-2v-2h-2v-2h2v-2h2Z" fill="currentColor"/></svg>${isPhone() ? 'Antippen zum Vergrößern' : 'Klicken zum Vergrößern'}</span>
+    </div></div>`;
+};
+const initGallery = p => {
+  const tr = $('.pm-track', modal); if (!tr) return;
+  const shots = $$('.pm-shot', tr), dots = $$('.pm-dots button', modal), prev = $('.pm-nav.prev', modal), next = $('.pm-nav.next', modal);
+  let cur = 0;
+  const fitH = () => { const s = shots[cur]; if (s) tr.style.height = s.offsetHeight + 'px'; };
+  const go = i => { i = Math.max(0, Math.min(shots.length - 1, i)); tr.scrollTo({ left: shots[i].offsetLeft, behavior: 'smooth' }); };
+  const sync = () => {
+    const i = Math.round(tr.scrollLeft / (tr.clientWidth || 1)); if (i === cur && tr.style.height) return; cur = i;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    if (prev) { prev.disabled = i <= 0; next.disabled = i >= shots.length - 1; }
+    fitH();
+  };
+  tr.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.i)));
+  if (prev) { prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1)); }
+  shots.forEach(b => b.addEventListener('click', () => openZoom(shots.map(x => $('img', x).src), +b.dataset.z)));
+  $$('img', tr).forEach(im => im.complete || im.addEventListener('load', fitH, { once: true }));
+  modal._galKey = e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); };
+  tr.style.height = ''; cur = -1; sync(); addEventListener('resize', fitH);
+};
+
+/* Vollbild-Ansicht: Wischen zwischen Bildern, Doppeltippen/Klicken zoomt, zwei Finger zoomen stufenlos, gezoomt verschieben */
+let zv = null;
+const openZoom = (srcs, start = 0) => {
+  if (zv) zv.remove();
+  const touch = matchMedia('(pointer: coarse)').matches;
+  zv = document.createElement('div'); zv.className = 'zv'; zv.setAttribute('role', 'dialog'); zv.setAttribute('aria-modal', 'true'); zv.setAttribute('aria-label', 'Bild in voller Größe');
+  zv.innerHTML = `<div class="zv-track">${srcs.map(s => `<div class="zv-slide"><div class="zv-scroll"><img src="${s}" alt="" draggable="false"></div></div>`).join('')}</div>
+    <button class="zv-close" type="button" aria-label="Schließen">✕</button>
+    ${srcs.length > 1 ? '<span class="zv-count"></span><button class="zv-nav prev" type="button" aria-label="Vorheriges Bild">‹</button><button class="zv-nav next" type="button" aria-label="Nächstes Bild">›</button>' : ''}
+    <p class="zv-hint">${touch ? 'Doppeltippen oder mit zwei Fingern zoomen' : 'Klicken zum Zoomen · Pfeiltasten zum Blättern'}</p>`;
+  document.body.appendChild(zv);
+  const prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  const track = $('.zv-track', zv), slides = $$('.zv-scroll', zv), count = $('.zv-count', zv);
+  let cur = start;
+  const st = slides.map(() => ({ s: 1 }));
+  const geo = (el) => { const im = $('img', el), W = el.clientWidth, H = el.clientHeight, nw = im.naturalWidth || W, nh = im.naturalHeight || H, k = Math.min(W / nw, H / nh); return { im, W, H, fw: nw * k, fh: nh * k, nw }; };
+  const maxS = el => { const g = geo(el); return Math.max(3, g.nw / g.fw); };
+  const apply = (i, s, cx, cy) => {
+    const el = slides[i], g = geo(el), o = st[i];
+    s = Math.max(1, Math.min(maxS(el), s));
+    const r = g.im.getBoundingClientRect(), er = el.getBoundingClientRect();
+    if (cx == null) { cx = er.left + g.W / 2; cy = er.top + g.H / 2; }
+    const fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height;
+    o.s = s;
+    if (s <= 1.01) { o.s = 1; el.classList.remove('z'); g.im.style.cssText = ''; zv.classList.toggle('zoomed', st.some(x => x.s > 1)); return; }
+    el.classList.add('z'); zv.classList.add('zoomed');
+    const w = g.fw * s, h = g.fh * s, ml = Math.max(0, (g.W - w) / 2), mt = Math.max(0, (g.H - h) / 2);
+    g.im.style.cssText = `width:${w}px;height:${h}px;margin:${mt}px 0 0 ${ml}px`;
+    el.scrollLeft = ml + fx * w - (cx - er.left); el.scrollTop = mt + fy * h - (cy - er.top);
+  };
+  const toggle = (i, cx, cy) => { const el = slides[i], g = geo(el); apply(i, st[i].s > 1 ? 1 : Math.min(maxS(el), Math.max(2.5, g.nw / devicePixelRatio / g.fw)), cx, cy); };
+  const show = (i, smooth) => { cur = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: cur * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); upd(); };
+  const upd = () => {
+    if (count) count.textContent = `${cur + 1} / ${slides.length}`;
+    const p = $('.zv-nav.prev', zv), n = $('.zv-nav.next', zv); if (p) { p.disabled = cur <= 0; n.disabled = cur >= slides.length - 1; }
+  };
+  track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (i !== cur) { st.forEach((o, k) => o.s > 1 && k !== i && apply(k, 1)); cur = i; upd(); } }, { passive: true });
+  const close = () => { removeEventListener('keydown', onKey, true); removeEventListener('resize', onRs); zv.remove(); zv = null; document.body.style.overflow = prevOverflow; const f = $('.pm-shot[data-z="' + cur + '"]', modal); if (f) f.focus({ preventScroll: true }); };
+  const onKey = e => {
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (st[cur].s > 1) apply(cur, 1); else close(); }
+    else if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); show(cur + 1, true); }
+    else if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); show(cur - 1, true); }
+    else if (e.key === '+' || e.key === '=') apply(cur, st[cur].s * 1.5);
+    else if (e.key === '-') apply(cur, st[cur].s / 1.5);
+  };
+  const onRs = () => { st.forEach((o, k) => o.s > 1 && apply(k, 1)); show(cur); };
+  addEventListener('keydown', onKey, true); addEventListener('resize', onRs);
+  $('.zv-close', zv).addEventListener('click', close);
+  $$('.zv-nav', zv).forEach(b => b.addEventListener('click', () => show(cur + (b.classList.contains('next') ? 1 : -1), true)));
+  slides.forEach((el, i) => {
+    let pt = 'mouse', lastTap = 0, lx = 0, ly = 0, pinch = null, drag = null, moved = 0;
+    el.addEventListener('pointerdown', e => { pt = e.pointerType; moved = 0;
+      if (pt === 'mouse' && st[i].s > 1) { drag = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop }; el.setPointerCapture(e.pointerId); } });
+    el.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy)); el.scrollLeft = drag.l - dx; el.scrollTop = drag.t - dy; });
+    el.addEventListener('pointerup', () => { drag = null; });
+    el.addEventListener('click', e => {
+      if (pt !== 'mouse') return;               // Touch: Doppeltippen (unten)
+      if (moved > 5) return;
+      if (e.target.tagName !== 'IMG' && st[i].s <= 1) { close(); return; }   // Klick neben das Bild schließt
+      toggle(i, e.clientX, e.clientY);
+    });
+    el.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); apply(i, st[i].s * Math.exp(-e.deltaY / 200), e.clientX, e.clientY); }, { passive: false });
+    const d2 = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    el.addEventListener('touchstart', e => { if (e.touches.length === 2) { pinch = { d: d2(e.touches), s: st[i].s }; e.preventDefault(); } }, { passive: false });
+    el.addEventListener('touchmove', e => {
+      if (pinch && e.touches.length === 2) { e.preventDefault(); const t = e.touches; apply(i, pinch.s * d2(t) / pinch.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2); }
+    }, { passive: false });
+    el.addEventListener('touchend', e => {
+      if (pinch) { if (e.touches.length < 2) { if (st[i].s < 1.05) apply(i, 1); pinch = null; lastTap = 0; } return; }
+      if (e.changedTouches.length !== 1 || e.touches.length) return;
+      const t = e.changedTouches[0], now = Date.now();
+      if (now - lastTap < 320 && Math.hypot(t.clientX - lx, t.clientY - ly) < 30) { e.preventDefault(); toggle(i, t.clientX, t.clientY); lastTap = 0; }
+      else { lastTap = now; lx = t.clientX; ly = t.clientY; }
+    });
+  });
+  ['gesturestart', 'gesturechange'].forEach(n => zv.addEventListener(n, e => e.preventDefault()));
+  requestAnimationFrame(() => { show(start); $('.zv-close', zv).focus(); setTimeout(() => zv && zv.classList.add('hint-off'), 2600); });
+};
+window.SITE.zoom = openZoom;
 const modal = document.createElement('div');
 modal.className = 'pmodal'; modal.hidden = true;
 modal.innerHTML = '<div class="pm-box" role="dialog" aria-modal="true"><button class="pm-close" aria-label="Schließen">✕</button><div class="pm-body"></div></div>';
@@ -187,8 +306,7 @@ const openProject = id => {
   const p = P.find(x => x.id === id); if (!p) return;
   const media = p.kind === 'spot'
     ? `<div class="pm-media${p.wide ? ' wide' : ''}"><video src="${p.video}" poster="${p.poster}" controls playsinline autoplay></video></div>`
-    : `<div class="pm-media web"><div class="pm-slides">${p.images.map((s, i) => `<img src="${s}" alt="${esc(p.title)} Ansicht ${i + 1}" class="${i ? '' : 'on'}">`).join('')}</div>
-       <div class="pm-dots">${p.images.map((_, i) => `<button aria-label="Bild ${i + 1}" class="${i ? '' : 'on'}" data-i="${i}"></button>`).join('')}</div></div>`;
+    : galleryHTML(p);
   $('.pm-body', modal).innerHTML = `${media}
     <div class="pm-text" style="--accent:${p.color}">
       <p class="kicker">${esc(bName(p.branche))} · ${({ spot: 'Werbespot', web: 'Website', bot: 'Chatbot' })[p.kind]}</p>
@@ -199,17 +317,16 @@ const openProject = id => {
       <p class="note">${esc(p.note || 'Unbeauftragte Spec-Arbeit zur Demonstration. Keine Verbindung zur gezeigten Marke.')}</p>
     </div>`;
   modal.hidden = false; document.body.style.overflow = 'hidden';
-  const dots = $$('.pm-dots button', modal), imgs = $$('.pm-slides img', modal);
-  dots.forEach(d => d.addEventListener('click', () => { imgs.forEach((im, i) => im.classList.toggle('on', i == d.dataset.i)); dots.forEach(x => x.classList.toggle('on', x === d)); }));
+  initGallery(p);
   $('.pm-close', modal).focus();
 };
-const closeModal = () => { const v = $('video', modal); if (v) v.pause(); modal.hidden = true; $('.pm-body', modal).innerHTML = ''; document.body.style.overflow = ''; };
+const closeModal = () => { modal._galKey = null; const v = $('video', modal); if (v) v.pause(); modal.hidden = true; $('.pm-body', modal).innerHTML = ''; document.body.style.overflow = ''; };
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-project]'); if (c) { e.preventDefault(); openProject(c.dataset.project); return; }
   if (e.target.closest('[data-trychat]')) { closeModal(); if (window.FLUXEBOT) window.FLUXEBOT.open(true); return; }
   if (e.target === modal || e.target.closest('.pm-close')) closeModal();
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+addEventListener('keydown', e => { if (modal.hidden || zv) return; if (e.key === 'Escape') closeModal(); else if (modal._galKey) modal._galKey(e); });
 
 /* ───────── generic behaviours ───────── */
 window.SITE.refresh = () => {
