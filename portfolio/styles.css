@@ -1539,3 +1539,22 @@ html.still .hero-bg picture, html.still .hero-bg img { animation-play-state: pau
 /* Handys im Fächer gestochen scharf (kein Rastern der Ebene) */
 .hf { will-change: auto; backface-visibility: hidden; -webkit-font-smoothing: antialiased; }
 .hf img { image-rendering: auto; }
+
+/* ═══ Leistungsband: ruhig und seriös statt buntem Klebeband ═══ */
+.marquee { transform: none !important; margin: clamp(40px, 6vw, 64px) 0 0 !important; padding: 18px 0 !important; background: transparent !important; color: var(--ink) !important; box-shadow: none !important;
+  border-block: 1px solid var(--line-2) !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee .track { gap: 28px; animation-duration: 48s; font-size: clamp(14px, 1.3vw, 17px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; align-items: center; }
+.marquee .track span { color: #3a3b42; }
+.marquee .track i { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-grad, #6A3BFF); flex: none; }
+@media (max-width: 600px) { .marquee { padding: 14px 0 !important; } .marquee .track { gap: 20px; font-size: 13px; animation-duration: 40s; } }
+@media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
+/* Persönliches Foto: sauberer Kreis ohne Rand */
+.avatar, .quick-me img, .sticky-cta img { object-fit: cover; object-position: center; border: 0 !important; background: none !important; }
+.avatar { box-shadow: 0 14px 34px -14px rgba(18,18,30,.35) !important; }
+.quick-me img { box-shadow: 0 8px 20px -10px rgba(18,18,30,.35) !important; }
+.sticky-cta img { border-radius: 50% !important; }
+/* Schärfe beim Wischen/Klicken: keine dauerhaft gerasterten Ebenen, ganze Pixel */
+.pj-track { will-change: auto !important; }
+.pj-card { backface-visibility: hidden; transform-style: flat; }
+.pj-card img, .pj-cover { image-rendering: auto; }
+.pj-item:not(.cur) .pj-card { transform: scale(.96); }

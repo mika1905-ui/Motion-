@@ -97,7 +97,7 @@
   };
   const update = force => {
     x = posX();
-    if (pinned) track.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
+    if (pinned) track.style.transform = `translate3d(${-Math.round(x)}px,0,0)`;
     bar.style.transform = `scaleX(${maxX ? (x / maxX).toFixed(4) : 0})`;
     const mid = x + view.clientWidth * 0.42;
     let best = 0, bd = 1e9;
