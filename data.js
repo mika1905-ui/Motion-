@@ -60,7 +60,7 @@ window.PROJECTS = [
     text: 'Ruhig, klinisch sauber, vertrauenswürdig: dezentes 3D-Linienband, funktionierende Telefon-Demo mit Sprachausgabe, Praxis-Dashboard, Ersparnis-Rechner und Preis-Umschalter.',
     tags: ['Interaktive Demo', 'Preisrechner', 'B2B'], note: 'Konzeptprojekt mit fiktiver Marke.' },
   { id: 'assistent', kind: 'bot', branche: 'tech', title: 'Website-Assistent', sub: 'FAQ-Chatbot · Live auf dieser Seite', color: '#6A3BFF', featured: true,
-    live: '#chat', images: ['img/chatbot-v3-1.webp', 'img/chatbot-v3-2.webp'], mobile: 'img/chatbot-v3-panel.webp',
+    live: '#chat', images: ['img/chatbot-v3-1.webp', 'img/chatbot-v3-2.webp'], mobile: 'img/chatbot-v3-mobile.webp', ring: 'img/chatbot-v3-panel.webp',
     text: 'Der Chat unten rechts: kennt alle Leistungen, Preise, Projekte und Abläufe dieser Website, gibt Schritt-für-Schritt-Anleitungen und leitet Besucher direkt zur richtigen Seite oder ins Formular. Läuft komplett im Browser – ohne laufende Kosten. So etwas baue ich auch für deine Website.',
     tags: ['FAQ-Chatbot', 'Navigation', 'Anleitungen', 'Datenschutzfreundlich'], note: 'Eigenes Projekt – direkt hier live testen.' },
   { id: 'kryo', kind: 'web', branche: 'lifestyle', title: 'KRYO', sub: '3D-Shop · Nicotine Pouches', color: '#4aa8ff',

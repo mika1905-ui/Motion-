@@ -1487,3 +1487,27 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
 /* Handy-Screenshots nie strecken: immer zuschneiden statt verzerren */
 .web-card .pmob, .pcard img, .pm-slides img, .ba img, .hf img, .pj-cover, .pj-phone img, .pj-mphone img, .pj-browser img, .pk-ref img, .feature-media img { object-fit: cover; }
 .web-card .pmob, .hf img, .pj-phone img, .pj-mphone img, .pk-ref img { object-position: top center; }
+/* Vorher/Nachher am Handy: Handy gegen Handy – gleiche Ansicht, fair verglichen */
+@media (max-width: 760px) {
+  .bx-win { width: min(100%, 360px); margin-left: auto; margin-right: auto; border-radius: 30px; padding: 0; border: 6px solid #1c1c26; }
+  .bx-bar { height: 30px; } .bx-bar > i { width: 8px; height: 8px; }
+  .bx .ba { aspect-ratio: 390 / 844; }
+  .bx .ba img, .bx .ba-after { object-fit: cover; object-position: top center !important; }
+  .bx .ba-tag { top: 12px; font-size: 12px; padding: 6px 11px; }
+}
+/* Vorher/Nachher gespiegelt: Nachher links (Überschrift sichtbar), Vorher rechts */
+.bx .ba-before { clip-path: inset(0 0 0 var(--p)); }
+.bx .ba-tag.l { background: var(--brand-grad, linear-gradient(100deg,#6A3BFF,#FF3D8B)); color: #fff; font-family: inherit; font-style: normal; }
+.bx .ba-tag.r { background: #ffef7a; color: #7a1c1c; font-family: 'Times New Roman', serif; font-style: italic; }
+.bx .ba-before img { object-position: right top; }
+@media (max-width: 760px) { .bx .ba-before img { object-position: left top !important; } }
+
+/* ═══ Hero: ruhiger Bild-Hintergrund + Handys mit dezenter Tiefe ═══ */
+.hero { isolation: isolate; }
+.hero-bg { position: absolute; left: 50%; top: 0; width: 100vw; height: 100%; transform: translateX(-50%); z-index: -1; overflow: hidden; }
+.hero-bg video { width: 100%; height: 100%; object-fit: cover; opacity: .2; filter: saturate(.85); }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg) 0%, rgba(246,245,240,.55) 30%, rgba(246,245,240,.7) 70%, var(--bg) 100%); }
+.hero-fan { perspective: 1400px; transform-style: preserve-3d; }
+.hero-fan .hf { transform: translateX(-50%) translateX(calc(var(--i) * var(--w) * (.8 + .2 * var(--s)))) translateY(calc(var(--a) * var(--w) * (.13 + .04 * var(--s)) - var(--s) * var(--w) * .1)) rotate(calc(var(--i) * (7deg + 3deg * var(--s)))) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) * (1 + var(--a) * .25))); transition: transform .12s linear; }
+@media (max-width: 760px) { .hero-bg video { opacity: .16; } }
+.hero { overflow-x: visible; }
