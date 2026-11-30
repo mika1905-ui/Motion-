@@ -44,7 +44,7 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 
 async function record(name, scenes) {
-  const D = DEV[name];
+  const D = DEV[name.split('-')[0]];
   const OUT = path.join(__dirname, 'frames', name); fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
   const meta = { device: name, fps: FPS, viewport: D.viewport, dpr: D.deviceScaleFactor, touch: D.touch, frames: [], events: [], scenes: [] };
@@ -287,6 +287,12 @@ const touchPlan = (dev) => {
   ];
 };
 plans.tablet = touchPlan('tablet');
+// Für Reels: Fahrt durch die LINDENHOF-Seite (Foto-Geschichte) auf dem Handy
+plans['phone-lh'] = [{ name: 'lh', url: 'projekte/lindenhof/', plan: [
+  { t: 'wait', dur: .6 },
+  { t: 'scroll', to: '+2600', dur: 4.6 },
+  { t: 'wait', dur: .4 },
+] }];
 plans.phone = touchPlan('phone');
 
 const which = process.argv[2] || 'desktop';
