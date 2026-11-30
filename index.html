@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130i"></script>
+<script src="i18n.js?v=20261130j"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scrollwerk · Webdesign, Werbeclips & Chatbots in Bielefeld</title>
 <meta name="description" content="Websites, Werbeclips, Logo & Branding, Social Media und Chatbots aus Bielefeld – für Handy und Desktop, zum Festpreis und persönlich betreut. Gratis-Erstgespräch.">
@@ -19,7 +19,7 @@
 <link rel="icon" href="brand/scrollwerk-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130i">
+<link rel="stylesheet" href="styles.css?v=20261130j">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Scrollwerk", "alternateName": "Scrollwerk Bielefeld", "url": "https://scrollwerk.de/"}, {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://scrollwerk.de/#scrollwerk", "name": "Scrollwerk", "slogan": "Hier hört das Scrollen auf.", "url": "https://scrollwerk.de/", "logo": "https://scrollwerk.de/brand/scrollwerk-mark-1024.png", "image": "https://scrollwerk.de/img/og.jpg", "description": "Websites, Werbeclips, Logo & Branding, Social Media und Chatbots aus Bielefeld – für Handy und Desktop, zum Festpreis und persönlich betreut. Gratis-Erstgespräch.", "telephone": "+49 162 1921155", "founder": {"@type": "Person", "name": "Mika Wittenborn", "jobTitle": "Gründer"}, "address": {"@type": "PostalAddress", "addressLocality": "Bielefeld", "addressRegion": "Nordrhein-Westfalen", "addressCountry": "DE"}, "areaServed": [{"@type": "City", "name": "Bielefeld"}, {"@type": "AdministrativeArea", "name": "Ostwestfalen-Lippe"}, {"@type": "Country", "name": "Deutschland"}], "sameAs": ["https://www.instagram.com/scrollwerk.de/"], "priceRange": "ab 249 €", "knowsAbout": ["Webdesign", "Websites", "Online-Shops", "Werbeclips", "Erklärvideos", "Logo & Branding", "Social Media", "Chatbots", "Digitale Speisekarte"]}]</script>
 </head>
 <body data-page="start">
@@ -80,6 +80,26 @@
       <label class="ic-tf"><span class="vh">Deine Website</span><input name="url" type="text" inputmode="url" autocomplete="url" placeholder="deine-website.de" required></label>
       <button class="btn" type="submit">Prüfen →</button>
     </form>
+  </section>
+
+  <!-- ───────── LIVE-RUNDGANG (Demo-Videos) ───────── -->
+  <section class="sec" id="rundgang">
+    <div class="demo reveal">
+      <div class="demo-head">
+        <p class="kicker">Live-Rundgang</p>
+        <h2>Die Seite <mark>in Aktion</mark>.</h2>
+        <p class="lead">Klicken, wischen, zusammenstellen: So fühlt sich scrollwerk.de an – am Computer, am Tablet und am Handy.</p>
+        <div class="demo-tabs" role="tablist" aria-label="Gerät wählen">
+          <button type="button" role="tab" data-d="desktop" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>Desktop</button>
+          <button type="button" role="tab" data-d="tablet" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>Tablet</button>
+          <button type="button" role="tab" data-d="handy" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg>Handy</button>
+        </div>
+      </div>
+      <div class="demo-stage" data-d="desktop">
+        <video id="demoVid" muted loop playsinline preload="none" poster="img/spots/demo-desktop.webp" aria-label="Rundgang durch scrollwerk.de"></video>
+        <button class="spot-sound demo-snd" type="button" id="demoSnd" aria-label="Ton einschalten">🔇 Ton an</button>
+      </div>
+    </div>
   </section>
 
   <!-- ───────── EIGENER SPOT ───────── -->
@@ -215,10 +235,10 @@
   </section>
 </main>
 
-<script src="config.js?v=20261130i"></script>
-<script src="data.js?v=20261130i"></script>
-<script src="site.js?v=20261130i"></script>
-<script src="carousel.js?v=20261130i"></script>
+<script src="config.js?v=20261130j"></script>
+<script src="data.js?v=20261130j"></script>
+<script src="site.js?v=20261130j"></script>
+<script src="carousel.js?v=20261130j"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
@@ -256,6 +276,16 @@
     bx.querySelectorAll('[data-to]').forEach(el => { if (rm) return; const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || ''; const t0 = performance.now();
       const f = now => { const t = Math.min(1, (now - t0) / 1400), v = to * (1 - Math.pow(1 - t, 3)); el.textContent = v.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   }, { threshold: .45 }).observe(win);
+  // Live-Rundgang: passendes Video je Gerät, spielt stumm, sobald sichtbar
+  (() => {
+    const st = document.querySelector('.demo-stage'), v = document.getElementById('demoVid'), snd = document.getElementById('demoSnd'), tabs = [...document.querySelectorAll('.demo-tabs button')];
+    let cur = innerWidth < 700 ? 'handy' : innerWidth < 1100 ? 'tablet' : 'desktop', vis = false;
+    const set = d => { cur = d; st.dataset.d = d; tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.d === d)); v.poster = `img/spots/demo-${d}.webp`; v.dataset.src = `video/demo-${d}.mp4`; if (v.src) { v.src = v.dataset.src; if (vis) v.play().catch(() => {}); } };
+    tabs.forEach(t => t.addEventListener('click', () => { if (t.dataset.d !== cur) { set(t.dataset.d); if (!v.src) { v.src = v.dataset.src; v.play().catch(() => {}); } } }));
+    set(cur);
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !document.documentElement.classList.contains('still')) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(st);
+    snd.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); snd.textContent = v.muted ? '🔇 Ton an' : '🔊 Ton aus'; snd.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten'); });
+  })();
   // eigener Spot: spielt stumm, sobald sichtbar; Ton per Button
   const sv = document.getElementById('selfSpot'), snd = document.getElementById('selfSpotSnd');
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !document.documentElement.classList.contains('still')) sv.play().catch(() => {}); else sv.pause(); }, { threshold: .2 }).observe(sv);

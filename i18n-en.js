@@ -1,5 +1,11 @@
 /* Englisches Wörterbuch für i18n.js – Schlüssel: deutscher Text (wie er auf der Seite steht), Wert: englischer Text. */
 window.I18N_EN = {
+"Live-Rundgang": "Live tour",
+"Die Seite <mark>in Aktion</mark>.": "The site <mark>in action</mark>.",
+"Klicken, wischen, zusammenstellen: So fühlt sich scrollwerk.de an – am Computer, am Tablet und am Handy.": "Click, swipe, put it together: this is how scrollwerk.de feels – on a computer, tablet and phone.",
+"Gerät wählen": "Choose device",
+"Rundgang durch scrollwerk.de": "Tour of scrollwerk.de",
+"Tablet": "Tablet",
 "Die Gegenversion in Blau und Violett: gleiche Dramaturgie, eigene Farbwelt – Lichtwirbel, Chat-Interface mit Modellauswahl und Endcard mit Claim.": "The counterpart in blue and violet: same dramaturgy, its own colour world – light swirls, a chat interface with model selection and an end card with the claim.",
 "Leistung ausgewählt": "service selected",
 "Leistungen ausgewählt": "services selected",
