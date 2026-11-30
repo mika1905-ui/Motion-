@@ -201,7 +201,7 @@ def tap_ripple(img, x, y, dt):
     img[a0:a1, b0:b1] = img[a0:a1, b0:b1] * (1 - A) + 255 * A
 
 def concept_tag(img, t, text='Konzeptprojekt'):
-    spr = text_sprite(text, 30, 'white', 600); blend(img, spr, 140 + spr.shape[1] / 2 - 40, OH - 470, .75)
+    spr = text_sprite(text, 30, 'white', 600); blend(img, spr, OW / 2, 205, .75)
 
 # ───────── Reel 1: Vorher / Nachher ─────────
 def reel1(t):
@@ -346,13 +346,20 @@ def reel3(t):
         a, s = pop(t, .55); blend(img, text_sprite('würdest du nehmen?', 96, 'box'), OW / 2, 960, a, s)
     elif t < T0 + 9 * SEG:
         k2 = int((t - T0) // SEG); u = (t - T0 - k2 * SEG) / SEG
-        def scene(k, uu):
-            im = bg(); return floating(im, shot(k), OW / 2, 1130, 1330 * (1 + .04 * uu))
-        img = scene(k2, u)
-        if u < .32 and k2 > 0: img = whip(scene(k2 - 1, 1), img, u / .32)
-        elif u < .32: img = whip(collage(), img, u / .32)
-        a, s = pop(t, T0 + k2 * SEG + .05); blend(img, numbadge(k2 + 1), 200, 330, a, s)
-        a, s = pop(t, T0 + k2 * SEG + .12); blend(img, text_sprite(P3[k2][1], 84, 'white'), OW / 2 + 70, 330, a, s)
+        img = bg(); TR = .32
+        e = 1.0 if u >= TR else (lambda x: x * x * x * (x * (6 * x - 15) + 10))(u / TR)
+        if k2 > 0 and u < TR:   # nur die Handys gleiten, Hintergrund bleibt ruhig
+            floating(img, shot(k2 - 1), OW / 2 - e * OW * .95, 1130, 1330 * 1.04)
+            floating(img, shot(k2), OW / 2 + (1 - e) * OW * .95, 1130, 1330)
+        elif k2 == 0 and u < TR:
+            c = collage(); img = c * (1 - e) + img * e
+            floating(img, shot(0), OW / 2, 1130 + (1 - e) * 500, 1330)
+        else:
+            floating(img, shot(k2), OW / 2, 1130, 1330 * (1 + .04 * (u - TR) / (1 - TR)))
+        if k2 > 0 and u < TR:   # vorige Beschriftung weich ausblenden
+            blend(img, numbadge(k2), 200, 330, 1 - e); blend(img, text_sprite(P3[k2 - 1][1], 84, 'white'), OW / 2 + 70, 330, 1 - e)
+        a, s = pop(t, T0 + k2 * SEG + .12); blend(img, numbadge(k2 + 1), 200, 330, a, s)
+        a, s = pop(t, T0 + k2 * SEG + .18); blend(img, text_sprite(P3[k2][1], 84, 'white'), OW / 2 + 70, 330, a, s)
         blend(img, text_sprite('Konzepte', 30, 'white', 400), OW / 2, 205, .7)
     else:
         u = t - (T0 + 9 * SEG); img = bg()
