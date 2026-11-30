@@ -1651,3 +1651,5 @@ html.i18n-wait body { opacity: 0; }
   .bx .ba { background: #0E0E16; }
   .bx .ba .ba-after { height: auto !important; aspect-ratio: 1170 / 2532; bottom: auto !important; object-fit: cover; }
 }
+/* Projektkarten: Website-Bild links oben ausrichten – Überschriften der Seiten werden nicht angeschnitten */
+.pj-cover.pj-d { object-position: left top; }
