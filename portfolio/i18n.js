@@ -51,6 +51,8 @@
     [/^(Guten Morgen|Hi|Guten Abend)! 👋 Ich bin der Assistent von <b>(.+?)<\/b>\. .*$/, (m, g, b) => `${g === 'Guten Morgen' ? 'Good morning' : g === 'Guten Abend' ? 'Good evening' : 'Hi'}! 👋 I'm the <b>${b}</b> assistant. I know all the services, prices, projects and the process – just ask me or tap a topic below. I can also take you straight to the right place.`],
     [/^(.+) · gemessen am (Handy|Desktop)$/, (m, h, d) => `${h} · measured on ${d === 'Handy' ? 'mobile' : 'desktop'}`],
     [/^(Handy|Desktop) (<i [^>]*>\d+<\/i>)$/, (m, d, i) => `${d === 'Handy' ? 'Mobile' : 'Desktop'} ${i}`],
+    [/^Im Portfolio sind (\d+) Arbeiten aus (\d+) Branchen:$/, (m, a, b) => `The portfolio contains ${a} projects from ${b} industries:`],
+    [/^<b>(\d+)<\/b> Konzepte$/, (m, n) => `<b>${n}</b> concepts`],
     [/^gibt es (\d+) Arbeit(en)?:$/, (m, n) => `there ${n === '1' ? 'is 1 project' : `are ${n} projects`}:`],
     [/^Arbeiten für (.+)$/, (m, x) => `Work for ${part(x)}`],
     [/^(.+): Bild (\d+) vergrößern$/, (m, x, n) => `${part(x)}: enlarge image ${n}`],

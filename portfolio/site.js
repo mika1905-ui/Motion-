@@ -29,6 +29,7 @@ const NAV = [
   { href: 'faq.html', label: 'FAQ', key: 'faq' },
   { href: 'kontakt.html', label: 'Kontakt', key: 'kontakt' },
 ];
+const BOOK = C.calLink ? ['kontakt.html#termin', 'Termin buchen'] : ['kontakt.html#anfrage', 'Projekt anfragen'];
 const header = document.createElement('header');
 header.className = 'gnav'; header.id = 'nav';
 header.innerHTML = `
@@ -38,7 +39,7 @@ header.innerHTML = `
       ${NAV.map((n, i) => `<a href="${n.href}" class="${page === n.key ? 'active' : ''}" ${n.flyout ? `data-fly="${i}" aria-haspopup="true"` : ''}>${n.label}</a>`).join('')}
     </nav>
     <div class="gnav-right">
-      <a class="btn btn-sm" href="kontakt.html#termin">Termin buchen</a>
+      <a class="btn btn-sm" href="${BOOK[0]}">${BOOK[1]}</a>
       <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -50,6 +51,7 @@ header.innerHTML = `
   </div>
 `;
 document.body.prepend(header);
+{ const m = document.querySelector('main'); if (m && !m.id) m.id = 'main'; if (m) { m.setAttribute('tabindex', '-1'); header.insertAdjacentHTML('beforebegin', '<a class="skip" href="#main">Zum Inhalt springen</a>'); } }
 // mobile menu lives outside the header: the header's backdrop-filter would otherwise clip it to 60 px
 const SUBTXT = { arbeiten: 'Projekte nach Branche', leistungen: 'Spots, Webseiten, Chatbots', preise: 'Pakete & Katalog', pakete: 'Fertig für deine Branche', check: 'Kostenlos & unverbindlich', ueber: 'Wer dahinter steckt', karriere: 'Jobs & Initiativbewerbung', faq: 'Häufige Fragen', kontakt: 'Anfrage & Termin' };
 const mnav = document.createElement('div');
@@ -62,7 +64,7 @@ mnav.innerHTML = `<nav class="mnav-list">
       : `<a class="mnav-link ${page === n.key ? 'active' : ''}" href="${n.href}"><span>${n.label}<small>${SUBTXT[n.key] || ''}</small></span><i aria-hidden="true">→</i></a>`}</div>`).join('')}
   </nav>
   <div class="mnav-cta">
-    <a class="btn" href="kontakt.html#termin">Termin vereinbaren</a>
+    <a class="btn" href="${BOOK[0]}">${C.calLink ? 'Termin vereinbaren' : 'Projekt anfragen'}</a>
     ${C.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">Über WhatsApp schreiben</a>` : `<a class="btn btn-ghost" href="kontakt.html">Projekt anfragen</a>`}
     <p class="mnav-note">Antwort innerhalb von ${esc(C.responseTime || '24 Stunden')}</p>
   </div>`;
@@ -139,15 +141,15 @@ footer.className = 'site-foot';
 footer.innerHTML = `
   <div class="foot-cta reveal">
     <h2>Dein Auftritt ist<br>der nächste.</h2>
-    <div class="foot-cta-btns"><a class="btn btn-big" href="kontakt.html">Projekt anfragen</a><a class="btn btn-ghost" href="kontakt.html#termin">Kostenloses Erstgespräch</a></div>
+    <div class="foot-cta-btns"><a class="btn btn-big" href="kontakt.html#anfrage">Projekt anfragen</a>${C.calLink ? '<a class="btn btn-ghost" href="kontakt.html#termin">Kostenloses Erstgespräch</a>' : C.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">Per WhatsApp schreiben</a>` : ''}</div>
   </div>
   <div class="foot-grid">
     <div><a class="logo" href="index.html"><img class="logo-mark" src="brand/scrollwerk-icon.svg" alt="" width="30" height="30"><span>${esc(C.brand)}</span></a>
-      <p class="foot-claim">Websites, Werbeclips & Chatbots aus ${esc(C.city)}.<br>${esc(C.region)}.</p>
+      <p class="foot-claim">Webdesign aus ${esc(C.city)} – Websites, Werbeclips &amp; Branding.<br>${esc(C.region)}.</p>
       ${C.email ? `<a class="foot-mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : ''}<p class="foot-claim">Antwort innerhalb von ${esc(C.responseTime || '24 Stunden')}.</p></div>
     <div><p class="fh">Arbeiten</p>${B.slice(0, 6).map(b => `<a href="arbeiten.html#${b.id}">${esc(b.name)}</a>`).join('')}</div>
     <div><p class="fh">Studio</p><a href="check.html">Gratis-Check</a><a href="leistungen.html">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-mich.html">Über mich</a><a href="ueber-mich.html#team">Team</a><a href="karriere.html">Karriere</a><a href="faq.html">FAQ</a></div>
-    <div><p class="fh">Kontakt</p><a href="kontakt.html">Projekt anfragen</a><a href="kontakt.html#termin">Termin buchen</a>${social.map(([k, l]) => `<a href="${esc(C[k])}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>
+    <div><p class="fh">Kontakt</p><a href="kontakt.html#anfrage">Projekt anfragen</a>${C.calLink ? '<a href="kontakt.html#termin">Termin buchen</a>' : ''}${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${social.map(([k, l]) => `<a href="${esc(C[k])}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>
   </div>
   <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(C.brand)} · ${esc(C.owner)}</span>
     <span class="foot-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="bildnachweise.html">Bildnachweise</a><button class="motion-toggle" type="button">Bewegung anhalten</button></span></div>`;
@@ -163,6 +165,11 @@ $$('[data-if]').forEach(el => { if (!C[el.dataset.if]) el.remove(); });
 
 /* ───────── project cards & detail ───────── */
 const bName = id => (B.find(b => b.id === id) || {}).name || '';
+window.SITE.ss = (src, sizes) => {
+  if (/-[123]\.webp$/.test(src)) { const b = src.slice(0, -5); return `srcset="${b}-960.webp 960w, ${b}-1440.webp 1440w, ${src} 2880w" sizes="${sizes}"`; }
+  if (/-mobile\.webp$/.test(src)) { const b = src.slice(0, -5); return `srcset="${b}-600.webp 600w, ${src} 1170w" sizes="${sizes}"`; }
+  return '';
+};
 window.SITE.projectCard = p => p.kind === 'spot' ? `
   <button class="pcard spot-card${p.wide ? ' wide' : ''} reveal" style="--c:${p.color}" data-project="${p.id}" aria-label="${esc(p.title)} ansehen">
     <span class="pmedia"><video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none"></video><span class="play" aria-hidden="true">▶</span></span>
@@ -171,7 +178,7 @@ window.SITE.projectCard = p => p.kind === 'spot' ? `
   <button class="pcard ${p.kind === 'bot' ? 'bot-card' : 'web-card'} reveal" style="--c:${p.color}" data-project="${p.id}" aria-label="${esc(p.title)} ansehen">
     ${p.kind === 'bot'
       ? `<span class="pmedia"><img src="${p.ring || p.mobile}" alt="" loading="lazy"></span>`
-      : `<span class="pmedia"><span class="pbrowser"><i></i><i></i><i></i></span><img src="${p.images[0]}" alt="" loading="lazy">${p.mobile ? `<img class="pmob" src="${p.mobile}" alt="" loading="lazy">` : ''}</span>`}
+      : `<span class="pmedia"><span class="pbrowser"><i></i><i></i><i></i></span><img src="${p.images[0]}" ${window.SITE.ss(p.images[0], '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw')} alt="" loading="lazy" decoding="async">${p.mobile ? `<img class="pmob" src="${p.mobile}" ${window.SITE.ss(p.mobile, '(max-width: 700px) 30vw, 10vw')} alt="" loading="lazy" decoding="async">` : ''}</span>`}
     <span class="pinfo"><small>${esc(bName(p.branche))} · ${p.kind === 'bot' ? 'Chatbot' : 'Website'}</small><b>${esc(p.title)}</b><span>${esc(p.sub)}</span></span>
   </button>`;
 window.SITE.soonCard = b => `
@@ -315,7 +322,9 @@ const openProject = id => {
     <div class="pm-text" style="--accent:${p.color}">
       <p class="kicker">${esc(bName(p.branche))} · ${({ spot: 'Werbespot', web: 'Website', bot: 'Chatbot' })[p.kind]}</p>
       <h3>${esc(p.title)}</h3><p class="pm-sub">${esc(p.sub)}</p>
+      ${p.brief ? `<p class="pm-brief"><b>Aufgabe</b>${esc(p.brief)}</p>` : ''}
       <p>${esc(p.text)}</p>
+      ${p.why ? `<div class="pm-why"><b>Designentscheidungen</b><ul>${p.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <div class="pm-cta">${p.live === '#chat' ? '<button class="btn btn-accent" type="button" data-trychat>Jetzt live testen</button>' : p.live ? `<a class="btn btn-accent" href="${p.live}" target="_blank" rel="noopener">Live ansehen ↗</a>` : ''}<a class="btn btn-ghost" href="kontakt.html?projekt=${encodeURIComponent(p.title)}">So etwas anfragen</a></div>
       <p class="note">${esc(p.note || 'Unbeauftragte Spec-Arbeit zur Demonstration. Keine Verbindung zur gezeigten Marke.')}</p>
@@ -383,8 +392,13 @@ window.SITE.form = (form, { subject, onDone } = {}) => {
     const btn = $('button[type=submit]', form);
     if (!C.web3formsKey) {
       // Fallback, solange kein Formular-Schlüssel eingetragen ist: E-Mail-Programm öffnen
-      if (!C.email) { show('warn', 'Das Formular ist gleich startklar – die E-Mail-Adresse wird gerade eingerichtet. Bitte versuch es in Kürze noch einmal oder schreib über Instagram.'); return; }
-      const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const body = Object.entries(data).filter(([k]) => k !== 'Datenschutz').map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join('\n');
+      if (!C.email && C.whatsapp) {
+        window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(subj + '\n\n' + body)}`, '_blank', 'noopener');
+        show('ok', 'WhatsApp öffnet sich mit deiner fertigen Anfrage – du musst nur noch auf „Senden“ tippen. Kein WhatsApp? Schreib mir über <a href="' + esc(C.instagram || 'kontakt.html') + '" target="_blank" rel="noopener">Instagram</a>.');
+        return;
+      }
+      if (!C.email) { show('warn', 'Das Formular ist gleich startklar – bitte schreib mir so lange über Instagram.'); return; }
       location.href = `mailto:${C.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       show('ok', 'Dein E-Mail-Programm öffnet sich mit deiner Anfrage – nur noch auf „Senden“ tippen.');
       return;
@@ -456,7 +470,7 @@ updSel();
    und wenn die Auswahl-Leiste aus dem Katalog sichtbar ist. Nicht auf Seiten, die schon eine eigene Leiste/Formular haben. */
 if (!['kontakt', 'danke', 'preise'].includes(page) && !document.getElementById('pkMbar')) {
   const sb = document.createElement('a');
-  sb.className = 'sticky-cta'; sb.href = 'kontakt.html#termin'; sb.hidden = true;
+  sb.className = 'sticky-cta'; sb.href = BOOK[0]; sb.hidden = true;
   sb.innerHTML = `<img src="img/team/mika-avatar.webp" alt="" width="36" height="36"><span><b>Gratis-Erstgespräch</b><small>15 Min. · kostenlos</small></span><i aria-hidden="true">→</i>`;
   document.body.appendChild(sb);
   const mq = matchMedia('(max-width: 760px)');
