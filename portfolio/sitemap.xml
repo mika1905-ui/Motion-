@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://scrollwerk.de/arbeiten.html</loc></url>
-  <url><loc>https://scrollwerk.de/check.html</loc></url>
-  <url><loc>https://scrollwerk.de/faq.html</loc></url>
-  <url><loc>https://scrollwerk.de/</loc></url>
-  <url><loc>https://scrollwerk.de/karriere.html</loc></url>
-  <url><loc>https://scrollwerk.de/kontakt.html</loc></url>
-  <url><loc>https://scrollwerk.de/leistungen.html</loc></url>
-  <url><loc>https://scrollwerk.de/pakete.html</loc></url>
-  <url><loc>https://scrollwerk.de/preise.html</loc></url>
-  <url><loc>https://scrollwerk.de/ueber-mich.html</loc></url>
-  <url><loc>https://scrollwerk.de/projekte/kryo/</loc></url>
-  <url><loc>https://scrollwerk.de/projekte/lumyx/</loc></url>
+  <url><loc>https://scrollwerk.de/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://scrollwerk.de/leistungen.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://scrollwerk.de/preise.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://scrollwerk.de/pakete.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://scrollwerk.de/arbeiten.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://scrollwerk.de/check.html</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://scrollwerk.de/ueber-mich.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://scrollwerk.de/kontakt.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://scrollwerk.de/faq.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://scrollwerk.de/karriere.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
 </urlset>
