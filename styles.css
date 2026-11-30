@@ -1278,7 +1278,7 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
   .hero-cta { flex-wrap: wrap; }
   .hero-cta .btn { padding: 13px 18px; font-size: 15px; }
 }
-.eb-reg { margin-left: -6px; }
+.eb-reg { margin-left: -10px; }
 /* Handy: kompaktere Abschnitte – weniger Scrollen bis zur Anfrage */
 @media (max-width: 700px) {
   .values { gap: 10px; margin-top: 22px; }
@@ -1694,3 +1694,47 @@ html.marq-off .marquee .track { animation-play-state: paused !important; }
 #rundgang, #spot { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
 .grain { display: none !important; }                                   /* kaum sichtbar, aber teuer beim Scrollen */
 .blob { animation: none !important; will-change: auto !important; }   /* Farbflächen bleiben, bewegen sich nicht mehr */
+
+/* ═══════ Optimierung: Hierarchie, Fallstudien, Zugänglichkeit ═══════ */
+/* Leistungen: Webdesign als Kernleistung über volle Breite, Ergänzungen darunter */
+.svc-groups { grid-template-columns: repeat(3, 1fr) !important; }
+.svc-core { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(24px, 4vw, 56px); row-gap: 14px; align-content: start; padding: clamp(28px, 3.4vw, 40px); }
+.svc-core > * { grid-column: 1; }
+.svc-core ul { grid-column: 2; grid-row: 1 / span 5; margin: 0; align-self: center; }
+.svc-core h3 { font-size: clamp(30px, 3.2vw, 40px); }
+.svc-core p { font-size: 17px; max-width: 34ch; }
+.svc-core li a { font-size: 16.5px; padding: 12px 0; }
+.svc-badge { justify-self: start; width: max-content; padding: 6px 12px; border-radius: 999px; background: #0E0E16; color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 900px) {
+  .svc-groups { grid-template-columns: 1fr !important; }
+  .svc-core { display: flex; }
+}
+/* Projekt-Reise: kurze Einordnung unter der Überschrift */
+.pj-lead { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 46ch; }
+/* Projektfenster: Aufgabe + Designentscheidungen */
+.pm-brief { margin: 0 0 14px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, #f6f5f0); color: #2a2b32 !important; font-size: 15.5px; }
+.pm-brief b { display: block; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 60%, #0d0d12); margin-bottom: 4px; }
+.pm-why { margin: 16px 0 18px; }
+.pm-why b { display: block; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #55565e; margin-bottom: 8px; }
+.pm-why ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.pm-why li { position: relative; padding-left: 22px; font-size: 15px; color: #3a3b42; }
+.pm-why li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+/* Tastatur: sichtbarer Fokus überall */
+:focus-visible { outline: 3px solid #6A3BFF; outline-offset: 3px; border-radius: 8px; }
+.btn:focus-visible { outline-offset: 4px; }
+main:focus { outline: none; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 400; padding: 10px 16px; border-radius: 12px; background: #0E0E16; color: #fff; font-weight: 700; transition: top .2s; }
+.skip:focus { top: 12px; }
+/* Größere Tippflächen für die Bildpunkte im Projektfenster */
+.pm-dots button { position: relative; }
+.pm-dots button::after { content: ''; position: absolute; inset: -10px; }
+/* Demo-Umschalter (Knopfgruppe) */
+.demo-tabs button[aria-pressed="true"] { background: #0E0E16; color: #fff; box-shadow: 0 6px 16px -6px rgba(14,14,22,.5); }
+
+/* LCP: Texte im ersten Bildschirm sind sofort sichtbar und gleiten nur leicht ein (kein Warten auf Opacity) */
+.hero .hero-sub.reveal, .phero > .reveal, .phero > .lead { opacity: 1; transform: translateY(12px); }
+.hero .hero-sub.reveal.in, .phero > .reveal.in { transform: none; }
+/* CLS: Platz für die per Script gerenderten Preis-Pakete und Tabs vorab reservieren */
+#plans:empty { min-height: 1100px; }
+.seg:not(:has(button)) { min-height: 47px; min-width: 520px; }
+@media (max-width: 760px) { #plans:empty { min-height: 3000px; } .seg:not(:has(button)) { min-height: 44px; min-width: 300px; } }

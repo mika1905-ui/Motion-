@@ -5,7 +5,7 @@
   const host = document.getElementById('pj');
   if (!host) return;
   const P = window.PROJECTS || [], B = window.BRANCHEN || [];
-  const { esc } = window.SITE;
+  const { esc, ss } = window.SITE;
   const bOf = id => B.find(b => b.id === id) || { name: '', id };
   const kindName = { spot: 'Werbespot', web: 'Website', bot: 'Chatbot' };
   const short = { 'Gastronomie & Nightlife': 'Gastro', 'Tech & Elektronik': 'Tech', 'Food & Getränke': 'Food', 'Lifestyle & Konsumgüter': 'Lifestyle',
@@ -21,19 +21,19 @@
   const media = p => {
     if (p.kind === 'spot') return `<img class="pj-cover" src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" draggable="false">
         <video class="pj-cover" muted loop playsinline preload="none" data-src="${esc(p.video)}"></video>`;
-    return `<img class="pj-cover pj-d" src="${esc(p.images[0])}" alt="" loading="lazy" decoding="async" draggable="false">
+    return `<img class="pj-cover pj-d" src="${esc(p.images[0])}" ${ss(p.images[0], '(max-width: 700px) 92vw, 56vw')} alt="" loading="lazy" decoding="async" draggable="false">
         <span class="pj-show pj-m">
-          <span class="pj-browser"><i></i><img src="${esc(p.images[0])}" alt="" loading="lazy" decoding="async" draggable="false"></span>
-          ${p.mobile ? `<span class="pj-mphone"><img src="${esc(p.mobile)}" alt="" loading="lazy" decoding="async" draggable="false"></span>` : ''}
+          <span class="pj-browser"><i></i><img src="${esc(p.images[0])}" ${ss(p.images[0], '84vw')} alt="" loading="lazy" decoding="async" draggable="false"></span>
+          ${p.mobile ? `<span class="pj-mphone"><img src="${esc(p.mobile)}" ${ss(p.mobile, '32vw')} alt="" loading="lazy" decoding="async" draggable="false"></span>` : ''}
           <span class="pj-tags">${(p.tags || []).slice(0, 3).map(t => `<em>${esc(t)}</em>`).join('')}</span>
         </span>
-        ${p.mobile ? `<span class="pj-phone pj-d"><img src="${esc(p.mobile)}" alt="" loading="lazy" decoding="async" draggable="false"></span>` : ''}`;
+        ${p.mobile ? `<span class="pj-phone pj-d"><img src="${esc(p.mobile)}" ${ss(p.mobile, '(max-width: 700px) 32vw, 13vw')} alt="" loading="lazy" decoding="async" draggable="false"></span>` : ''}`;
   };
 
   host.innerHTML = `
     <div class="pj-pin">
       <div class="pj-head">
-        <div class="pj-title"><p class="kicker">Projekte</p><h2>Scroll dich <mark>durch</mark>.</h2></div>
+        <div class="pj-title"><p class="kicker">Projekte</p><h2>Scroll dich <mark>durch</mark>.</h2><p class="pj-lead">Konzeptprojekte aus verschiedenen Branchen – antippen für Aufgabe, Umsetzung und Live-Version.</p></div>
         <div class="pj-side"><div class="pj-count" aria-hidden="true"><b>01</b><span>/ ${pad(N)}</span></div>
           <div class="pj-nav"><button class="pj-arrow" type="button" data-dir="-1" aria-label="Vorheriges Projekt">‹</button><button class="pj-arrow" type="button" data-dir="1" aria-label="Nächstes Projekt">›</button></div></div>
       </div>
