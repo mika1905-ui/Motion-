@@ -21,7 +21,7 @@ x = (W - f1.getlength(t1)) / 2
 m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).text((x + f1.getlength('Hier hört das '), 470), 'Scrollen', font=f1, fill=255)
 dr.text((x, 470), 'Hier hört das ', font=f1, fill=(244, 244, 246)); gw = M.brand_grad(W, H).convert('RGBA'); gw.putalpha(m); im.alpha_composite(gw)
 dr = ImageDraw.Draw(im); dr.text((x + f1.getlength('Hier hört das Scrollen '), 470), 'auf.', font=f1, fill=(244, 244, 246))
-f2 = M.F('semi', 38); t2 = 'Webdesign · Werbeclips · Branding · Bielefeld & OWL'
+f2 = M.F('semi', 38); t2 = 'Webdesign · Werbeclips · Branding · aus Bielefeld, deutschlandweit'
 dr.text(((W - f2.getlength(t2)) / 2, 610), t2, font=f2, fill=(190, 190, 200))
 f3 = M.F('bold', 36); t3 = 'scrollwerk.de'; dr.text(((W - f3.getlength(t3)) / 2, 690), t3, font=f3, fill=M.LIME)
 im.convert('RGB').save(os.path.join(OUT, 'wa-titelbild.jpg'), quality=92)

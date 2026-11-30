@@ -19,7 +19,7 @@ Alles zum Kopieren, in der Reihenfolge, in der du es eintragen solltest. Die Bil
 | **Medien** | Link `https://scrollwerk.de` (LinkedIn zieht Vorschaubild und Titel automatisch), dazu das Reel `spots/final/scrollwerk-reel-1-song.mp4` und `1-vestier.jpg` |
 
 **Beschreibung:**
-> Eigenes Gründungsprojekt neben dem BWL-Studium: Scrollwerk baut Websites für Betriebe in Bielefeld und OWL – schnell, für Handy und Desktop, auffindbar bei Google und gebaut für Anfragen. Dazu Werbeclips und Branding aus einer Hand.
+> Eigenes Gründungsprojekt neben dem BWL-Studium: Scrollwerk baut Websites für Betriebe in ganz Deutschland – schnell, für Handy und Desktop, auffindbar bei Google und gebaut für Anfragen. Dazu Werbeclips und Branding aus einer Hand.
 >
 > Was ich umgesetzt habe:
 > • Marke von Grund auf: Name, Logo, Farbwelt und Claim „Hier hört das Scrollen auf.“
@@ -66,11 +66,11 @@ Damit Scrollwerk auch ganz oben im Profil neben deinem Namen auftaucht.
 | **Beschäftigungsart** | bis zur Gewerbeanmeldung leer lassen, danach „Selbstständig“ |
 | **Unternehmen** | Scrollwerk *(einfach eintippen)* |
 | **Zeitraum** | Startmonat – heute |
-| **Ort** | Bielefeld · Hybrid |
+| **Ort** | Bielefeld · Remote (Arbeitsort-Typ „Remote“) |
 | **Medien** | Link `https://scrollwerk.de` |
 
 **Beschreibung:**
-> Aufbau von Scrollwerk – Webdesign aus Bielefeld (in Vorbereitung). Websites, Onepager und Online-Shops für Betriebe in OWL, ergänzt um Werbeclips und Branding. Portfolio mit 13 Konzeptprojekten: scrollwerk.de
+> Aufbau von Scrollwerk – Webdesign aus Bielefeld (in Vorbereitung). Websites, Onepager und Online-Shops für Betriebe deutschlandweit, ergänzt um Werbeclips und Branding. Portfolio mit 13 Konzeptprojekten: scrollwerk.de
 
 ---
 
@@ -92,7 +92,7 @@ Damit Scrollwerk auch ganz oben im Profil neben deinem Namen auftaucht.
 **Kontaktinfo → Website:** `https://scrollwerk.de`, Typ „Unternehmen“
 
 **Info-Text – diesen Absatz ergänzen:**
-> Neben dem Studium baue ich Scrollwerk auf: Websites für Betriebe in Bielefeld und OWL, die gefunden werden und Anfragen bringen – plus Werbeclips und Branding. Konzeptprojekte und Live-Versionen findest du unter scrollwerk.de.
+> Neben dem Studium baue ich Scrollwerk auf: Websites für Betriebe in ganz Deutschland, die gefunden werden und Anfragen bringen – plus Werbeclips und Branding. Konzeptprojekte und Live-Versionen findest du unter scrollwerk.de.
 
 **Kenntnisse hinzufügen:** Webdesign · Responsive Webdesign · Suchmaschinenoptimierung (SEO) · Videobearbeitung · Branding · Logodesign
 

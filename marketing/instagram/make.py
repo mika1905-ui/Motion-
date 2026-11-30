@@ -264,7 +264,7 @@ def preview(profile_img, posts, covers):
     im = im.crop((0, 0, pw, min(im.height, y + 3 * (int(tile * 1350 / 1080) + 3))))
     save(im.convert('RGBA'), 'vorschau/profil-vorschau.png')
 
-BIO = '💻 Websites, die Anfragen bringen\n🎬 + Werbeclips & Branding\n📍 Bielefeld · OWL · remote\n💸 Festpreis · im Paket günstiger\n👇 Gratis-Website-Check'
+BIO = '💻 Websites, die Anfragen bringen\n🎬 + Werbeclips & Branding\n📍 Bielefeld · deutschlandweit\n💸 Festpreis · im Paket günstiger\n👇 Gratis-Website-Check'
 LINK_LABEL = 'scrollwerk.de'
 
 if __name__ == '__main__':

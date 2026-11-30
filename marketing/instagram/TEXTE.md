@@ -33,7 +33,7 @@ Scrollwerk | Webdesign Bielefeld
 ```
 💻 Websites, die Anfragen bringen
 🎬 + Werbeclips & Branding
-📍 Bielefeld · OWL · remote
+📍 Bielefeld · deutschlandweit
 💸 Festpreis · im Paket günstiger
 👇 Gratis-Website-Check
 ```
@@ -41,7 +41,7 @@ Scrollwerk | Webdesign Bielefeld
 Kürzere Alternative:
 ```
 Webdesign aus Bielefeld – Websites, die Anfragen bringen.
-📍 Bielefeld · OWL · remote
+📍 Bielefeld · deutschlandweit
 👇 Gratis-Website-Check
 ```
 

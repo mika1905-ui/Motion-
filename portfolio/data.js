@@ -143,7 +143,7 @@ window.CATALOG = [
      text: 'Du animierst Spots für Kunden aus ...', tasks: ['...'], profile: ['...'], perks: ['...'] }, */
 window.JOBS = [
   { title: 'Vertrieb & Kundenakquise (m/w/d)', type: 'Freiberuflich · auf Provision', hours: 'Flexibel, ab 5 Std./Woche',
-    text: 'Du kennst Betriebe in Bielefeld und OWL, deren Website nicht zeigt, wie gut sie sind? Du bringst den Kontakt, ich baue das Projekt. Für jeden Auftrag, der über dich zustande kommt, bekommst du Provision – ideal neben dem Studium.',
+    text: 'Du kennst Betriebe, deren Website nicht zeigt, wie gut sie sind? Du bringst den Kontakt, ich baue das Projekt. Für jeden Auftrag, der über dich zustande kommt, bekommst du Provision – ideal neben dem Studium.',
     tasks: ['Lokale Betriebe finden, die eine neue Website, Spots oder Social Media brauchen', 'Erstkontakt aufnehmen – persönlich, telefonisch oder per Nachricht', 'Erstgespräche vereinbaren und beim Kunden dranbleiben', 'Feedback aus dem Markt an mich zurückgeben'],
     profile: ['Spaß am Reden mit Menschen und keine Angst vor einem Nein', 'Zuverlässig und selbstständig', 'Idealerweise Studium in BWL, Marketing oder Ähnlichem', 'Gewerbe oder freiberufliche Tätigkeit (melde ich gern mit dir zusammen durch)'],
     perks: ['10 % Provision vom Auftragswert jedes vermittelten Projekts', 'Fertige Unterlagen: Preise, Pakete, Referenzen, Gesprächsleitfaden', 'Freie Zeiteinteilung, komplett neben Studium oder Job', 'Erfahrung, die sich im Lebenslauf gut macht'] },
@@ -171,7 +171,7 @@ window.TESTIMONIALS = [];   // Scrollwerk ist ein Konzeptprojekt – hier ersche
 window.TESTIMONIALS_NOTE = '';
 
 window.FAQ = [
-  { cat: 'Allgemein', q: 'Wo sitzt du – und arbeitest du nur lokal?', a: 'Ich sitze in Bielefeld und arbeite gern mit Betrieben aus OWL zusammen. Spots und Webseiten liefere ich aber deutschlandweit und remote.' },
+  { cat: 'Allgemein', q: 'Wo sitzt du – und arbeitest du nur lokal?', a: 'Ich sitze in Bielefeld, arbeite aber für Betriebe in ganz Deutschland. Abgestimmt wird per Video, Telefon oder WhatsApp – du musst dafür nirgendwo hinfahren. In Bielefeld und Umgebung komme ich auf Wunsch auch vorbei.' },
   { cat: 'Allgemein', q: 'Wie schnell meldest du dich?', a: 'Innerhalb von 24 Stunden an Werktagen – meistens deutlich schneller.' },
   { cat: 'Allgemein', q: 'Was brauchst du von mir?', a: 'Logo, Produktfotos (wenn vorhanden), deine wichtigste Botschaft und ein, zwei Beispiele, die dir gefallen. Den Rest erarbeiten wir gemeinsam.' },
   { cat: 'Werbespots', q: 'Wie lange dauert ein Werbespot?', a: 'Meist 3–5 Werktage nach dem Briefing. Express in 48 Stunden ist gegen 30 % Aufpreis möglich.' },
