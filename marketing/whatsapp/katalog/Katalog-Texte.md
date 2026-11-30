@@ -10,7 +10,7 @@ App: **Einstellungen → Unternehmenstools → Katalog → Neuer Artikel**
 | Fotos | das passende Bild aus diesem Ordner |
 | Artikelname | **Name** (siehe unten) |
 | Preis (€) | **Preis** (nur die Zahl) |
-| Aktionspreis | leer lassen |
+| Aktionspreis | leer lassen – **außer bei den Branchen-Paketen** (siehe unten) |
 | Beschreibung | **Beschreibung** (kopieren) |
 | Herkunftsland | **Deutschland** |
 | Weitere Felder → Link | **Link** |
@@ -183,7 +183,8 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 14 · Paket Gastro
 - **Bild:** `14-paket-gastro.jpg`
-- **Preis:** 1090
+- **Preis:** 1319 *(Einzelwert)*
+- **Aktionspreis:** 1090 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
 - **Nr.:** SW-PAK-GASTRO
 - **Link:** https://scrollwerk.de/pakete.html#gastro
 - **Beschreibung:**
@@ -194,7 +195,8 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 15 · Paket Handwerk
 - **Bild:** `15-paket-handwerk.jpg`
-- **Preis:** 1490
+- **Preis:** 1829 *(Einzelwert)*
+- **Aktionspreis:** 1490 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
 - **Nr.:** SW-PAK-HANDWERK
 - **Link:** https://scrollwerk.de/pakete.html#handwerk
 - **Beschreibung:**
@@ -205,7 +207,8 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 16 · Paket Praxis
 - **Bild:** `16-paket-praxis.jpg`
-- **Preis:** 1390
+- **Preis:** 1588 *(Einzelwert)*
+- **Aktionspreis:** 1390 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
 - **Nr.:** SW-PAK-PRAXIS
 - **Link:** https://scrollwerk.de/pakete.html#praxis
 - **Beschreibung:**
@@ -216,7 +219,8 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 17 · Paket Beauty & Tattoo
 - **Bild:** `17-paket-beauty-tattoo.jpg`
-- **Preis:** 990
+- **Preis:** 1178 *(Einzelwert)*
+- **Aktionspreis:** 990 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
 - **Nr.:** SW-PAK-BEAUTY
 - **Link:** https://scrollwerk.de/pakete.html#beauty
 - **Beschreibung:**
@@ -227,7 +231,8 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 18 · Paket Immobilien
 - **Bild:** `18-paket-immobilien.jpg`
-- **Preis:** 1690
+- **Preis:** 1929 *(Einzelwert)*
+- **Aktionspreis:** 1690 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
 - **Nr.:** SW-PAK-IMMO
 - **Link:** https://scrollwerk.de/pakete.html#immobilien
 - **Beschreibung:**
@@ -238,7 +243,8 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 19 · Paket Shop & Marke
 - **Bild:** `19-paket-shop-marke.jpg`
-- **Preis:** 2690
+- **Preis:** 3129 *(Einzelwert)*
+- **Aktionspreis:** 2690 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
 - **Nr.:** SW-PAK-SHOP
 - **Link:** https://scrollwerk.de/pakete.html#shop
 - **Beschreibung:**

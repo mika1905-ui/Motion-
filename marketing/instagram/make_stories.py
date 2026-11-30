@@ -204,7 +204,7 @@ def ueber(D):
 if __name__ == '__main__':
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     D = data()
-    for fn in (projekte, preise, ablauf, kunden, chatbot, ueber, spots):
+    for fn in (projekte, preise, ablauf, chatbot, ueber, spots):   # keine Kundenstimmen-Storys, solange es keine echten gibt
         fn(D); print('ok', fn.__name__)
     kar = os.path.join(M.HERE, 'stories-karriere')
     if os.path.isdir(kar): shutil.copytree(kar, os.path.join(OUT, 'karriere'))

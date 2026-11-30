@@ -139,7 +139,7 @@ def icon(kind, d, cx, cy, s, col):
         d.polygon([(cx - s * 0.15, cy - s * 0.22), (cx - s * 0.15, cy + s * 0.22), (cx + s * 0.25, cy)], fill=col)
 
 HIGHLIGHTS = [('projekte', 'grid', 'Projekte'), ('spots', 'play', 'Spots'), ('preise', 'euro', 'Preise'), ('ablauf', 'steps', 'Ablauf'),
-              ('kunden', 'star', 'Kunden'), ('chatbot', 'chat', 'Chatbot'), ('ueber-mich', 'person', 'Über mich'), ('karriere', 'case', 'Karriere')]
+              ('chatbot', 'chat', 'Chatbot'), ('ueber-mich', 'person', 'Über mich'), ('karriere', 'case', 'Karriere')]
 def highlights():
     covers = []
     for slug, kind, label in HIGHLIGHTS:
@@ -240,7 +240,7 @@ def preview(profile_img, posts, covers):
         x = 420 + k * 220
         d.text((x, 130), num, font=F('black', 46), fill='white', anchor='mm'); d.text((x, 185), lab, font=F('semi', 28), fill=(200, 200, 200), anchor='mm')
     y = 310
-    d.text((48, y), 'Scrollwerk | Webdesign & Werbespots', font=F('bold', 32), fill='white'); y += 46
+    d.text((48, y), 'Scrollwerk | Webdesign Bielefeld', font=F('bold', 32), fill='white'); y += 46
     d.text((48, y), 'Webdesigner', font=F('reg', 28), fill=(150, 150, 150)); y += 44
     emo = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109)
     for line in BIO.split('\n'):
@@ -264,7 +264,7 @@ def preview(profile_img, posts, covers):
     im = im.crop((0, 0, pw, min(im.height, y + 3 * (int(tile * 1350 / 1080) + 3))))
     save(im.convert('RGBA'), 'vorschau/profil-vorschau.png')
 
-BIO = '🎬 Werbespots · 💻 Websites · 🤖 Chatbots\n📍 Bielefeld, OWL & remote\n💸 Websites ab 690 € · Antwort in 24 h\n👇 Kostenloses Erstgespräch'
+BIO = '💻 Websites, die Anfragen bringen\n🎬 + Werbeclips & Branding\n📍 Bielefeld · OWL · remote\n💸 Festpreis · im Paket günstiger\n👇 Gratis-Website-Check'
 LINK_LABEL = 'scrollwerk.de'
 
 if __name__ == '__main__':

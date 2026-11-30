@@ -24,40 +24,40 @@ Alle Bilder liegen in diesem Ordner:
 
 **Name** (wird in der Suche mitgefunden – deshalb die Stichwörter mit rein, max. 64 Zeichen):
 ```
-Scrollwerk | Webdesign & Werbespots
+Scrollwerk | Webdesign Bielefeld
 ```
 
 **Kategorie:** `Webdesigner` (Alternative: `Werbeagentur`)
 
-**Bio** (max. 150 Zeichen – diese hat 129):
+**Bio** (max. 150 Zeichen):
 ```
-🎬 Werbespots · 💻 Websites · 🤖 Chatbots
-📍 Bielefeld, OWL & remote
-💸 Websites ab 690 € · Antwort in 24 h
-👇 Kostenloses Erstgespräch
+💻 Websites, die Anfragen bringen
+🎬 + Werbeclips & Branding
+📍 Bielefeld · OWL · remote
+💸 Festpreis · im Paket günstiger
+👇 Gratis-Website-Check
 ```
 
 Kürzere Alternative:
 ```
-Websites & Werbespots, die verkaufen.
+Webdesign aus Bielefeld – Websites, die Anfragen bringen.
 📍 Bielefeld · OWL · remote
-👇 Kostenloses Erstgespräch
+👇 Gratis-Website-Check
 ```
 
 **Link:** `https://scrollwerk.de`
 
 
-**Kontakt-Buttons:** E-Mail + „Termin buchen“ (Cal.com-Link, sobald vorhanden). Adresse nur anzeigen, wenn du Kunden vor Ort empfängst.
+**Kontakt-Buttons:** WhatsApp (+49 162 1921155), E-Mail sobald vorhanden, „Termin buchen“ erst mit Kalender-Link. Adresse nur anzeigen, wenn du Kunden vor Ort empfängst.
 
 **Highlights** (Story posten → als Highlight speichern → Cover = Bild aus `highlights/`):
 
 | Highlight | Cover | Stories (Ordner `stories/…`) | Link-Sticker |
 |---|---|---|---|
 | Projekte | projekte.png | `projekte/` – VÉSTIER, Beschte, La Môme, AURÈNE, Red Bull | jeweils Live-Seite des Projekts |
-| Spots | spots.png | `spots/` – 3 Videos (Scrollwerk, Claude, GPT) · neue Branchen-Spots folgen | – |
+| Spots | spots.png | Scrollwerk-Reel (`spots/final/scrollwerk-reel-1-song.mp4`) + Website-Demos Handy/Tablet/Desktop | → `scrollwerk.de` |
 | Preise | preise.png | `preise/` – Preisliste + Branchen-Pakete | Story 2 → `scrollwerk.de/pakete.html` |
 | Ablauf | ablauf.png | `ablauf/` – 4 Schritte | → `scrollwerk.de/kontakt.html#termin` |
-| Kunden | kunden.png | `kunden/` – 5 Kundenstimmen | – |
 | Chatbot | chatbot.png | `chatbot/` – Chatbot + „Frag meinen Assistenten“ | Story 2 → Startseite (Chat unten rechts) |
 | Über mich | ueber-mich.png | `ueber-mich/` – Foto + Warum | Story 2 → `scrollwerk.de/kontakt.html#termin` |
 | Karriere | karriere.png | `karriere/` – 3 Stellen + Bewerbung | Story 5 → `scrollwerk.de/karriere.html` |
