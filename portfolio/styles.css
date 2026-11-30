@@ -1786,3 +1786,12 @@ main:focus { outline: none; }
 
 .bp-note { padding: clamp(24px, 4vw, 40px); border-radius: 26px; border: 1px dashed rgba(106,59,255,.4); background: #fff; box-shadow: var(--shadow); }
 .bp-note h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; margin: 8px 0 10px; } .bp-note p { color: var(--muted); } .bp-note .btn { margin-top: 8px; }
+.pk-tiles.pk-six { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1080px) { .pk-tiles.pk-six { grid-template-columns: repeat(3, 1fr); } }
+.pk-more-tile { border-style: dashed !important; }
+.bp-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .bp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .bp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bp-cards { grid-template-columns: minmax(0, 1fr); } }
+.bp-card-any { border-style: dashed !important; }
+.bp-more h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 900; margin: 8px 0 6px; } .bp-more .pm-cta { margin-top: 18px; }

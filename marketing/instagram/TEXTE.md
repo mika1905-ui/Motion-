@@ -32,7 +32,7 @@ Scrollwerk | Webdesign für KMU
 **Bio** (max. 150 Zeichen):
 ```
 💻 Websites, die KMU Anfragen bringen
-📦 Pakete für 10 Branchen
+🏢 Für jede Branche
 📍 Bielefeld · deutschlandweit
 💸 Festpreis · im Paket günstiger
 👇 Gratis-Check

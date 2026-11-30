@@ -36,7 +36,7 @@ def build(dark):
     im.alpha_composite(lg, (x0, 66))
     dr = ImageDraw.Draw(im)
     dr.text((x0, 128), 'Webdesign für KMU', font=M.F('black', 40), fill=fg)
-    dr.text((x0, 178), 'Websites, die Anfragen bringen – mit Paketen für 10 Branchen.', font=M.F('semi', 27), fill=mu)
+    dr.text((x0, 178), 'Websites, die Anfragen bringen – für jede Branche.', font=M.F('semi', 27), fill=mu)
     # dünne Linie im Markenverlauf
     gl = M.brand_grad(64, 4).convert('RGBA'); im.alpha_composite(gl, (x0, 250))
     f = M.F('semi', 19); y = 272; x = x0

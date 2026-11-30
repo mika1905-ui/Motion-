@@ -360,14 +360,14 @@ def faq_html(items):
 
 
 def other_links(cur):
-    links = ''.join(f'<a href="webdesign-{s["slug"]}.html">{t(s["nav"][0], s["nav"][1])}</a>' for s in SEITEN if s['slug'] != cur)
-    return f'''  <section class="sec">
-    <div class="bp-more reveal"><p class="kicker">{t('Weitere Branchen', 'Other industries')}</p>
-      <div class="bp-links">{links}<a href="webdesign-kmu.html">{t('Alle Branchen', 'All industries')}</a></div>
-      <p>{t('Deine Branche ist nicht dabei? Kein Problem – die meisten Projekte passen in eines der <a href="preise.html#pakete">allgemeinen Pakete</a>.', 'Your industry isn’t listed? No problem – most projects fit one of the <a href="preise.html#pakete">general packages</a>.')}</p>
+    return f"""  <section class="sec">
+    <div class="bp-more reveal"><p class="kicker">{t('Andere Branche?', 'A different industry?')}</p>
+      <h3>{t('Ich baue Websites für jede Branche.', 'I build websites for every industry.')}</h3>
+      <p>{t('Die Branchen-Pakete sind nur Beispiele, für die es schon fertige Konzepte gibt. Ist deine Branche nicht dabei, bekommst du trotzdem genau die Website, die du brauchst – frag einfach an.', 'The industry packages are just examples with ready-made concepts. If your industry isn’t listed, you still get exactly the website you need – just ask.')}</p>
+      <div class="pm-cta"><a class="btn" href="kontakt.html">{t('Projekt anfragen', 'Start a project')}</a><a class="btn btn-ghost" href="webdesign-kmu.html">{t('Webdesign für KMU', 'Web design for SMEs')}</a></div>
     </div>
   </section>
-'''
+"""
 
 
 def example(s):
@@ -445,7 +445,7 @@ def kmu_page():
     out += f'''  <section class="phero">
     <p class="kicker reveal">{t('Webdesign für kleine &amp; mittlere Unternehmen', 'Web design for small &amp; medium-sized businesses')}</p>
     <h1 class="reveal">{t('Websites für KMU.<br>Gebaut für Anfragen.', 'Websites for SMEs.<br>Built for enquiries.')}</h1>
-    <p class="lead reveal">{t('Für Betriebe, die gute Arbeit machen und online mehr daraus machen wollen: eine Website, die gefunden wird, Vertrauen schafft und Anfragen bringt. Ohne Agentur-Overhead, ohne Baukasten, ohne dass du dich selbst um Technik kümmern musst.', 'For businesses that do good work and want to make more of it online: a website that gets found, builds trust and brings in enquiries. No agency overhead, no website builder, no need to deal with the tech yourself.')}</p>
+    <p class="lead reveal">{t('Für Betriebe jeder Branche, die gute Arbeit machen und online mehr daraus machen wollen: eine Website, die gefunden wird, Vertrauen schafft und Anfragen bringt. Ohne Agentur-Overhead, ohne Baukasten, ohne dass du dich selbst um Technik kümmern musst.', 'For businesses in every industry that do good work and want to make more of it online: a website that gets found, builds trust and brings in enquiries. No agency overhead, no website builder, no need to deal with the tech yourself.')}</p>
     <div class="hero-cta reveal"><a class="btn" href="kontakt.html">{t('Projekt anfragen', 'Start a project')}</a><a class="btn btn-ghost" href="preise.html#rechner">{t('Preis berechnen', 'Calculate price')}</a></div>
     <p class="bp-trust reveal">{t('Aus Bielefeld · deutschlandweit · Festpreis vor Projektstart', 'From Bielefeld · Germany-wide · fixed price before the project starts')}</p>
   </section>
@@ -460,8 +460,9 @@ def kmu_page():
   </section>
 
   <section class="sec">
-    <div class="sec-head reveal"><p class="kicker">{t('Nach Branche', 'By industry')}</p><h2>{t('Deine Branche, deine Anforderungen.', 'Your industry, your requirements.')}</h2></div>
-    <div class="bp-cards">{cards}</div>
+    <div class="sec-head reveal"><p class="kicker">{t('Beispiele', 'Examples')}</p><h2>{t('Für einige Branchen schon fertig gedacht.', 'Already thought through for some industries.')}</h2>
+      <p class="lead">{t('Für diese Branchen gibt es fertige Pakete – günstiger als einzeln. Sie sind Beispiele, keine Grenze: Ich baue Websites für jede Branche.', 'For these industries there are ready-made packages – cheaper than booking separately. They’re examples, not limits: I build websites for every industry.')}</p></div>
+    <div class="bp-cards">{cards}<a class="bp-card bp-card-any reveal" href="kontakt.html" style="--c:#6A3BFF"><span class="bp-ic">?</span><b>{t('Deine Branche', 'Your industry')}</b><small>{t('Nicht dabei? Kein Problem.', 'Not listed? No problem.')}</small><em>{t('Einfach anfragen', 'Just ask')}</em></a></div>
   </section>
 
   <section class="sec">
