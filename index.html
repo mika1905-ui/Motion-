@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130s"></script>
+<script src="i18n.js?v=20261130t"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webdesign für KMU aus Bielefeld – Websites, die Anfragen bringen</title>
 <meta name="description" content="Webdesign für KMU aus Bielefeld, deutschlandweit: Websites, Relaunch und Online-Shops, die Anfragen bringen. Branchen-Pakete zum Festpreis, dazu Werbeclips.">
@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130s">
+<link rel="stylesheet" href="styles.css?v=20261130t">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://scrollwerk.de/#website", "name": "Scrollwerk", "url": "https://scrollwerk.de/", "inLanguage": "de-DE", "publisher": {"@id": "https://scrollwerk.de/#mika"}}, {"@context": "https://schema.org", "@type": "Person", "@id": "https://scrollwerk.de/#mika", "name": "Mika Wittenborn", "url": "https://scrollwerk.de/ueber-mich.html", "image": "https://scrollwerk.de/img/team/mika-avatar.webp", "jobTitle": "Webdesigner", "description": "Webdesign, Werbeclips und Branding aus Bielefeld – Gründer der Marke Scrollwerk (in Vorbereitung).", "address": {"@type": "PostalAddress", "addressLocality": "Bielefeld", "addressRegion": "Nordrhein-Westfalen", "addressCountry": "DE"}, "knowsAbout": ["Webdesign", "Website-Relaunch", "UX/UI-Design", "Online-Shops", "Werbeclips", "Branding", "Chatbots"], "brand": {"@type": "Brand", "name": "Scrollwerk", "slogan": "Hier hört das Scrollen auf.", "logo": "https://scrollwerk.de/brand/scrollwerk-mark-1024.png"}, "sameAs": ["https://www.instagram.com/scrollwerk.de/"]}]</script>
 </head>
 <body data-page="start">
@@ -37,7 +37,7 @@
       <span class="line"><span>Hier hört das</span></span>
       <span class="line"><span><em class="shine">Scrollen</em> auf.</span></span>
     </h1>
-    <p class="hero-sub reveal">Websites für kleine und mittlere Unternehmen, die mehr draufhaben, als ihr Auftritt gerade zeigt – schnell, auffindbar und gebaut für Anfragen. Mit fertigen Paketen für viele Branchen, dazu Werbeclips und Branding. Festpreis vor Projektstart.</p>
+    <p class="hero-sub reveal">Websites für kleine und mittlere Unternehmen aus jeder Branche – für alle, die mehr draufhaben, als ihr Auftritt gerade zeigt. Schnell, auffindbar und gebaut für Anfragen, dazu Werbeclips und Branding. Festpreis vor Projektstart.</p>
     <div class="hero-cta reveal">
       <a class="btn" href="kontakt.html">Projekt anfragen</a>
       <a class="btn btn-ghost" href="#pj">Projekte ansehen</a>
@@ -147,11 +147,11 @@
   <!-- ───────── BRANCHEN-PAKETE ───────── -->
   <section class="sec">
     <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
-      <div><p class="kicker">Branchen-Pakete</p><h2>Fertig für <mark>deine Branche</mark>.</h2>
-        <p class="lead">Zehn Branchen, zehn fertige Pakete: alles, was dein Betrieb online braucht – zum Festpreis und günstiger als einzeln. Branche antippen, Details ansehen, selbst zusammenstellen.</p></div>
-      <div class="pm-cta"><a class="btn" href="pakete.html">Paket konfigurieren →</a><a class="btn btn-ghost" href="webdesign-kmu.html">Alle Branchen</a></div>
+      <div><p class="kicker">Pakete</p><h2>Schneller mit <mark>fertigen Paketen</mark>.</h2>
+        <p class="lead">Für einige Branchen gibt es schon fertig gedachte Pakete – günstiger als einzeln. Deine Branche ist nicht dabei? Kein Problem: Ich baue Websites für jede Branche, frag einfach an.</p></div>
+      <div class="pm-cta"><a class="btn" href="pakete.html">Alle Pakete →</a><a class="btn btn-ghost" href="kontakt.html">Branche nicht dabei? Anfragen</a></div>
     </div>
-    <div class="pk-tiles reveal" id="homePk" style="margin-top:30px"></div>
+    <div class="pk-tiles pk-six reveal" id="homePk" style="margin-top:30px"></div>
   </section>
 
   <!-- ───────── LEISTUNGEN ───────── -->
@@ -233,10 +233,10 @@
   </section>
 </main>
 
-<script src="config.js?v=20261130s"></script>
-<script src="data.js?v=20261130s"></script>
-<script src="site.js?v=20261130s"></script>
-<script src="carousel.js?v=20261130s"></script>
+<script src="config.js?v=20261130t"></script>
+<script src="data.js?v=20261130t"></script>
+<script src="site.js?v=20261130t"></script>
+<script src="carousel.js?v=20261130t"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
@@ -258,7 +258,7 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
   }
   addEventListener('load', () => setTimeout(() => document.querySelectorAll('.hero-bg [data-src], .hero-bg [data-srcset]').forEach(el => { if (el.dataset.srcset) el.srcset = el.dataset.srcset; if (el.dataset.src) el.src = el.dataset.src; }), 400));
-  document.getElementById('homePk').innerHTML = (window.BUNDLES || []).map(b => `<a class="pk-tile" href="webdesign-${({ gastro: 'gastronomie', praxis: 'arztpraxis', beauty: 'beauty-tattoo', shop: 'online-shop', dienstleister: 'dienstleister-kanzlei', kfz: 'kfz-werkstatt', hotel: 'hotel-ferienwohnung' })[b.id] || b.id}.html" style="--c:${b.color}"><i>${b.icon}</i><b>${esc(b.name)}</b><span>${esc(b.title)}</span><small>ab ${b.base.toLocaleString('de-DE')} €</small></a>`).join('');
+  document.getElementById('homePk').innerHTML = (window.BUNDLES || []).slice(0, 4).map(b => `<a class="pk-tile" href="webdesign-${({ gastro: 'gastronomie', praxis: 'arztpraxis', beauty: 'beauty-tattoo', shop: 'online-shop', dienstleister: 'dienstleister-kanzlei', kfz: 'kfz-werkstatt', hotel: 'hotel-ferienwohnung' })[b.id] || b.id}.html" style="--c:${b.color}"><i>${b.icon}</i><b>${esc(b.name)}</b><span>${esc(b.title)}</span><small>ab ${b.base.toLocaleString('de-DE')} €</small></a>`).join('') + `<a class="pk-tile pk-more-tile" href="pakete.html"><i>＋</i><b>Weitere Pakete</b><span>Alle ansehen</span><small>Zur Übersicht</small></a><a class="pk-tile pk-more-tile" href="kontakt.html"><i>?</i><b>Deine Branche</b><span>Nicht dabei? Kein Problem</span><small>Einfach anfragen</small></a>`;
   // Vorher/Nachher-Regler + Adresszeile + Kippen beim Reinscrollen + Zähler
   const ba = document.getElementById('ba'), rng = ba.querySelector('.ba-range'), bx = document.getElementById('bx'), win = bx.querySelector('.bx-win');
   const setP = v => { ba.style.setProperty('--p', v + '%'); const o = v > 50 ? 1 : 0; win.style.setProperty('--uo', o); win.style.setProperty('--un', 1 - o); };
