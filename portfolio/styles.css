@@ -1671,3 +1671,6 @@ html.i18n-wait body { opacity: 0; }
 .demo-snd { position: absolute; left: auto; right: 14px; bottom: 14px; transform: none; }
 @media (max-width: 700px) { .demo-stage { border-radius: 22px; margin-top: 24px; } .demo-tabs button { padding: 9px 13px; font-size: 14px; } }
 .demo-head h2 { font-size: clamp(38px, 5.6vw, 76px); font-weight: 900; letter-spacing: -.035em; line-height: 1.02; }
+/* Vorher-Schild: neutral statt Retro */
+.bx .ba-tag.l { background: rgba(255,255,255,.92) !important; color: #3a3b42 !important; font-family: inherit !important; font-style: normal !important; }
+.bx-url .u-old { color: rgba(255,255,255,.7) !important; }

@@ -39,39 +39,55 @@ def fullbleed(src, zoom=1.0, oy=0.0, ox=.5, cy=.42):
     M[0, 2] = -(w * ox * s - OW / 2)
     return cv2.warpAffine(src, M, (OW, OH), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT)
 
+T_NOW = 0.0
 BG = None
 def bg():
+    """Markenverlauf, der sich langsam und weich bewegt"""
     global BG
     if BG is None:
-        im = Image.new('RGB', (OW, OH), tuple(int(v) for v in INK)); g = Image.new('RGBA', (OW, OH), (0, 0, 0, 0)); d = ImageDraw.Draw(g)
-        d.ellipse((OW * .2, -OH * .25, OW * 1.4, OH * .45), fill=(106, 59, 255, 160)); d.ellipse((-OW * .5, OH * .55, OW * .7, OH * 1.3), fill=(255, 61, 139, 110))
-        g = g.filter(ImageFilter.GaussianBlur(160)); im.paste(g, (0, 0), g); BG = np.asarray(im).astype(np.float32)
-    return BG.copy()
+        W2, H2 = int(OW * 1.5), int(OH * 1.5)
+        im = Image.new('RGB', (W2, H2), tuple(int(v) for v in INK)); g = Image.new('RGBA', (W2, H2), (0, 0, 0, 0)); d = ImageDraw.Draw(g)
+        d.ellipse((W2 * .35, H2 * .02, W2 * 1.05, H2 * .5), fill=(106, 59, 255, 170)); d.ellipse((-W2 * .1, H2 * .55, W2 * .6, H2 * 1.05), fill=(255, 61, 139, 115))
+        d.ellipse((W2 * .55, H2 * .62, W2 * 1.1, H2 * 1.0), fill=(255, 107, 44, 60))
+        g = g.filter(ImageFilter.GaussianBlur(190)); im.paste(g, (0, 0), g); BG = np.asarray(im).astype(np.float32)
+    t = T_NOW; H2, W2 = BG.shape[:2]
+    dx = math.sin(t * .31) * 70; dy = math.cos(t * .23) * 110; sc = 1 + .025 * math.sin(t * .17)
+    M = np.float32([[sc, 0, -(W2 * sc - OW) / 2 + dx], [0, sc, -(H2 * sc - OH) / 2 + dy]])
+    return cv2.warpAffine(BG, M, (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 SCR_MASK = {}
-def floating(img, src, cx, cy, h, tilt=0.0, shadow=True, radius=52):
-    """Handy-Bildschirm schwebend (abgerundet, Schatten) auf img zeichnen; h = Höhe in Pixeln"""
-    sh, sw = src.shape[:2]; w = int(round(sw * h / sh)); h = int(round(h))
-    scr = cv2.resize(src, (w, h), interpolation=cv2.INTER_AREA)
-    key = (w, h, radius)
-    if key not in SCR_MASK:
-        m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=255); SCR_MASK[key] = np.asarray(m).astype(np.float32)[..., None] / 255
-    m = SCR_MASK[key]
-    x0, y0 = int(cx - w / 2), int(cy - h / 2)
-    if shadow:
-        sm = np.zeros((OH, OW), np.float32); cv2.rectangle(sm, (x0 + 10, y0 + 40), (x0 + w - 10, y0 + h + 30), 1, -1)
-        sm = cv2.GaussianBlur(sm, (0, 0), 38)[..., None] * .6; img *= 1 - sm
-    # Rahmen
-    bz = 14; fr = np.zeros((h + 2 * bz, w + 2 * bz), np.uint8); fm = Image.new('L', (w + 2 * bz, h + 2 * bz), 0)
-    ImageDraw.Draw(fm).rounded_rectangle((0, 0, w + 2 * bz - 1, h + 2 * bz - 1), radius + bz, fill=255); fm = np.asarray(fm).astype(np.float32)[..., None] / 255
-    X0, Y0 = x0 - bz, y0 - bz
-    def paste(layer, mask, X, Y):
-        H, W = layer.shape[:2]; a0, b0 = max(0, Y), max(0, X); a1, b1 = min(OH, Y + H), min(OW, X + W)
-        if a1 <= a0 or b1 <= b0: return
-        L = layer[a0 - Y:a1 - Y, b0 - X:b1 - X]; Mm = mask[a0 - Y:a1 - Y, b0 - X:b1 - X]
-        img[a0:a1, b0:b1] = img[a0:a1, b0:b1] * (1 - Mm) + L * Mm
-    paste(np.full((h + 2 * bz, w + 2 * bz, 3), 10, np.float32), fm, X0, Y0)
-    paste(scr, m, x0, y0)
+FLOAT_BASE = 1400
+def place(img, rgba, cx, cy, scale=1.0, alpha=1.0):
+    """RGBA-Sprite mit Sub-Pixel-Genauigkeit einsetzen (kein Zittern)"""
+    if alpha <= 0.002: return
+    h, w = rgba.shape[:2]; W, H = w * scale, h * scale
+    x0, y0 = cx - W / 2, cy - H / 2; ix, iy = math.floor(x0), math.floor(y0); fx, fy = x0 - ix, y0 - iy
+    ow, oh = int(math.ceil(W + fx)) + 1, int(math.ceil(H + fy)) + 1
+    spr = cv2.warpAffine(rgba, np.float32([[scale, 0, fx], [0, scale, fy]]), (ow, oh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    a0, b0 = max(0, iy), max(0, ix); a1, b1 = min(OH, iy + oh), min(OW, ix + ow)
+    if a1 <= a0 or b1 <= b0: return
+    L = spr[a0 - iy:a1 - iy, b0 - ix:b1 - ix]; A = L[..., 3:4] / 255 * alpha
+    img[a0:a1, b0:b1] = img[a0:a1, b0:b1] * (1 - A) + L[..., :3] * A
+
+FL = {}
+def floating(img, src, cx, cy, h, tilt=0.0, shadow=True, radius=52, drift=True):
+    """Handy-Bildschirm schwebend: feste Grundgröße, Skalierung und Position stufenlos (Sub-Pixel), sanftes Schweben"""
+    base = FLOAT_BASE; sc = h / base
+    sh, sw = src.shape[:2]; w = int(round(sw * base / sh)); bz = 14
+    if (w, radius) not in FL:
+        W, H = w + 2 * bz, base + 2 * bz; P = 90
+        fm = Image.new('L', (W, H), 0); ImageDraw.Draw(fm).rounded_rectangle((0, 0, W - 1, H - 1), radius + bz, fill=255)
+        sm = Image.new('L', (w, base), 0); ImageDraw.Draw(sm).rounded_rectangle((0, 0, w - 1, base - 1), radius, fill=255)
+        shd = Image.new('L', (W + 2 * P, H + 2 * P), 0); ImageDraw.Draw(shd).rounded_rectangle((P + 10, P + 40, P + W - 10, P + H + 20), radius + bz, fill=150)
+        shd = np.asarray(shd.filter(ImageFilter.GaussianBlur(40))).astype(np.float32)
+        FL[(w, radius)] = (np.asarray(fm).astype(np.float32)[..., None], np.asarray(sm).astype(np.float32)[..., None] / 255, np.dstack([np.zeros(shd.shape + (3,), np.float32), shd[..., None]]))
+    fm, sm, shd = FL[(w, radius)]
+    scr = cv2.resize(src, (w, base), interpolation=cv2.INTER_AREA)
+    rgb = np.full((base + 2 * bz, w + 2 * bz, 3), 10, np.float32); rgb[bz:bz + base, bz:bz + w] = rgb[bz:bz + base, bz:bz + w] * (1 - sm) + scr * sm
+    spr = np.dstack([rgb, fm])
+    if drift: cy = cy + 9 * math.sin(T_NOW * 1.15); cx = cx + 3 * math.sin(T_NOW * .7)
+    if shadow: place(img, shd, cx, cy + 6, sc, 1.0)
+    place(img, spr, cx, cy, sc, 1.0)
     return img
 
 # ───────── Texte ─────────
@@ -102,25 +118,20 @@ def text_sprite(txt, size=104, style='white', maxw=940):
     TCACHE[key] = np.asarray(im).astype(np.float32); return TCACHE[key]
 
 def blend(img, spr, cx, cy, alpha=1.0, scale=1.0, rot=0.0):
+    """Text/Element einblenden: stufenlos (Sub-Pixel); beim Einblenden gleitet es weich von unten herein"""
     if alpha <= 0: return
-    s = spr
-    if abs(scale - 1) > .005 or abs(rot) > .05:
-        h, w = s.shape[:2]; M = cv2.getRotationMatrix2D((w / 2, h / 2), rot, scale)
-        nw, nh = int(w * max(1, scale) + 4), int(h * max(1, scale) + 4); M[0, 2] += (nw - w) / 2; M[1, 2] += (nh - h) / 2
-        s = cv2.warpAffine(s, M, (nw, nh), flags=cv2.INTER_LINEAR)
-    h, w = s.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2)
-    a0, b0 = max(0, y), max(0, x); a1, b1 = min(OH, y + h), min(OW, x + w)
-    if a1 <= a0 or b1 <= b0: return
-    L = s[a0 - y:a1 - y, b0 - x:b1 - x]; A = L[..., 3:4] / 255 * alpha
-    img[a0:a1, b0:b1] = img[a0:a1, b0:b1] * (1 - A) + L[..., :3] * A
+    dy = max(0.0, 1 - scale) / .06 * 46 if scale < 1 else 0.0
+    if abs(rot) > .05:
+        h, w = spr.shape[:2]; M = cv2.getRotationMatrix2D((w / 2, h / 2), rot, 1.0); nw, nh = int(w * 1.15), int(h * 1.6)
+        M[0, 2] += (nw - w) / 2; M[1, 2] += (nh - h) / 2; spr = cv2.warpAffine(spr, M, (nw, nh), flags=cv2.INTER_LINEAR)
+    place(img, spr, cx, cy + dy, min(1.0, scale), alpha)
 
-def pop(t, t0, t1=None, out=.18):
-    """Pop-Animation: Skalierung und Deckkraft"""
-    if t < t0: return 0, 1
-    u = (t - t0) / .22
-    sc = .55 + .55 * eout(u) - .1 * max(0, min(1, (u - .6) / .4)) if u < 1 else 1.0
-    a = min(1, u * 2)
-    if t1 is not None and t > t1 - out: a *= max(0, (t1 - t) / out); sc *= 1 - .08 * (1 - max(0, (t1 - t) / out))
+def pop(t, t0, t1=None, out=.25):
+    """Weiches Einblenden: Deckkraft + leichtes Hochgleiten (über die Skalierung kodiert, kein Überschwingen)"""
+    if t < t0: return 0, .94
+    u = min(1, (t - t0) / .5); e = 1 - (1 - u) ** 4
+    a = min(1, u / .55); a = a * a * (3 - 2 * a); sc = .94 + .06 * e
+    if t1 is not None and t > t1 - out: v = max(0, (t1 - t) / out); a *= v * v * (3 - 2 * v)
     return a, sc
 
 def card(lines, w=880):
@@ -149,27 +160,36 @@ def logo(w):
     return TCACHE[key]
 
 def whip(a, b, u, direction=1):
-    """Peitschen-Übergang von a nach b (u 0..1) mit Bewegungsunschärfe"""
-    e = ease(u); k = int(2 + 120 * math.sin(math.pi * u)) | 1
-    sa = np.roll(a, int(-direction * e * OW), axis=1); sb = np.roll(b, int(direction * (1 - e) * OW), axis=1)
-    m = np.zeros((1, OW, 1), np.float32); edge = int((1 - e) * OW) if direction > 0 else int(e * OW)
-    out = np.where(np.arange(OW)[None, :, None] < edge, sa, sb) if direction > 0 else np.where(np.arange(OW)[None, :, None] < edge, sb, sa)
-    return cv2.blur(out, (k, 1))
+    """Weicher Schiebe-Übergang: b gleitet herein, a weicht zurück; leichte Bewegungsunschärfe nur bei hoher Geschwindigkeit"""
+    e = u * u * u * (u * (6 * u - 15) + 10) if 0 < u < 1 else (0 if u <= 0 else 1)   # smootherstep
+    v = math.sin(math.pi * min(1, max(0, u)))
+    xa = -e * OW * .3 * direction; xb = (1 - e) * OW * direction
+    A = cv2.warpAffine(a, np.float32([[1 - .04 * e, 0, xa + OW * .02 * e], [0, 1 - .04 * e, OH * .02 * e]]), (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * (1 - .45 * e)
+    B = cv2.warpAffine(b, np.float32([[1, 0, xb], [0, 1, 0]]), (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    k = 1 + 2 * int(14 * v)
+    if k > 1: B = cv2.blur(B, (k, 1))
+    edge = int(round(xb)) if direction > 0 else OW + int(round(xb))
+    mask = np.zeros((1, OW, 1), np.float32)
+    if direction > 0: mask[:, max(0, edge):] = 1
+    else: mask[:, :max(0, min(OW, edge))] = 1
+    out = A * (1 - mask) + B * mask
+    # weicher Schatten an der Kante
+    if 0 < edge < OW: lo = max(0, edge - 60); out[:, lo:edge] *= np.linspace(1, .6, edge - lo)[None, :, None]
+    return out
 
+GRAIN = np.random.default_rng(3).normal(0, 1.6, (OH, OW, 1)).astype(np.float32)
 def finish(img, t, flashes=(), grain=True):
-    for ft in flashes:
-        if 0 <= t - ft < .18: img += (255 - img) * (1 - (t - ft) / .18) * .55
-    # Vignette
+    """Vignette + feines, stehendes Korn (kein Flimmern)"""
     if not hasattr(finish, 'v'):
-        yy, xx = np.mgrid[0:OH, 0:OW]; d = np.sqrt(((xx - OW / 2) / (OW * .75)) ** 2 + ((yy - OH / 2) / (OH * .75)) ** 2); finish.v = (1 - .28 * np.clip(d - .45, 0, 1))[..., None].astype(np.float32)
+        yy, xx = np.mgrid[0:OH, 0:OW]; d = np.sqrt(((xx - OW / 2) / (OW * .75)) ** 2 + ((yy - OH / 2) / (OH * .75)) ** 2); finish.v = (1 - .25 * np.clip(d - .45, 0, 1))[..., None].astype(np.float32)
     img *= finish.v
-    if grain: img += np.random.default_rng(int(t * 1000)).normal(0, 2.4, (OH, OW, 1)).astype(np.float32)
+    if grain: img += GRAIN
     return np.clip(img, 0, 255).astype(np.uint8)
 
 def punch(t, beats_from, beats_to, amt=.05):
+    """Statt Sprüngen auf dem Beat: langsames, durchgehendes Heranzoomen über den Abschnitt"""
     if not (beats_from <= t < beats_to): return 1.0
-    ph = ((t - beats_from) % BEAT) / BEAT
-    return 1 + amt * math.exp(-ph * 7)
+    u = (t - beats_from) / (beats_to - beats_from); return 1 + amt * 1.2 * (u * u * (3 - 2 * u))
 
 def tap_ripple(img, x, y, dt):
     if not (0 <= dt < .45): return
@@ -195,25 +215,25 @@ def reel1(t):
         img = fullbleed(VOR, 1 + .07 * t / 2, oy=.0)
         g = img.mean(2, keepdims=True); img = img * .7 + g * .3                     # etwas fahler
         img *= .82
-    elif t < 2.18:
+    elif t < 2.32:
         a = fullbleed(VOR, 1.07) * .82; b = fullbleed(lh(0), punch(2.0, 2, 6))
-        img = whip(a, b, (t - 2.0) / .18)
+        img = whip(a, b, (t - 2.0) / .32)
     elif t < 6.0:
         img = fullbleed(lh(t - 2.0), punch(t, 2, 6, .045))
-    elif t < 6.18:
-        img = whip(fullbleed(lh(4.0)), floating(bg(), bx(0), OW / 2, 1170, 1400), (t - 6) / .18)
+    elif t < 6.32:
+        img = whip(fullbleed(lh(4.0)), floating(bg(), bx(0), OW / 2, 1170, 1400), (t - 6) / .32)
     elif t < 10.0:
         img = floating(bg(), bx(t - 6.0), OW / 2, 1170, 1400 * punch(t, 6, 10, .025))
     elif t < 13.0:
         b = cv2.GaussianBlur(fullbleed(lh(3.6)), (0, 0), 28) * .45; img = b
-        if t < 10.18: img = whip(floating(bg(), bx(4.0), OW / 2, 1170, 1400), b, (t - 10) / .18)
+        if t < 10.32: img = whip(floating(bg(), bx(4.0), OW / 2, 1170, 1400), b, (t - 10) / .32)
     else:
         img = bg()
     # Texte & Elemente
     if t < 2.0:
         a, s = pop(t, .05, 2.0); blend(img, text_sprite('Deine Website'), OW / 2, 470, a, s)
         a, s = pop(t, .55, 2.0); blend(img, text_sprite('sieht noch so aus?', 100, 'box'), OW / 2, 610, a, s)
-        a, s = pop(t, 1.25, 2.0); blend(img, text_sprite('2009', 70, 'ink'), OW - 230, 820, a, s, rot=-8)
+        a, s = pop(t, 1.25, 2.0); blend(img, text_sprite('Am Handy winzig', 58, 'ink'), OW - 300, 800, a, s, rot=-6)
     if 2.0 <= t < 6.0:
         a, s = pop(t, 2.15, 6.0); blend(img, text_sprite('Gleiches Haus.'), OW / 2, 430, a, s)
         a, s = pop(t, 3.0, 6.0); blend(img, text_sprite('Ganz anderer', 100), OW / 2, 560, a, s)
@@ -284,7 +304,7 @@ def reel2(t):
         for e in taps:
             dt = (i - e['f']) / FPS
             tap_ripple(img, x0 + e['x'] * 3 * sh_, y0 + e['y'] * 3 * sh_, dt)
-        if t < 2.18: img = whip(night(), img, (t - 2.0) / .18)
+        if t < 2.32: img = whip(night(), img, (t - 2.0) / .32)
         a, s = pop(t, 2.15, 10.4); blend(img, text_sprite('Deine Website antwortet.', 74), OW / 2, 250, a, s)
         a, s = pop(t, 4.0, 10.4); blend(img, text_sprite('Sofort.', 92, 'box'), OW / 2, 372, a, s)
         if t > 7.5:
@@ -329,8 +349,8 @@ def reel3(t):
         def scene(k, uu):
             im = bg(); return floating(im, shot(k), OW / 2, 1130, 1330 * (1 + .04 * uu))
         img = scene(k2, u)
-        if u < .18 and k2 > 0: img = whip(scene(k2 - 1, 1), img, u / .18)
-        elif u < .18: img = whip(collage(), img, u / .18)
+        if u < .32 and k2 > 0: img = whip(scene(k2 - 1, 1), img, u / .32)
+        elif u < .32: img = whip(collage(), img, u / .32)
         a, s = pop(t, T0 + k2 * SEG + .05); blend(img, numbadge(k2 + 1), 200, 330, a, s)
         a, s = pop(t, T0 + k2 * SEG + .12); blend(img, text_sprite(P3[k2][1], 84, 'white'), OW / 2 + 70, 330, a, s)
         blend(img, text_sprite('Konzepte', 30, 'white', 400), OW / 2, 205, .7)
@@ -355,13 +375,16 @@ if REEL == '2':
     TIMING['clicks'] = [2.0 + (e['f'] - 1500) / FPS for e in M['events'] if 1500 <= e['f'] <= 1806]
 TIMING['dur'] = DUR
 
-def job(i): return R(i / FPS)[0].tobytes()
+def job(i):
+    global T_NOW; T_NOW = i / FPS
+    return R(i / FPS)[0].tobytes()
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     prev = [float(x) for x in sys.argv[2:]]
     if prev:
-        for s in prev: Image.fromarray(R(s)[0]).save(os.path.join(HERE, 'out', f'reel{REEL}_{s:.2f}.jpg'), quality=90)
+        for s in prev:
+            T_NOW = s; Image.fromarray(R(s)[0]).save(os.path.join(HERE, 'out', f'reel{REEL}_{s:.2f}.jpg'), quality=90)
         sys.exit()
     N = int(DUR * FPS); out = os.path.join(HERE, 'out', f'reel-{REEL}-video.mp4')
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{OW}x{OH}', '-r', str(FPS), '-i', '-',

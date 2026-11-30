@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Immo-Kontor Weißdorn – Ihr Immobilienmakler in Bielefeld</title>
+<!-- bewusst ohne viewport-meta: typische, nicht angepasste Theme-Seite -->
+<style>
+html,body{min-width:1170px}
+body{margin:0;font-family:"Open Sans",Arial,Helvetica,sans-serif;color:#666;background:#f4f4f4;font-size:14px;line-height:1.7}
+a{color:#2b6cb0;text-decoration:none}
+.wrap{width:1170px;margin:0 auto}
+.top{background:#1f3a5f;color:#c9d6e8;font-size:12px}
+.top .wrap{display:flex;justify-content:space-between;padding:8px 0}
+.top span{margin-right:22px}
+.soc i{display:inline-block;width:22px;height:22px;border-radius:50%;background:#2e5285;margin-left:6px;vertical-align:middle;font-style:normal;text-align:center;line-height:22px;font-size:11px;color:#fff}
+header{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .ic{width:52px;height:52px;background:#1f3a5f;border-radius:4px;position:relative}
+.logo .ic:before{content:"";position:absolute;left:12px;top:22px;width:28px;height:20px;background:#fff}
+.logo .ic:after{content:"";position:absolute;left:8px;top:8px;border:18px solid transparent;border-bottom:16px solid #e8a33d;border-top:0}
+.logo b{display:block;font-family:Georgia,serif;font-size:24px;color:#1f3a5f;letter-spacing:.5px}
+.logo small{display:block;font-size:11px;color:#999;letter-spacing:2px;text-transform:uppercase}
+nav a{font-size:13px;font-weight:bold;text-transform:uppercase;color:#555;margin-left:22px;letter-spacing:.5px}
+nav a.on{color:#e8a33d}
+nav .btn{background:#e8a33d;color:#fff;padding:11px 18px;border-radius:3px;margin-left:26px}
+.hero{position:relative;height:520px;background:url(hero.jpg) center 60%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:rgba(10,25,45,.55)}
+.hero .in{position:relative;text-align:center;color:#fff;padding-top:150px}
+.hero h1{font-family:Georgia,serif;font-weight:normal;font-size:46px;margin:0 0 10px;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.hero p{font-size:19px;margin:0 0 30px}
+.hero .b1,.hero .b2{display:inline-block;padding:13px 26px;border-radius:3px;font-weight:bold;text-transform:uppercase;font-size:13px;margin:0 6px}
+.hero .b1{background:#e8a33d;color:#fff}.hero .b2{border:2px solid #fff;color:#fff}
+.arr{position:absolute;top:220px;width:46px;height:46px;background:rgba(0,0,0,.35);color:#fff;font-size:28px;text-align:center;line-height:44px}
+.arr.l{left:20px}.arr.r{right:20px}
+.dots{position:absolute;bottom:22px;left:0;right:0;text-align:center}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 4px}.dots i:first-child{background:#fff}
+.box3{display:flex;gap:30px;margin:-60px auto 0;position:relative}
+.box3 div{flex:1;background:#fff;padding:30px 28px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08);border-top:3px solid #e8a33d}
+.box3 .c{width:64px;height:64px;border-radius:50%;background:#eef2f7;margin:0 auto 14px;color:#1f3a5f;font-size:28px;line-height:64px}
+.box3 h3{margin:0 0 8px;color:#333;font-size:18px;text-transform:uppercase;letter-spacing:.5px}
+h2{font-family:Georgia,serif;font-weight:normal;color:#333;font-size:30px;text-align:center;margin:60px 0 6px}
+h2+.sub{text-align:center;color:#999;margin-bottom:30px}
+h2+.sub:after{content:"";display:block;width:60px;height:3px;background:#e8a33d;margin:14px auto 0}
+.grid{display:flex;gap:30px}
+.card{flex:1;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.card .im{height:210px;background:#ddd center/cover;position:relative}
+.card .tag{position:absolute;left:12px;top:12px;background:#e8a33d;color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;text-transform:uppercase}
+.card .tx{padding:16px 18px}
+.card h4{margin:0 0 4px;color:#333;font-size:16px}
+.card .pr{color:#1f3a5f;font-weight:bold;font-size:17px;margin-top:8px}
+.card .meta{border-top:1px solid #eee;padding:10px 18px;font-size:12px;color:#999}
+.about{display:flex;gap:40px;background:#fff;margin:60px 0;padding:40px}
+.about .ph{width:360px;height:260px;background:url(o4.jpg) center/cover}
+.cookie{position:fixed;left:0;right:0;bottom:0;background:#2d2d2d;color:#ddd;padding:26px 0;font-size:14px;z-index:9;box-shadow:0 -4px 16px rgba(0,0,0,.3)}
+.cookie .wrap{display:flex;align-items:center;gap:30px}
+.cookie p{margin:0;flex:1}
+.cookie b{color:#fff}
+.cookie .a{background:#e8a33d;color:#fff;padding:12px 22px;border-radius:3px;font-weight:bold;white-space:nowrap}
+.cookie .s{border:1px solid #888;color:#ddd;padding:11px 18px;border-radius:3px;white-space:nowrap}
+.wa{position:fixed;right:24px;bottom:150px;width:58px;height:58px;border-radius:50%;background:#25d366;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:8}
+.cta{background:#1f3a5f;color:#c9d6e8;text-align:center;padding:50px 0;margin-top:10px}
+.cta h2{color:#fff;margin:0 0 8px}.cta a{display:inline-block;margin-top:16px;background:#e8a33d;color:#fff;padding:13px 26px;border-radius:3px;font-weight:bold;text-transform:uppercase;font-size:13px}
+.team{display:flex;gap:30px;margin-bottom:60px}.team div{flex:1;background:#fff;text-align:center;padding:26px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.team .av{width:110px;height:110px;border-radius:50%;background:#d9dee6;margin:0 auto 12px}
+.team b{display:block;color:#333;font-size:16px}
+.rev{background:#fff;padding:40px;text-align:center;margin:0 0 60px;font-style:italic;font-size:17px;color:#777}.rev b{display:block;font-style:normal;color:#e8a33d;font-size:22px;letter-spacing:4px;margin-bottom:10px}
+footer{background:#1b1b1b;color:#999;font-size:13px;padding:50px 0 120px}
+footer .wrap{display:flex;gap:40px}footer div div{flex:1}footer h5{color:#fff;font-size:14px;text-transform:uppercase;margin:0 0 12px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div><span>☎ 0521 / 12 34 56</span><span>✉ info@immo-kontor-weissdorn.de</span><span>Mo–Fr 9:00–17:00 Uhr</span></div><div class="soc">Folgen Sie uns: <i>f</i><i>in</i><i>X</i></div></div></div>
+<header><div class="wrap">
+  <div class="logo"><span class="ic"></span><span><b>Immo-Kontor Weißdorn</b><small>Ihr Partner für Immobilien</small></span></div>
+  <nav><a class="on">Home</a><a>Über uns</a><a>Immobilien ▾</a><a>Verkaufen</a><a>Bewertung</a><a>Kontakt</a><a class="btn">Jetzt anfragen</a></nav>
+</div></header>
+<div class="hero"><div class="in"><h1>Herzlich Willkommen bei Immo-Kontor Weißdorn</h1><p>Wir finden Ihr Traumhaus – kompetent, zuverlässig, persönlich.</p><a class="b1">Immobilien ansehen</a><a class="b2">Kontakt aufnehmen</a></div>
+  <span class="arr l">‹</span><span class="arr r">›</span><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+<div class="wrap">
+  <div class="box3">
+    <div><div class="c">⌂</div><h3>Verkaufen</h3>Sie möchten Ihre Immobilie verkaufen? Wir unterstützen Sie mit langjähriger Erfahrung und einer realistischen Marktpreiseinschätzung.</div>
+    <div><div class="c">⚿</div><h3>Vermieten</h3>Von der Suche nach geeigneten Mietern bis zur Übergabe – wir übernehmen die komplette Abwicklung für Sie.</div>
+    <div><div class="c">€</div><h3>Bewerten</h3>Lassen Sie den Wert Ihrer Immobilie kostenlos und unverbindlich von unseren Experten ermitteln.</div>
+  </div>
+  <h2>Aktuelle Angebote</h2><div class="sub">Entdecken Sie unsere neuesten Immobilien</div>
+  <div class="grid">
+    <div class="card"><div class="im" style="background-image:url(o1.jpg)"><span class="tag">Neu</span></div><div class="tx"><h4>Moderne 3-Zimmer-Wohnung</h4>Bielefeld-West · ca. 92 m²<div class="pr">Preis auf Anfrage</div></div><div class="meta">3 Zimmer · 2 Bäder · Balkon</div></div>
+    <div class="card"><div class="im" style="background-image:url(o2.jpg)"></div><div class="tx"><h4>Helle Wohnung mit Einbauküche</h4>Bielefeld-West · ca. 78 m²<div class="pr">389.000 €</div></div><div class="meta">2 Zimmer · 1 Bad · Terrasse</div></div>
+    <div class="card"><div class="im" style="background-image:url(o3.jpg)"><span class="tag">Reserviert</span></div><div class="tx"><h4>Penthouse mit Dachterrasse</h4>Bielefeld-West · ca. 124 m²<div class="pr">Preis auf Anfrage</div></div><div class="meta">4 Zimmer · 2 Bäder · Dachterrasse</div></div>
+  </div>
+  <div class="about"><div class="ph"></div><div><h2 style="text-align:left;margin:0 0 14px">Über uns</h2>Seit über 20 Jahren sind wir Ihr kompetenter Ansprechpartner rund um Immobilien in Bielefeld und Umgebung. Unser erfahrenes Team berät Sie gerne persönlich – rufen Sie uns einfach an oder vereinbaren Sie einen Termin in unserem Büro. Wir freuen uns auf Sie!</div></div>
+</div>
+<div class="cta"><h2>Kostenlose Immobilienbewertung</h2>Was ist Ihre Immobilie wert? Jetzt unverbindlich anfragen – wir melden uns zeitnah bei Ihnen.<br><a>Jetzt Wert ermitteln</a></div>
+<div class="wrap">
+  <h2>Unser Team</h2><div class="sub">Wir sind für Sie da</div>
+  <div class="team"><div><div class="av"></div><b>Thomas Weißdorn</b>Geschäftsführer</div><div><div class="av"></div><b>Sabine Krüger</b>Immobilienberaterin</div><div><div class="av"></div><b>Michael Brandt</b>Vermietung</div><div><div class="av"></div><b>Lisa Hoffmann</b>Büro &amp; Organisation</div></div>
+  <div class="rev"><b>★★★★★</b>„Sehr freundliche und kompetente Beratung. Gerne wieder!“<br><small>– Google-Bewertung</small></div>
+</div>
+<footer><div class="wrap"><div><h5>Immo-Kontor Weißdorn</h5>Musterstraße 12<br>33602 Bielefeld<br>Tel. 0521 / 12 34 56</div><div><h5>Navigation</h5>Home<br>Über uns<br>Immobilien<br>Kontakt</div><div><h5>Öffnungszeiten</h5>Mo–Fr 9:00–17:00 Uhr<br>Sa nach Vereinbarung</div><div><h5>Rechtliches</h5>Impressum<br>Datenschutz<br>Cookie-Einstellungen</div></div></footer>
+<span class="wa"></span>
+<div class="cookie"><div class="wrap"><p><b>Wir verwenden Cookies.</b> Wir nutzen Cookies auf unserer Website. Einige von ihnen sind essenziell, während andere uns helfen, diese Website und Ihre Erfahrung zu verbessern. Weitere Informationen finden Sie in unserer Datenschutzerklärung.</p><a class="s">Einstellungen</a><a class="a">Alle akzeptieren</a></div></div>
+</body>
+</html>
