@@ -137,7 +137,7 @@ window.I18N_EN = {
 "Digitale Speisekarten": "Digital menus",
 "Vorher · Nachher": "Before · After",
 "Gleiches Haus.<br><span class=\"bx-grad\">Ganz anderer Eindruck.</span>": "Same house.<br><span class=\"bx-grad\">A whole different impression.</span>",
-"Zieh am Regler: rechts ein Makler-Auftritt, wie man ihn noch viel zu oft findet – links dasselbe Neubau-Projekt so, wie ich es baue.": "Drag the slider: on the right, an estate agent's site like you still see far too often – on the left, the same new-build project the way I build it.",
+"Zieh am Regler: links ein Makler-Auftritt, wie man ihn noch viel zu oft findet – rechts dasselbe Neubau-Projekt so, wie ich es baue.": "Drag the slider: on the left, an estate agent's site like you still see far too often – on the right, the same new-build project the way I build it.",
 "Nachher: moderne Website des Neubau-Projekts LINDENHOF": "After: modern website for the LINDENHOF new-build project",
 "Vorher: veraltete Makler-Website": "Before: outdated estate agent website",
 "Nachher": "After",
