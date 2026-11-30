@@ -1633,5 +1633,5 @@ html.still .hero-bg picture, html.still .hero-bg img { animation-play-state: pau
 @media (max-width: 560px) { .spot-info span { font-size: 12px; } }
 .pj-meta { opacity: .72; }
 .foot-bottom, .foot, .spec-note, .note { color: #55565e; }
-.pk-save, .pk-save b { color: #0a7f5e !important; }
-.pk-opt small, .pk-x small { font-size: 12.5px; }
+.pk-save b { color: #0a7f5e; }
+.pk-x em small, [class^="pk-"] em small { font-size: 12.5px; }
