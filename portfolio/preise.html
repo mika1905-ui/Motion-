@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130p"></script>
+<script src="i18n.js?v=20261130q"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preise für Websites, Werbeclips & Chatbots · Scrollwerk Bielefeld</title>
 <meta name="description" content="Startpreise für Websites ab 690 €, Werbeclips ab 249 €, Chatbots ab 390 € – plus Extras und Preisrechner. Festpreis nach dem Gespräch.">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130p">
+<link rel="stylesheet" href="styles.css?v=20261130q">
 </head>
 <body data-page="preise">
 <main>
@@ -49,15 +49,20 @@
     <div class="sec-head reveal"><p class="kicker">Preisrechner</p><h2>Was kostet mein Projekt?</h2></div>
     <form class="calc reveal" id="calc" onsubmit="return false">
       <div>
-        <fieldset><legend>Was brauchst du?</legend><div class="opt" id="cType"></div></fieldset>
-        <fieldset><legend>Wie viele Spots?</legend><div class="opt" id="cSpots"></div></fieldset>
+        <fieldset><legend>Website</legend><div class="opt" id="cWeb"></div></fieldset>
+        <fieldset><legend>Werbeclips</legend><div class="opt" id="cClips"></div></fieldset>
+        <fieldset><legend>Weitere Leistungen</legend><div class="opt" id="cMore"></div></fieldset>
         <fieldset><legend>Extras</legend><div class="opt" id="cExtras"></div></fieldset>
+        <fieldset><legend>Laufend (optional)</legend><div class="opt" id="cCare"></div><div class="opt" id="cSocial" style="margin-top:8px"></div></fieldset>
         <fieldset><legend>Zeitrahmen</legend><div class="opt" id="cTime"></div></fieldset>
       </div>
-      <div class="calc-out">
-        <p class="kicker">Grobe Einschätzung</p>
+      <div class="calc-out" aria-live="polite">
+        <p class="kicker">Dein Startpreis</p>
         <b id="cOut">–</b>
-        <p id="cNote">Unverbindliche Spanne auf Basis der Startpreise. Das feste Angebot bekommst du nach dem Erstgespräch.</p>
+        <p class="c-month" id="cMonth" hidden></p><p class="c-mnote" id="cMonthNote" hidden>Die ersten 3 Monate Betreuung Plus sind im Paket enthalten.</p>
+        <div class="c-pack" id="cPack" hidden><span class="c-pk" id="cPkName"></span><span class="c-save" id="cSave"></span><small id="cInc" hidden>inkl. 3 Monate Betreuung Plus</small></div>
+        <div class="c-tip" id="cTip" hidden></div>
+        <p id="cNote">Startpreise aus der Preisliste. Nach dem Erstgespräch bekommst du einen Festpreis – was im Angebot steht, gilt.</p>
         <a class="btn" id="cBtn" href="kontakt.html">Mit dieser Auswahl anfragen</a>
       </div>
     </form>
@@ -70,9 +75,9 @@
     <p class="price-hint" style="padding:0" data-cfg="vatNote"></p>
   </section>
 </main>
-<script src="config.js?v=20261130p"></script>
-<script src="data.js?v=20261130p"></script>
-<script src="site.js?v=20261130p"></script>
+<script src="config.js?v=20261130q"></script>
+<script src="data.js?v=20261130q"></script>
+<script src="site.js?v=20261130q"></script>
 <script>
 (() => {
   const { esc, euro } = window.SITE;
@@ -97,30 +102,76 @@
       <div class="cfoot"><span class="cprice">${esc(it.price)}</span><button class="add-btn" type="button" data-add="${esc('Extra: ' + it.name)}"><span class="lbl">Zur Anfrage</span></button></div></div>`).join('')}</div></div></details>`).join('');
   document.getElementById('pfaq').innerHTML = FAQ.filter(f => f.cat === 'Preise & Zahlung').map(f => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 
-  // Preisrechner
-  const opts = (id, name, list, type = 'radio') => document.getElementById(id).innerHTML = list.map((o, i) => `<label><input type="${type}" name="${name}" value="${i}" ${type === 'radio' && i === 0 ? 'checked' : ''}><span>${esc(o[0])}</span></label>`).join('');
-  const TYPES = [['Werbespots', 249, 449, true], ['Onepager', 690, 1090], ['Website', 1290, 2190], ['3D-Website', 1990, 3490], ['Online-Shop', 2490, 4490], ['Chatbot', 390, 1290], ['Erklärvideo', 690, 1290], ['Produktvideo', 890, 1690], ['Logo', 290, 490], ['Branding-Paket', 690, 1290], ['Social Media', 390, 790, false, 'monat'], ['Speisekarte mit QR', 290, 490], ['Website + Spots', 1990, 2990, true]];
-  const SPOTS = [['1', 1], ['3', 3], ['5', 5], ['Monatlich (Abo)', 0]];
-  const EXTRAS = [['Chatbot dazu', 290, 590], ['Untertitel', 29, 29], ['Mehr Formate', 39, 78], ['Texte', 99, 290], ['Terminbuchung', 79, 79], ['WhatsApp-Button', 29, 29], ['SEO', 199, 390], ['Mehrsprachig', 290, 590]];
+  // Preisrechner: Startpreise aus der Preisliste, Pakete werden automatisch erkannt
+  const P = n => { for (const g of Object.values(PRICES)) for (const i of g.items) if (i.name === n) return i.price; return 0; };
+  const fmt = x => Math.round(x).toLocaleString('de-DE') + ' €';
+  const WEB = [['Keine', 0], ['Onepager', P('Onepager')], ['Website', P('Website')], ['3D-Website', P('3D-Website')], ['Online-Shop', P('Online-Shop')]];
+  const CLIPS = [['Keine', 0, 0], ['1 Clip', P('Social Spot'), 1], ['3 Clips', 3 * P('Social Spot'), 3], ['5 Clips', P('Kampagne'), 5]];
+  const MORE = [['FAQ-Chatbot', P('FAQ-Chatbot')], ['KI-Chatbot', P('KI-Chatbot')], ['Logo', P('Logo')], ['Branding-Paket', P('Branding-Paket')], ['Social-Media-Kit', P('Social-Media-Kit')], ['Erklärvideo', P('Erklärvideo')], ['Produktvideo', P('Produktvideo')], ['Digitale Speisekarte', P('Digitale Speisekarte')]];
+  const EXTRAS = [['Google-Profil', 99], ['SEO-Grundpaket', 199], ['Texte', 99], ['Mehrsprachig', 290], ['Terminbuchung', 79], ['WhatsApp-Button', 29], ['Untertitel', 29]];
+  const CARE = [['Ohne Betreuung', 0], ['Betreuung Basic', P('Basic')], ['Betreuung Plus', P('Plus')]];
+  const SOCIAL = [['Ohne Social Media', 0], ['Social Starter', P('Social Starter')], ['Social Pro', P('Social Pro')], ['Reel-Abo', P('Reel-Abo')]];
   const TIME = [['Normal', 1], ['Express', 1.3]];
-  opts('cType', 't', TYPES); opts('cSpots', 's', SPOTS); opts('cExtras', 'e', EXTRAS, 'checkbox'); opts('cTime', 'z', TIME);
-  const form = document.getElementById('calc');
+  const PK = n => PRICES.pakete.items.find(i => i.name === n).price;
+  // Pakete: was sie voraussetzen und welche Einzelpositionen sie ersetzen
+  const PACKS = [
+    { name: 'Starter', price: PK('Starter'), web: [1], clips: 1, faq: false, plus: false },
+    { name: 'Business', price: PK('Business'), web: [2], clips: 3, faq: true, plus: false },
+    { name: 'Launch', price: PK('Launch'), web: [3, 4], clips: 5, faq: true, plus: true },
+  ];
+  const opts = (id, name, list, type = 'radio') => document.getElementById(id).innerHTML = list.map((o, i) => `<label><input type="${type}" name="${name}" value="${i}" ${type === 'radio' && i === 0 ? 'checked' : ''}><span>${esc(o[0])}</span></label>`).join('');
+  opts('cWeb', 'w', WEB); opts('cClips', 'c', CLIPS); opts('cMore', 'm', MORE, 'checkbox'); opts('cExtras', 'e', EXTRAS, 'checkbox'); opts('cCare', 'b', CARE); opts('cSocial', 'so', SOCIAL); opts('cTime', 'z', TIME);
+  const form = document.getElementById('calc'), $id = id => document.getElementById(id);
+  const clipCost = n => n >= 5 ? CLIPS[3][1] : n >= 3 ? CLIPS[2][1] : n >= 1 ? CLIPS[1][1] : 0;
+  const read = () => { const f = new FormData(form); return { w: +f.get('w'), c: +f.get('c'), m: f.getAll('m').map(Number), e: f.getAll('e').map(Number), b: +f.get('b'), so: +f.get('so'), z: TIME[+f.get('z')][1] }; };
+  // Wert der Positionen, die ein Paket abdeckt (einzeln gebucht)
+  const covered = (pk, st) => WEB[st.w][1] + clipCost(Math.min(CLIPS[st.c][2], pk.clips)) + (pk.faq ? MORE[0][1] : 0) + (pk.plus && st.b === 2 ? 3 * CARE[2][1] : 0);
+  const fits = (pk, st) => pk.web.includes(st.w) && CLIPS[st.c][2] >= pk.clips && (!pk.faq || st.m.includes(0));
   const calc = () => {
-    const f = new FormData(form), t = TYPES[f.get('t')], s = SPOTS[f.get('s')], z = TIME[f.get('z')];
-    const spotsOn = !!t[3]; document.getElementById('cSpots').closest('fieldset').hidden = !spotsOn;
-    let lo = t[1], hi = t[2], abo = t[4] === 'monat';
-    if (spotsOn) {
-      if (s[1] === 0) { abo = true; lo = 690; hi = 990; if (t[0] !== 'Werbespots') { lo += 1290; hi += 2190; } }
-      else if (t[0] === 'Werbespots') { lo = t[1] * s[1] * (s[1] >= 5 ? .82 : s[1] >= 3 ? .9 : 1); hi = t[2] * s[1] * (s[1] >= 5 ? .82 : s[1] >= 3 ? .9 : 1); }
-      else { lo += 249 * Math.max(0, s[1] - 3); hi += 449 * Math.max(0, s[1] - 3); }
+    const st = read();
+    const clipsN = CLIPS[st.c][2];
+    const single = WEB[st.w][1] + CLIPS[st.c][1] + st.m.reduce((a, i) => a + MORE[i][1], 0) + st.e.reduce((a, i) => a + EXTRAS[i][1], 0);
+    // bestes passendes Paket
+    let best = null;
+    for (const pk of PACKS) if (fits(pk, st)) { const save = covered(pk, st) - pk.price; if (save > 0 && (!best || save > best.save)) best = { pk, save }; }
+    const plusVal = best && best.pk.plus && st.b === 2 ? 3 * CARE[2][1] : 0;   // Launch enthält 3 Monate Betreuung Plus
+    let total = best ? single - (covered(best.pk, st) - plusVal) + best.pk.price : single;
+    total *= st.z;
+    const month = CARE[st.b][1] + SOCIAL[st.so][1];
+    $id('cOut').textContent = total > 0 ? 'ab ' + fmt(total) : (month > 0 ? 'ab ' + fmt(month) + ' / Monat' : '–');
+    $id('cMonth').hidden = !month || total <= 0; $id('cMonth').textContent = month && total > 0 ? '+ ' + fmt(month) + ' / Monat' : '';
+    $id('cPack').hidden = !best;
+    if (best) { $id('cPkName').textContent = 'Paket ' + best.pk.name; $id('cSave').outerHTML = `<span class="c-save" id="cSave">Einzeln gebucht <s>${fmt((single + plusVal) * st.z)}</s> · du sparst <b>${fmt((single + plusVal) * st.z - total)}</b></span>`; }
+    $id('cInc').hidden = !(best && best.pk.plus);
+    $id('cMonthNote').hidden = !(plusVal && total > 0);
+    // Tipp: fast ein Paket
+    let tip = '';
+    if (!best && st.w) for (const pk of PACKS) {
+      if (!pk.web.includes(st.w)) continue;
+      const miss = [];
+      if (clipsN < pk.clips) miss.push(pk.clips - clipsN === 1 ? (clipsN ? '1 weiterer Werbeclip' : '1 Werbeclip') : `${pk.clips - clipsN} ${clipsN ? 'weitere ' : ''}Werbeclips`);
+      if (pk.faq && !st.m.includes(0)) miss.push('FAQ-Chatbot');
+      if (pk.plus && st.b !== 2) miss.push('3 Monate Betreuung Plus');
+      if (!miss.length || miss.length > 2) continue;
+      const nowPart = WEB[st.w][1] + CLIPS[st.c][1] + (st.m.includes(0) ? MORE[0][1] : 0);
+      const after = pk.price + (clipsN > pk.clips ? CLIPS[st.c][1] - clipCost(pk.clips) : 0);
+      const diff = after - nowPart;
+      if (diff > 500) continue;
+      tip = `<p><b>Fast ein Paket: ${esc(pk.name)}</b></p><p>Es fehlt nur noch:</p><ul>${miss.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${diff > 0 ? `nur ${fmt(diff)} mehr als jetzt` : `sogar ${fmt(-diff)} günstiger als jetzt`}</p><button type="button" class="btn btn-ghost c-take" data-pk="${esc(pk.name)}">Paket übernehmen</button>`;
+      break;
     }
-    f.getAll('e').forEach(i => { lo += EXTRAS[i][1]; hi += EXTRAS[i][2]; });
-    lo *= z[1]; hi *= z[1];
-    const r = x => Math.round(x / 10) * 10;
-    document.getElementById('cOut').textContent = `${r(lo).toLocaleString('de-DE')} – ${r(hi).toLocaleString('de-DE')} €${abo ? ' / Monat' : ''}`;
-    const sel = [t[0] + (spotsOn ? ` (${s[0]} Spot${s[0] === '1' ? '' : 's'})` : ''), ...f.getAll('e').map(i => 'Extra: ' + EXTRAS[i][0]), z[0] === 'Express' ? 'Express' : ''].filter(Boolean);
-    document.getElementById('cBtn').href = 'kontakt.html?rechner=' + encodeURIComponent(sel.join(', ') + ' · Schätzung ' + document.getElementById('cOut').textContent);
+    $id('cTip').hidden = !tip; $id('cTip').innerHTML = tip;
+    const sel = [WEB[st.w][0] !== 'Keine' && WEB[st.w][0], clipsN && CLIPS[st.c][0], ...st.m.map(i => MORE[i][0]), ...st.e.map(i => 'Extra: ' + EXTRAS[i][0]), st.b && CARE[st.b][0], st.so && SOCIAL[st.so][0], st.z > 1 && 'Express'].filter(Boolean);
+    $id('cBtn').href = 'kontakt.html?rechner=' + encodeURIComponent(sel.join(', ') + ' · Startpreis ' + $id('cOut').textContent + (best ? ' (Paket ' + best.pk.name + ')' : '') + (month && total > 0 ? ' + ' + fmt(month) + ' / Monat' : ''));
   };
+  $id('cTip').addEventListener('click', e => {
+    const b = e.target.closest('.c-take'); if (!b) return;
+    const pk = PACKS.find(p => p.name === b.dataset.pk), set = (n, v) => { const el = form.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; };
+    if (CLIPS[read().c][2] < pk.clips) set('c', CLIPS.findIndex(c => c[2] === pk.clips));
+    if (pk.faq) set('m', 0);
+    if (pk.plus) set('b', 2);
+    calc();
+  });
   form.addEventListener('change', calc); calc();
   window.SITE.selection.update(); window.SITE.refresh();
 })();
