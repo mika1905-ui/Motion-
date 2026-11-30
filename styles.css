@@ -1741,3 +1741,14 @@ main:focus { outline: none; }
 #chips:empty { min-height: 32px; }
 #grid:empty { min-height: 2900px; }
 @media (max-width: 760px) { #grid:empty { min-height: 7800px; } }
+/* Preisrechner: Startpreis, Paket-Ersparnis, Paket-Tipp */
+.calc-out .c-month { margin: 4px 0 0; font-weight: 600; color: var(--ink); }
+.calc-out .c-mnote { margin: 2px 0 0; font-size: 13px; }
+.c-pack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: rgba(106,59,255,.07); font-size: 14px; color: #3a3b42; }
+.c-pack .c-pk { font-weight: 700; color: #fff; background: linear-gradient(90deg, #6A3BFF, #FF3D8B); padding: 4px 10px; border-radius: 999px; font-size: 13px; }
+.c-pack s { color: var(--muted); } .c-pack b { font-size: inherit; color: #1f8a4c; letter-spacing: 0; font-weight: 700; }
+.c-tip { margin: 14px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(106,59,255,.45); background: #fff; font-size: 14px; }
+.c-tip p { margin: 0 0 6px; color: #3a3b42; } .c-tip b { font-size: inherit; color: var(--ink); letter-spacing: 0; font-weight: 700; }
+.c-tip ul { margin: 0 0 8px; padding-left: 18px; color: #3a3b42; } .c-tip .btn { padding: 9px 16px; font-size: 14px; margin-top: 4px; }
+.c-pack small { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+.c-pack small[hidden], .c-mnote[hidden] { display: none; }
