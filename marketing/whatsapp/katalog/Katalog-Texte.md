@@ -10,7 +10,7 @@ App: **Einstellungen → Unternehmenstools → Katalog → Neuer Artikel**
 | Fotos | das passende Bild aus diesem Ordner |
 | Artikelname | **Name** (siehe unten) |
 | Preis (€) | **Preis** (nur die Zahl) |
-| Aktionspreis | leer lassen – **außer bei den Branchen-Paketen** (siehe unten) |
+| Aktionspreis | leer lassen (keine Streichpreise – siehe Hinweis unten) |
 | Beschreibung | **Beschreibung** (kopieren) |
 | Herkunftsland | **Deutschland** |
 | Weitere Felder → Link | **Link** |
@@ -24,7 +24,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 5. **Branding & Social Media**
 6. **Branchen-Pakete**
 
-**Zum Preis:** Ins Preisfeld kommt immer der Startpreis. Deshalb beginnt jede Beschreibung mit „Startpreis“.
+**Zum Preis:** Ins Preisfeld kommt immer der Startpreis. Das Feld „Aktionspreis“ bleibt leer: Ein durchgestrichener Preis wirkt wie eine Preissenkung und ist rechtlich heikel. Den Paketvorteil nennt stattdessen die Beschreibung („im Paket günstiger als einzeln, Einzelwert …“). Deshalb beginnt jede Beschreibung mit „Startpreis“.
 
 - **Kostenlose Artikel:** Lass das Preisfeld leer. Im Namen steht bereits „kostenlos“.
 - **Wenn du Kleinunternehmer wirst:** Hänge an jede Beschreibung den Satz „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“ an.
@@ -183,8 +183,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 14 · Paket Gastro
 - **Bild:** `14-paket-gastro.jpg`
-- **Preis:** 1319 *(Einzelwert)*
-- **Aktionspreis:** 1090 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
+- **Preis:** 1090
 - **Nr.:** SW-PAK-GASTRO
 - **Link:** https://scrollwerk.de/pakete.html#gastro
 - **Beschreibung:**
@@ -195,8 +194,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 15 · Paket Handwerk
 - **Bild:** `15-paket-handwerk.jpg`
-- **Preis:** 1829 *(Einzelwert)*
-- **Aktionspreis:** 1490 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
+- **Preis:** 1490
 - **Nr.:** SW-PAK-HANDWERK
 - **Link:** https://scrollwerk.de/pakete.html#handwerk
 - **Beschreibung:**
@@ -207,8 +205,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 16 · Paket Praxis
 - **Bild:** `16-paket-praxis.jpg`
-- **Preis:** 1588 *(Einzelwert)*
-- **Aktionspreis:** 1390 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
+- **Preis:** 1390
 - **Nr.:** SW-PAK-PRAXIS
 - **Link:** https://scrollwerk.de/pakete.html#praxis
 - **Beschreibung:**
@@ -219,8 +216,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 17 · Paket Beauty & Tattoo
 - **Bild:** `17-paket-beauty-tattoo.jpg`
-- **Preis:** 1178 *(Einzelwert)*
-- **Aktionspreis:** 990 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
+- **Preis:** 990
 - **Nr.:** SW-PAK-BEAUTY
 - **Link:** https://scrollwerk.de/pakete.html#beauty
 - **Beschreibung:**
@@ -231,8 +227,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 18 · Paket Immobilien
 - **Bild:** `18-paket-immobilien.jpg`
-- **Preis:** 1929 *(Einzelwert)*
-- **Aktionspreis:** 1690 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
+- **Preis:** 1690
 - **Nr.:** SW-PAK-IMMO
 - **Link:** https://scrollwerk.de/pakete.html#immobilien
 - **Beschreibung:**
@@ -243,8 +238,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ### 19 · Paket Shop & Marke
 - **Bild:** `19-paket-shop-marke.jpg`
-- **Preis:** 3129 *(Einzelwert)*
-- **Aktionspreis:** 2690 *(Paketpreis – WhatsApp streicht den Einzelwert dann durch)*
+- **Preis:** 2690
 - **Nr.:** SW-PAK-SHOP
 - **Link:** https://scrollwerk.de/pakete.html#shop
 - **Beschreibung:**
