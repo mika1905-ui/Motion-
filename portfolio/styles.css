@@ -1635,3 +1635,12 @@ html.still .hero-bg picture, html.still .hero-bg img { animation-play-state: pau
 .foot-bottom, .foot, .spec-note, .note { color: #55565e; }
 .pk-save b { color: #0a7f5e; }
 .pk-x em small, [class^="pk-"] em small { font-size: 12.5px; }
+
+/* ═══════ Sprach-Umschalter DE | EN ═══════ */
+.lang-sw { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin-right: 10px; border-radius: 999px; background: rgba(14,14,22,.06); border: 1px solid rgba(14,14,22,.08); }
+.lang-sw button { border: 0; background: transparent; padding: 6px 9px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: #55565e; cursor: pointer; line-height: 1; min-width: 34px; touch-action: manipulation; }
+.lang-sw button[aria-pressed="true"] { background: #0E0E16; color: #fff; }
+.lang-sw button:not([aria-pressed="true"]):hover { color: #0E0E16; }
+@media (max-width: 700px) { .lang-sw { margin-right: 6px; } .lang-sw button { padding: 6px 8px; min-width: 32px; } }
+html.i18n-wait body { opacity: 0; }
+.i18n-legal { max-width: var(--max, 1100px); margin: 90px auto -40px; padding: 14px 18px; border-radius: 14px; background: #EEE8FF; color: #2a1a7a; font-size: 14.5px; position: relative; z-index: 2; }

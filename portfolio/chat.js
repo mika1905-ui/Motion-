@@ -215,6 +215,7 @@ const faqMatch = t => {
 };
 
 const reply = raw => {
+  if (window.I18N && I18N.lang === 'en' && window.I18N_BOT_IN) raw = window.I18N_BOT_IN(raw);   // englische Fragen → deutsche Stichwörter
   const t = norm(raw);
   // direct entity hits first
   const pj = findProject(t);
@@ -271,7 +272,7 @@ const bubble = (who, html, actions) => {
   d.innerHTML = `<div class="b">${html}</div>${actions && actions.length ? `<div class="acts">${actions.map(a => `<a href="${esc(a.href)}">${esc(a.label)} →</a>`).join('')}</div>` : ''}`;
   log.appendChild(d); log.scrollTop = log.scrollHeight;
 };
-const setChips = list => { chipsEl.innerHTML = (list || []).map(c => `<button type="button">${esc(c)}</button>`).join(''); requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); };
+const setChips = list => { chipsEl.innerHTML = (list || []).map(c => `<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join(''); requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); };
 const START_CHIPS = ['Was kostet eine Website?', 'Was kostet ein Werbespot?', 'Chatbot für meine Website', 'Arbeiten ansehen', 'Termin buchen', 'Gratis-Check'];
 const greet = () => {
   const h = new Date().getHours(), g = h < 11 ? 'Guten Morgen' : h < 18 ? 'Hi' : 'Guten Abend';
@@ -303,7 +304,7 @@ fab.addEventListener('click', () => open(panel.hidden));
 root.querySelector('.bot-x').addEventListener('click', () => open(false));
 root.querySelector('.bot-reset').addEventListener('click', () => { history = []; save(); log.innerHTML = ''; greet(); });
 form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
-chipsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+chipsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.dataset.q || b.textContent); });
 log.addEventListener('click', e => {
   const a = e.target.closest('.acts a'); if (!a) return;
   const href = a.getAttribute('href');
