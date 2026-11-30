@@ -1,12 +1,11 @@
 // Erzeugt die druckfertige PDF (91 × 61 mm inkl. 3 mm Beschnitt) und PNG-Vorschauen.
-// Kontaktdaten: node make.js "hallo@scrollwerk.de" "+49 170 1234567"  (leer lassen = Zeile entfällt)
+// Kontaktdaten: node make.js "E-Mail" "Telefon" "Instagram"  – z. B. node make.js "" "+49 162 1921155" "@scrollwerk.de"  (leer = Zeile entfällt)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [email = '', tel = ''] = process.argv.slice(2);
+const [email = '', tel = '', ig = ''] = process.argv.slice(2);
 (async () => {
-  let html = fs.readFileSync(path.join(__dirname, 'karte.html'), 'utf8').replace('{{EMAIL}}', email).replace('{{TEL}}', tel);
-  if (!email) html = html.replace(/<div data-opt="email">.*?<\/div>\n/, '');
-  if (!tel) html = html.replace(/<div data-opt="tel">.*?<\/div>\n/, '');
+  let html = fs.readFileSync(path.join(__dirname, 'karte.html'), 'utf8').replace('{{EMAIL}}', email).replace('{{TEL}}', tel).replace('{{IG}}', ig);
+  for (const [k, v] of [['email', email], ['tel', tel], ['ig', ig]]) if (!v) html = html.replace(new RegExp(`<div data-opt="${k}">.*?<\\/div>\\n`), '');
   const tmp = path.join(__dirname, '_karte.html'); fs.writeFileSync(tmp, html);
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto('file://' + tmp, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);

@@ -32,9 +32,9 @@ html, body { background: #fff; }
 .back .safe { bottom: 9mm; display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: center; }
 .name { font-weight: 900; font-size: 4.6mm; letter-spacing: -.03em; line-height: 1.05; }
 .role { font-weight: 600; font-size: 2.25mm; color: #5B2EF0; margin-top: 1.1mm; }
-.lines { margin-top: 3.6mm; display: grid; gap: 1.15mm; font-size: 2.35mm; font-weight: 600; }
-.lines div { display: flex; align-items: center; gap: 1.8mm; white-space: nowrap; }
-.lines i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: linear-gradient(135deg, #6A3BFF, #FF3D8B); flex: none; }
+.lines { margin-top: 3.2mm; display: grid; gap: 1.05mm; font-size: 2.3mm; font-weight: 600; }
+.lines div { display: flex; align-items: center; gap: 1.6mm; white-space: nowrap; }
+.lines svg { width: 2.6mm; height: 2.6mm; flex: none; fill: none; stroke: #5B2EF0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .qr { width: 17mm; text-align: center; }
 .qr img { width: 17mm; height: 17mm; display: block; }
 .qr small { display: block; font-size: 1.7mm; font-weight: 600; color: #5d5e66; margin-top: 1mm; letter-spacing: .04em; }
@@ -55,10 +55,11 @@ html, body { background: #fff; }
       <p class="name">Mika Wittenborn</p>
       <p class="role">Gründer · Scrollwerk</p>
       <div class="lines" id="lines">
-        <div><i></i>scrollwerk.de</div>
-        <div data-opt="email"><i></i>{{EMAIL}}</div>
-        <div data-opt="tel"><i></i>{{TEL}}</div>
-        <div><i></i>Bielefeld · OWL</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3Z"/></svg>scrollwerk.de</div>
+        <div data-opt="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5Z"/></svg>{{TEL}}</div>
+        <div data-opt="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>{{IG}}</div>
+        <div data-opt="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>{{EMAIL}}</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bielefeld · OWL</div>
       </div>
     </div>
     <div class="qr"><img src="qr.svg" alt="QR-Code zu scrollwerk.de"><small>Projekte ansehen</small></div>

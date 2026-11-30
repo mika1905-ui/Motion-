@@ -19,7 +19,7 @@ window.CONFIG = {
   zip: '',                               // z. B. '33602'
   vatNote: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).', // oder USt-IdNr.
 
-  instagram: '',                         // komplette URL
+  instagram: 'https://www.instagram.com/scrollwerk.de/',                       // komplette URL
   tiktok: '',
   linkedin: '',
 
