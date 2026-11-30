@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130g"></script>
+<script src="i18n.js?v=20261130h"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scrollwerk · Webdesign, Werbeclips & Chatbots in Bielefeld</title>
 <meta name="description" content="Websites, Werbeclips, Logo & Branding, Social Media und Chatbots aus Bielefeld – für Handy und Desktop, zum Festpreis und persönlich betreut. Gratis-Erstgespräch.">
@@ -19,7 +19,7 @@
 <link rel="icon" href="brand/scrollwerk-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130g">
+<link rel="stylesheet" href="styles.css?v=20261130h">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Scrollwerk", "alternateName": "Scrollwerk Bielefeld", "url": "https://scrollwerk.de/"}, {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://scrollwerk.de/#scrollwerk", "name": "Scrollwerk", "slogan": "Hier hört das Scrollen auf.", "url": "https://scrollwerk.de/", "logo": "https://scrollwerk.de/brand/scrollwerk-mark-1024.png", "image": "https://scrollwerk.de/img/og.jpg", "description": "Websites, Werbeclips, Logo & Branding, Social Media und Chatbots aus Bielefeld – für Handy und Desktop, zum Festpreis und persönlich betreut. Gratis-Erstgespräch.", "telephone": "+49 162 1921155", "founder": {"@type": "Person", "name": "Mika Wittenborn", "jobTitle": "Gründer"}, "address": {"@type": "PostalAddress", "addressLocality": "Bielefeld", "addressRegion": "Nordrhein-Westfalen", "addressCountry": "DE"}, "areaServed": [{"@type": "City", "name": "Bielefeld"}, {"@type": "AdministrativeArea", "name": "Ostwestfalen-Lippe"}, {"@type": "Country", "name": "Deutschland"}], "sameAs": ["https://www.instagram.com/scrollwerk.de/"], "priceRange": "ab 249 €", "knowsAbout": ["Webdesign", "Websites", "Online-Shops", "Werbeclips", "Erklärvideos", "Logo & Branding", "Social Media", "Chatbots", "Digitale Speisekarte"]}]</script>
 </head>
 <body data-page="start">
@@ -55,16 +55,16 @@
       <div class="bx-head">
         <p class="kicker">Vorher · Nachher</p>
         <h2>Gleiches Haus.<br><span class="bx-grad">Ganz anderer Eindruck.</span></h2>
-        <p class="lead">Zieh am Regler: rechts ein Makler-Auftritt, wie man ihn noch viel zu oft findet – links dasselbe Neubau-Projekt so, wie ich es baue.</p>
+        <p class="lead">Zieh am Regler: links ein Makler-Auftritt, wie man ihn noch viel zu oft findet – rechts dasselbe Neubau-Projekt so, wie ich es baue.</p>
       </div>
       <div class="bx-win">
         <div class="bx-bar"><i></i><i></i><i></i><span class="bx-url"><b class="u-old">immo-kontor-weissdorn.de/index.htm</b><b class="u-new">lindenhof-bielefeld.de</b></span></div>
-        <div class="ba" id="ba" style="--p:74%">
+        <div class="ba" id="ba" style="--p:26%">
           <picture><source media="(max-width: 760px)" srcset="img/lindenhof-mobile.webp"><img class="ba-after" src="img/lindenhof-1.webp" alt="Nachher: moderne Website des Neubau-Projekts LINDENHOF" width="1440" height="900" loading="lazy"></picture>
           <div class="ba-before"><picture><source media="(max-width: 760px)" srcset="img/vorher-immo-m.webp"><img src="img/vorher-immo.webp" alt="Vorher: veraltete Makler-Website" width="1440" height="900" loading="lazy"></picture></div>
-          <span class="ba-tag l">Nachher</span><span class="ba-tag r">Vorher</span>
+          <span class="ba-tag l">Vorher</span><span class="ba-tag r">Nachher</span>
           <div class="ba-handle" aria-hidden="true"><i>‹ ›</i></div>
-          <input class="ba-range" type="range" min="0" max="100" value="74" aria-label="Vorher-Nachher-Regler">
+          <input class="ba-range" type="range" min="0" max="100" value="26" aria-label="Vorher-Nachher-Regler">
         </div>
       </div>
       <div class="bx-stats">
@@ -215,10 +215,10 @@
   </section>
 </main>
 
-<script src="config.js?v=20261130g"></script>
-<script src="data.js?v=20261130g"></script>
-<script src="site.js?v=20261130g"></script>
-<script src="carousel.js?v=20261130g"></script>
+<script src="config.js?v=20261130h"></script>
+<script src="data.js?v=20261130h"></script>
+<script src="site.js?v=20261130h"></script>
+<script src="carousel.js?v=20261130h"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
@@ -242,7 +242,7 @@
   document.getElementById('homePk').innerHTML = (window.BUNDLES || []).map(b => `<a class="pk-tile" href="pakete.html#${b.id}" style="--c:${b.color}"><i>${b.icon}</i><b>${esc(b.name)}</b><span>${esc(b.title)}</span><small>ab ${b.base.toLocaleString('de-DE')} €</small></a>`).join('');
   // Vorher/Nachher-Regler + Adresszeile + Kippen beim Reinscrollen + Zähler
   const ba = document.getElementById('ba'), rng = ba.querySelector('.ba-range'), bx = document.getElementById('bx'), win = bx.querySelector('.bx-win');
-  const setP = v => { ba.style.setProperty('--p', v + '%'); const o = v < 50 ? 1 : 0; win.style.setProperty('--uo', o); win.style.setProperty('--un', 1 - o); };
+  const setP = v => { ba.style.setProperty('--p', v + '%'); const o = v > 50 ? 1 : 0; win.style.setProperty('--uo', o); win.style.setProperty('--un', 1 - o); };
   rng.addEventListener('input', () => setP(+rng.value));
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!rm) {
@@ -252,7 +252,7 @@
   }
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
     // Regler fährt einmal von „Vorher“ nach „Nachher“, damit man sieht, dass man ziehen kann
-    if (!rm) { const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / 2400); const END = innerWidth < 760 ? 84 : 74; const v = t < .4 ? 50 - 42 * Math.sin(t / .4 * Math.PI / 2) : 8 + (END - 8) * (1 - Math.pow(1 - (t - .4) / .6, 3)); setP(v); rng.value = v; if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+    if (!rm) { const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / 2400); const END = innerWidth < 760 ? 10 : 26; const v = t < .4 ? 50 + 42 * Math.sin(t / .4 * Math.PI / 2) : 92 + (END - 92) * (1 - Math.pow(1 - (t - .4) / .6, 3)); setP(v); rng.value = v; if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
     bx.querySelectorAll('[data-to]').forEach(el => { if (rm) return; const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || ''; const t0 = performance.now();
       const f = now => { const t = Math.min(1, (now - t0) / 1400), v = to * (1 - Math.pow(1 - t, 3)); el.textContent = v.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   }, { threshold: .45 }).observe(win);

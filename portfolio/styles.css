@@ -1496,10 +1496,10 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
   .bx .ba-tag { top: 12px; font-size: 12px; padding: 6px 11px; }
 }
 /* Vorher/Nachher gespiegelt: Nachher links (Überschrift sichtbar), Vorher rechts */
-.bx .ba-before { clip-path: inset(0 0 0 var(--p)); }
-.bx .ba-tag.l { background: var(--brand-grad, linear-gradient(100deg,#6A3BFF,#FF3D8B)); color: #fff; font-family: inherit; font-style: normal; }
-.bx .ba-tag.r { background: #ffef7a; color: #7a1c1c; font-family: 'Times New Roman', serif; font-style: italic; }
-.bx .ba-before img { object-position: right top; }
+.bx .ba-before { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.bx .ba-tag.l { background: #ffef7a; color: #7a1c1c; font-family: 'Times New Roman', serif; font-style: italic; }
+.bx .ba-tag.r { background: var(--brand-grad, linear-gradient(100deg,#6A3BFF,#FF3D8B)); color: #fff; font-family: inherit; font-style: normal; }
+.bx .ba-before img { object-position: left top; }
 @media (max-width: 760px) { .bx .ba-before img { object-position: left top !important; } }
 
 /* ═══ Hero: ruhiger Bild-Hintergrund + Handys mit dezenter Tiefe ═══ */
@@ -1644,3 +1644,10 @@ html.still .hero-bg picture, html.still .hero-bg img { animation-play-state: pau
 @media (max-width: 700px) { .lang-sw { margin-right: 6px; } .lang-sw button { padding: 6px 8px; min-width: 32px; } }
 html.i18n-wait body { opacity: 0; }
 .i18n-legal { max-width: var(--max, 1100px); margin: 90px auto -40px; padding: 14px 18px; border-radius: 14px; background: #EEE8FF; color: #2a1a7a; font-size: 14.5px; position: relative; z-index: 2; }
+
+/* Vorher links, Nachher rechts: Das Nachher-Bild beginnt am Regler – seine linke Kante (Überschrift) bleibt immer sichtbar */
+.bx .ba .ba-after { left: var(--p) !important; right: auto !important; width: calc(100% - var(--p)) !important; object-fit: cover; object-position: left top !important; }
+@media (max-width: 760px) {
+  .bx .ba { background: #0E0E16; }
+  .bx .ba .ba-after { height: auto !important; aspect-ratio: 1170 / 2532; bottom: auto !important; object-fit: cover; }
+}
