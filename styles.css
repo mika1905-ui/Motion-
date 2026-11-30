@@ -1674,3 +1674,23 @@ html.i18n-wait body { opacity: 0; }
 /* Vorher-Schild: neutral statt Retro */
 .bx .ba-tag.l { background: rgba(255,255,255,.92) !important; color: #3a3b42 !important; font-family: inherit !important; font-style: normal !important; }
 .bx-url .u-old { color: rgba(255,255,255,.7) !important; }
+
+/* ═══════ Flüssig: teure Effekte abschalten, Dauer-Animationen nur, wenn sichtbar ═══════ */
+.grain { animation: none !important; will-change: auto !important; }                       /* Korn bleibt, flimmert aber nicht mehr (kein Neuzeichnen pro Bild) */
+.hero-bg img { filter: none !important; }                                                  /* Farbfilter auf großen, animierten Bildern war teuer */
+html.hero-off .hero-bg picture, html.hero-off .hero-bg img, html.hero-off .shine,
+html.hero-off .pulse, html.hero-off .blob { animation-play-state: paused !important; }       /* Hero nicht im Bild → Animationen pausieren */
+html.marq-off .marquee .track { animation-play-state: paused !important; }
+@media (hover: none), (max-width: 900px) {
+  .blob { animation: none !important; will-change: auto !important; }
+  .gnav.solid, .gnav.fly-open, .nav.solid, .subnav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(250,250,247,.97) !important; }
+  .sticky-cta, .sel-bar, .pm-zoom { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .pmodal, .fly-dim, .lightbox { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .pmodal { background: rgba(14,14,22,.62) !important; }
+}
+.gnav.solid { backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); }
+.pmodal { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+/* Inhalte außerhalb des Bildschirms werden erst gezeichnet, wenn man hinkommt */
+#rundgang, #spot { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+.grain { display: none !important; }                                   /* kaum sichtbar, aber teuer beim Scrollen */
+.blob { animation: none !important; will-change: auto !important; }   /* Farbflächen bleiben, bewegen sich nicht mehr */

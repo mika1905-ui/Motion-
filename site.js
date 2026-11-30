@@ -67,6 +67,10 @@ mnav.innerHTML = `<nav class="mnav-list">
     <p class="mnav-note">Antwort innerhalb von ${esc(C.responseTime || '24 Stunden')}</p>
   </div>`;
 header.after(mnav);
+/* Flüssig: Dauer-Animationen pausieren, wenn ihr Bereich nicht zu sehen ist */
+const pauseWhenHidden = (sel, cls) => { const el = document.querySelector(sel); if (!el || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle(cls, !e.isIntersecting), { rootMargin: '100px' }).observe(el); };
+addEventListener('DOMContentLoaded', () => { pauseWhenHidden('.hero', 'hero-off'); pauseWhenHidden('.marquee', 'marq-off'); });
 document.body.insertAdjacentHTML('afterbegin', '<div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div><div class="grain" aria-hidden="true"></div><div class="fly-dim"></div>');
 
 // desktop flyouts (hover + keyboard)
