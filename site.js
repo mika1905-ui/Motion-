@@ -19,7 +19,7 @@ const NAV = [
       small: [['arbeiten.html', 'Alle Projekte'], ['arbeiten.html#spots', 'Nur Werbespots'], ['arbeiten.html#web', 'Nur Webseiten'], ['arbeiten.html#bots', 'Nur Chatbots'], ...B.slice(5).map(b => [`arbeiten.html#${b.id}`, b.name])] } },
   { href: 'leistungen.html', label: 'Leistungen', key: 'leistungen', flyout: {
       head: 'Leistungen', big: [['leistungen.html#web', 'Web', 'Website · Online-Shop · 3D'], ['leistungen.html#spots', 'Video & Motion', 'Werbespots · Erklär- & Produktvideo'], ['leistungen.html#branding', 'Marke & Social', 'Logo · Branding · Social Media'], ['leistungen.html#chatbots', 'Tools', 'Chatbot · Speisekarte mit QR · Betreuung']],
-      small: [['leistungen.html#ablauf', 'So läuft ein Projekt'], ['preise.html', 'Preise ansehen'], ['faq.html', 'Häufige Fragen']] } },
+      small: [['webdesign-kmu.html', 'Webdesign für KMU & Branchen'], ['leistungen.html#ablauf', 'So läuft ein Projekt'], ['preise.html', 'Preise ansehen'], ['faq.html', 'Häufige Fragen']] } },
   { href: 'preise.html', label: 'Preise', key: 'preise', flyout: {
       head: 'Preise', big: [['pakete.html', 'Branchen-Pakete', 'Fertig geschnürt & konfigurierbar'], ['preise.html', 'Alle Preise', 'Startpreise für jede Leistung'], ['preise.html#rechner', 'Preisrechner', 'Was kostet mein Projekt?']],
       small: (window.BUNDLES || []).map(b => [`pakete.html#${b.id}`, `Paket ${b.name}`]) } },
@@ -147,7 +147,7 @@ footer.innerHTML = `
     <div><a class="logo" href="index.html"><img class="logo-mark" src="brand/scrollwerk-icon.svg" alt="" width="30" height="30"><span>${esc(C.brand)}</span></a>
       <p class="foot-claim">Webdesign aus ${esc(C.city)} – Websites, Werbeclips &amp; Branding.<br>${esc(C.region)}.</p>
       ${C.email ? `<a class="foot-mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : ''}<p class="foot-claim">Antwort innerhalb von ${esc(C.responseTime || '24 Stunden')}.</p></div>
-    <div><p class="fh">Arbeiten</p>${B.slice(0, 6).map(b => `<a href="arbeiten.html#${b.id}">${esc(b.name)}</a>`).join('')}</div>
+    <div><p class="fh">Webdesign für</p><a href="webdesign-kmu.html">KMU</a><a href="webdesign-handwerk.html">Handwerk</a><a href="webdesign-gastronomie.html">Gastronomie</a><a href="webdesign-arztpraxis.html">Praxen</a><a href="webdesign-immobilien.html">Immobilien</a><a href="webdesign-beauty-tattoo.html">Beauty &amp; Tattoo</a><a href="webdesign-online-shop.html">Online-Shop</a><a href="webdesign-dienstleister-kanzlei.html">Dienstleister &amp; Kanzleien</a><a href="webdesign-fitness.html">Fitness &amp; Sport</a><a href="webdesign-kfz-werkstatt.html">Kfz &amp; Werkstatt</a><a href="webdesign-hotel-ferienwohnung.html">Hotel &amp; Ferienwohnung</a></div>
     <div><p class="fh">Studio</p><a href="check.html">Gratis-Check</a><a href="leistungen.html">Leistungen</a><a href="preise.html">Preise</a><a href="ueber-mich.html">Über mich</a><a href="ueber-mich.html#team">Team</a><a href="karriere.html">Karriere</a><a href="faq.html">FAQ</a></div>
     <div><p class="fh">Kontakt</p><a href="kontakt.html#anfrage">Projekt anfragen</a>${C.calLink ? '<a href="kontakt.html#termin">Termin buchen</a>' : ''}${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${social.map(([k, l]) => `<a href="${esc(C[k])}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>
   </div>

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130r"></script>
+<script src="i18n.js?v=20261130s"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Branchen-Pakete für Gastro, Handwerk, Praxis & mehr · Scrollwerk</title>
 <meta name="description" content="Fertige Website-Pakete für Gastro, Handwerk, Praxen, Beauty, Immobilien und Shops – zum Festpreis, selbst konfigurierbar und günstiger als einzeln.">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130r">
+<link rel="stylesheet" href="styles.css?v=20261130s">
 </head>
 <body data-page="preise">
 <main>
@@ -48,9 +48,9 @@
   </section>
 </main>
 <div class="pk-mbar" id="pkMbar" hidden><div><small>Einmalig</small><b></b><span></span></div><a class="btn" href="#">Anfragen</a></div>
-<script src="config.js?v=20261130r"></script>
-<script src="data.js?v=20261130r"></script>
-<script src="site.js?v=20261130r"></script>
+<script src="config.js?v=20261130s"></script>
+<script src="data.js?v=20261130s"></script>
+<script src="site.js?v=20261130s"></script>
 <script>
 (() => {
   const { esc } = window.SITE;
@@ -96,6 +96,7 @@
           <h2>${esc(b.title)}.</h2>
           <p class="pk-tag">${esc(b.tagline)}</p>
           <p class="pk-fits">Passt für: ${esc(b.fits)}</p>
+          <a class="pk-more" href="webdesign-${({ gastro: 'gastronomie', praxis: 'arztpraxis', beauty: 'beauty-tattoo', shop: 'online-shop', dienstleister: 'dienstleister-kanzlei', kfz: 'kfz-werkstatt', hotel: 'hotel-ferienwohnung' })[b.id] || b.id}.html">Mehr zu dieser Branche →</a>
           ${ref ? `<button class="pk-ref" type="button" data-project="${ref.id}">${ref.mobile ? `<img src="${esc(ref.mobile)}" alt="" loading="lazy">` : ''}<span><small>So kann es aussehen</small><b>${esc(ref.title)}</b></span><em>Ansehen →</em></button>` : ''}
         </div>
         <div class="pk-block"><h3>Das ist drin</h3><ul class="pk-incl">${b.incl.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
