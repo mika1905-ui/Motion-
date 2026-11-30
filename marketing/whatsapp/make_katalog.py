@@ -21,7 +21,7 @@ def img(name): return os.path.join(IMG, name)
 def frame(t):
     p = os.path.join(TMP, f'f{t}.png')
     if not os.path.exists(p):
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', os.path.join(ROOT, 'portfolio', 'video', 'scrollwerk-spot.mp4'), '-frames:v', '1', p], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', os.path.join(ROOT, 'spots', 'final', 'scrollwerk-tiktok-dein-sound.mp4'), '-frames:v', '1', p], check=True)
     return p
 
 
@@ -159,6 +159,41 @@ def v_explain(im, box):
     L = Image.new('RGBA', (1900, 1300), (0, 0, 0, 0)); M.laptop(L, p, 120, 100, 1500); paste_fit(im, L, box)
 
 
+def v_feat(icon, color, items):
+    """Motiv für Pakete ohne Konzeptprojekt: großes Branchen-Symbol und drei Häkchen-Karten (kein fremdes Projektbild)."""
+    def f(im, box):
+        L = Image.new('RGBA', (2200, 1500), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+        d.rounded_rectangle((120, 330, 820, 1030), 150, fill=color + (255,))
+        W_ = (255, 255, 255); cx, cy = 470, 680
+        if icon == 'para':
+            fi = M.F('black', 420); w = fi.getlength('§'); d.text((cx - w / 2, cy - 300), '§', font=fi, fill=W_)
+        elif icon == 'dumbbell':
+            d.rounded_rectangle((cx - 200, cy - 22, cx + 200, cy + 22), 20, fill=W_)
+            for sx in (-1, 1):
+                d.rounded_rectangle((cx + sx * 150 - 35, cy - 130, cx + sx * 150 + 35, cy + 130), 26, fill=W_)
+                d.rounded_rectangle((cx + sx * 225 - 28, cy - 90, cx + sx * 225 + 28, cy + 90), 22, fill=W_)
+        elif icon == 'car':
+            d.rounded_rectangle((cx - 240, cy - 40, cx + 240, cy + 90), 50, fill=W_)
+            d.polygon([(cx - 150, cy - 40), (cx - 95, cy - 150), (cx + 95, cy - 150), (cx + 160, cy - 40)], fill=W_)
+            d.polygon([(cx - 115, cy - 50), (cx - 78, cy - 125), (cx - 10, cy - 125), (cx - 10, cy - 50)], fill=color + (255,))
+            d.polygon([(cx + 10, cy - 50), (cx + 10, cy - 125), (cx + 80, cy - 125), (cx + 120, cy - 50)], fill=color + (255,))
+            for sx in (-1, 1):
+                d.ellipse((cx + sx * 140 - 62, cy + 40, cx + sx * 140 + 62, cy + 164), fill=color + (255,))
+                d.ellipse((cx + sx * 140 - 44, cy + 58, cx + sx * 140 + 44, cy + 146), fill=W_)
+        elif icon == 'house':
+            d.polygon([(cx, cy - 210), (cx + 230, cy - 20), (cx - 230, cy - 20)], fill=W_)
+            d.rectangle((cx - 170, cy - 40, cx + 170, cy + 190), fill=W_)
+            d.rounded_rectangle((cx - 45, cy + 60, cx + 45, cy + 190), 18, fill=color + (255,))
+        for k, t in enumerate(items):
+            y = 260 + k * 330; x = 1000
+            d.rounded_rectangle((x, y, x + 1080, y + 250), 70, fill=(30, 30, 42, 255), outline=(70, 70, 86, 255), width=4)
+            d.ellipse((x + 60, y + 75, x + 160, y + 175), fill=(43, 179, 138, 255))
+            d.line([(x + 84, y + 126), (x + 104, y + 148), (x + 140, y + 100)], fill=(255, 255, 255), width=14, joint='curve')
+            d.text((x + 200, y + 82), t, font=M.F('bold', 76), fill=(255, 255, 255))
+        paste_fit(im, L, box)
+    return f
+
+
 def v_social(im, box):
     posts = os.path.join(M.HERE, 'posts-fertig')
     names = ['01-hi-ich-bin-mika', '02-preise', '03-ablauf', '04-aurene', '09-vestier', '08-elektrotechnik-beschte']
@@ -185,9 +220,9 @@ ITEMS = [
     ('04', 'Websites', 'Website', 'ab 1.290 €', ['Bis 5 Seiten', 'SEO-Basics', 'Schnell geladen'], v_web('lindenhof-1.webp', 'lindenhof-mobile.webp'), 'Konzept LINDENHOF'),
     ('05', 'Websites', 'Online-Shop', 'ab 2.490 €', ['Karte, PayPal, Apple Pay', 'Produktseiten', 'Einweisung'], v_web('aurene-1.webp', 'aurene-mobile.webp'), 'Konzept AURÈNE'),
     ('06', 'Websites', 'Website-Betreuung', 'ab 29 € / Monat', ['Hosting & Domain', 'Updates & Backups', 'Monatlich kündbar'], v_care, 'Konzept LINDENHOF'),
-    ('07', 'Werbeclips', 'Social Spot', 'ab 249 €', ['10–20 Sekunden', 'Reels & TikTok', 'Eigener Sound'], v_phones(frame(7), img('spots/scrollwerk-spot.webp')), ''),
+    ('07', 'Werbeclips', 'Social Spot', 'ab 249 €', ['10–20 Sekunden', 'Reels & TikTok', 'Eigener Sound'], v_phones(frame(7), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'scrollwerk-spot.webp')), ''),
     ('08', 'Werbeclips', 'Erklärvideo', 'ab 690 €', ['Bis 60 Sekunden', 'Skript & Animation', 'Sprecher optional'], v_explain, ''),
-    ('09', 'Werbeclips', 'Reel-Abo', '690 € / Monat', ['4 Clips pro Monat', 'Gleicher Look', 'Monatlich kündbar'], v_phones(frame(7), img('spots/scrollwerk-spot.webp'), frame(17)), ''),
+    ('09', 'Werbeclips', 'Reel-Abo', '690 € / Monat', ['4 Clips pro Monat', 'Gleicher Look', 'Monatlich kündbar'], v_phones(frame(7), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'scrollwerk-spot.webp'), frame(17)), ''),
     ('10', 'Chatbots & Tools', 'Chatbot für deine Website', 'ab 390 €', ['Antwortet rund um die Uhr', 'In deinem Design', 'Leitet zur Anfrage'], v_bot, ''),
     ('11', 'Chatbots & Tools', 'Digitale Speisekarte', 'ab 290 €', ['QR-Aufsteller', 'Vegan- & Allergen-Filter', 'Deutsch & Englisch'], v_menu, 'Konzept Café Weidenhof'),
     ('12', 'Branding & Social', 'Logo & Branding', 'ab 290 €', ['Logo in Hell & Dunkel', 'Farben & Schriften', 'Alle Dateien'], v_brand, ''),
@@ -198,6 +233,10 @@ ITEMS = [
     ('17', 'Branchen-Paket', 'Paket Beauty & Tattoo', 'ab 990 €', ['Galerie deiner Arbeiten', 'Online-Buchung', 'Social-Kit'], v_web('schwarzstich-1.webp', 'schwarzstich-mobile.webp'), 'Konzept Schwarzstich'),
     ('18', 'Branchen-Paket', 'Paket Immobilien', 'ab 1.690 €', ['Objektliste & Exposé', 'Eigentümer-Formular', 'Premium-Look'], v_web('vestier-1.webp', 'vestier-mobile.webp'), 'Konzept VÉSTIER'),
     ('19', 'Branchen-Paket', 'Paket Shop & Marke', 'ab 2.690 €', ['Online-Shop', 'Produkt-Spot', 'Social-Kit'], v_web('aurene-2.webp', 'aurene-mobile.webp'), 'Konzept AURÈNE'),
+    ('20', 'Branchen-Paket', 'Paket Dienstleister & Kanzlei', 'ab 1.490 €', ['Erstgespräch online', 'Verständliche Texte', 'SEO-Grundpaket'], v_feat('para', (61, 107, 255), ['Erstgespräch online', 'Team & Leistungen', 'Bei Google gefunden']), ''),
+    ('21', 'Branchen-Paket', 'Paket Fitness & Sport', 'ab 1.590 €', ['Kursplan & Preise', 'Probetraining online', 'Reel inklusive'], v_feat('dumbbell', (18, 184, 134), ['Kursplan fürs Handy', 'Probetraining buchen', 'Reel inklusive']), ''),
+    ('22', 'Branchen-Paket', 'Paket Kfz & Werkstatt', 'ab 1.590 €', ['Termine online', 'WhatsApp-Button', 'Chatbot'], v_feat('car', (224, 49, 49), ['Service & TÜV online', 'WhatsApp-Button', 'Richtpreise']), ''),
+    ('23', 'Branchen-Paket', 'Paket Hotel & Ferienwohnung', 'ab 1.690 €', ['Direkt buchen', 'Zweisprachig', 'Social Spot'], v_feat('house', (12, 133, 153), ['Direkt buchen', 'Deutsch & Englisch', 'Galerie & Lage']), ''),
 ]
 
 

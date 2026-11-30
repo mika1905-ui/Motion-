@@ -1,6 +1,6 @@
 # WhatsApp-Business-Katalog – Scrollwerk
 
-19 Artikel in 6 Kollektionen. Für jeden Artikel gibt es ein Bild in diesem Ordner, z. B. `04-website.jpg`.
+23 Artikel in 6 Kollektionen. Für jeden Artikel gibt es ein Bild in diesem Ordner, z. B. `04-website.jpg`.
 
 ## So trägst du einen Artikel ein
 App: **Einstellungen → Unternehmenstools → Katalog → Neuer Artikel**
@@ -246,6 +246,50 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 > Für Marken, Start-ups und Manufakturen: ein Shop, der nach Marke aussieht – mit einem Spot, der die Leute hinbringt.
 > Inklusive: Online-Shop mit Karte, PayPal & Apple Pay · Produktseiten & Warenkorb · Produkt-Spot im Studio-Look · Social-Media-Kit · Einweisung.
 > Dauer: 4–6 Wochen.
+
+### 20 · Paket Dienstleister & Kanzlei
+- **Bild:** `20-paket-dienstleister-kanzlei.jpg`
+- **Preis:** 1490
+- **Nr.:** SW-PAK-KANZLEI
+- **Link:** https://scrollwerk.de/webdesign-dienstleister-kanzlei.html
+- **Beschreibung:**
+> Startpreis – im Paket günstiger als einzeln (Einzelwert 1.766 €).
+> Für Steuerberater, Anwälte, Berater, Agenturen und Versicherungen: Fachwissen verständlich zeigen – und Erstgespräche direkt online buchen lassen.
+> Inklusive: Website bis 5 Seiten mit Leistungen & Team · Online-Buchung für Erstgespräche · verständliche Texte · SEO-Grundpaket · Google-Unternehmensprofil.
+> Dauer: 3–4 Wochen.
+
+### 21 · Paket Fitness & Sport
+- **Bild:** `21-paket-fitness-sport.jpg`
+- **Preis:** 1590
+- **Nr.:** SW-PAK-FITNESS
+- **Link:** https://scrollwerk.de/webdesign-fitness.html
+- **Beschreibung:**
+> Startpreis – im Paket günstiger als einzeln (Einzelwert 1.907 €).
+> Für Fitnessstudios, Personal Trainer, Yoga, Kampfsport und Vereine: Kursplan, Preise und Probetraining auf einen Blick – plus ein Reel, das Lust aufs Training macht.
+> Inklusive: Website mit Kursplan, Preisen & Team · Probetraining-Anfrage oder Buchung · Social Spot für Instagram & TikTok · Social-Media-Kit · Google-Unternehmensprofil.
+> Dauer: 2–4 Wochen.
+
+### 22 · Paket Kfz & Werkstatt
+- **Bild:** `22-paket-kfz-werkstatt.jpg`
+- **Preis:** 1590
+- **Nr.:** SW-PAK-KFZ
+- **Link:** https://scrollwerk.de/webdesign-kfz-werkstatt.html
+- **Beschreibung:**
+> Startpreis – im Paket günstiger als einzeln (Einzelwert 1.887 €).
+> Für Kfz-Werkstätten, Autohäuser, Reifen- und Lackservice: Termine für Service, Reifen und TÜV online – und Fragen per WhatsApp statt am Telefon.
+> Inklusive: Website mit Leistungen & Richtpreisen · Online-Terminanfrage · WhatsApp-Button · FAQ-Chatbot · Google-Unternehmensprofil.
+> Dauer: 3–4 Wochen.
+
+### 23 · Paket Hotel & Ferienwohnung
+- **Bild:** `23-paket-hotel-ferienwohnung.jpg`
+- **Preis:** 1690
+- **Nr.:** SW-PAK-HOTEL
+- **Link:** https://scrollwerk.de/webdesign-hotel-ferienwohnung.html
+- **Beschreibung:**
+> Startpreis – im Paket günstiger als einzeln (Einzelwert 2.077 €).
+> Für Hotels, Pensionen, Ferienwohnungen und Campingplätze: Zimmer, die man buchen will – direkt bei dir statt mit Provision übers Portal.
+> Inklusive: Website mit Zimmern, Galerie & Lage · Buchungssystem oder Anfrageformular · zweisprachig (DE/EN) · Google-Unternehmensprofil · Social Spot.
+> Dauer: 3–5 Wochen.
 
 ---
 

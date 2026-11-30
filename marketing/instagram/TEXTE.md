@@ -24,25 +24,25 @@ Alle Bilder liegen in diesem Ordner:
 
 **Name** (wird in der Suche mitgefunden – deshalb die Stichwörter mit rein, max. 64 Zeichen):
 ```
-Scrollwerk | Webdesign Bielefeld
+Scrollwerk | Webdesign für KMU
 ```
 
 **Kategorie:** `Webdesigner` (Alternative: `Werbeagentur`)
 
 **Bio** (max. 150 Zeichen):
 ```
-💻 Websites, die Anfragen bringen
-🎬 + Werbeclips & Branding
+💻 Websites, die KMU Anfragen bringen
+📦 Pakete für 10 Branchen
 📍 Bielefeld · deutschlandweit
 💸 Festpreis · im Paket günstiger
-👇 Gratis-Website-Check
+👇 Gratis-Check
 ```
 
 Kürzere Alternative:
 ```
 Webdesign aus Bielefeld – Websites, die Anfragen bringen.
 📍 Bielefeld · deutschlandweit
-👇 Gratis-Website-Check
+👇 Gratis-Check
 ```
 
 **Link:** `https://scrollwerk.de`

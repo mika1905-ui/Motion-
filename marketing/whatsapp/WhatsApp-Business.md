@@ -8,7 +8,7 @@ Dateien: `wa-profilbild.png` (Profilbild) · `wa-titelbild.jpg` (Titelbild)
 **Kategorie:** Webdesigner (alternativ: Werbeagentur / Marketing-Agentur)
 
 **Beschreibung** (max. 512 Zeichen):
-Webdesign aus Bielefeld: Websites, die gefunden werden und Anfragen bringen – für Handy und Desktop. Dazu Werbeclips und Branding aus einer Hand. Festpreis vor Projektstart, im Paket günstiger als einzeln, persönlich betreut. Schreib mir kurz, worum es geht, und du bekommst innerhalb von 24 Stunden eine Antwort mit ersten Ideen und einer ehrlichen Preis-Einschätzung. – Mika
+Websites für kleine und mittlere Unternehmen (KMU) – aus Bielefeld, deutschlandweit. Gefunden werden, Anfragen bekommen, für Handy und Desktop. Fertige Pakete für 10 Branchen, dazu Werbeclips und Branding. Festpreis vor Projektstart, persönlich betreut. Schreib mir kurz, worum es geht, und du bekommst innerhalb von 24 Stunden eine Antwort mit ersten Ideen und einer ehrlichen Preis-Einschätzung. – Mika
 
 **Adresse:** nur eintragen, wenn Kunden zu dir kommen sollen – sonst leer lassen (Bielefeld reicht im Text)
 **Geschäftszeiten:** „Nur nach Vereinbarung“ oder Mo–Fr 10–18 Uhr
@@ -27,7 +27,7 @@ Danke dir! Ich bin gerade nicht am Handy, melde mich aber spätestens am nächst
 - `/preise` → Startpreise: Onepager ab 690 €, Website ab 1.290 €, Online-Shop ab 2.490 €, Werbeclip ab 249 €. Im Paket wird's günstiger – z. B. Website + FAQ-Chatbot + 3 Clips für 1.990 € statt 2.427 € einzeln. Den Festpreis bekommst du nach einem kurzen Gespräch. Preisrechner: scrollwerk.de/preise.html#rechner
 - `/termin` → Lass uns 15 Minuten telefonieren – kostenlos und unverbindlich. Wann passt es dir diese Woche?
 - `/check` → Teste deine Website kostenlos: scrollwerk.de/check.html – du bekommst sofort Noten für Ladezeit und Google.
-- `/pakete` → Fertige Pakete für deine Branche (Gastro, Handwerk, Praxis, Beauty, Immobilien, Shop): scrollwerk.de/pakete.html
+- `/pakete` → Fertige Pakete für 10 Branchen – Handwerk, Gastro, Praxis, Beauty & Tattoo, Immobilien, Shop, Dienstleister & Kanzlei, Fitness, Kfz & Werkstatt, Hotel & Ferienwohnung. Alle günstiger als einzeln: scrollwerk.de/webdesign-kmu.html
 - `/danke` → Danke für dein Vertrauen! Ich melde mich mit dem nächsten Schritt.
 
 **Katalog:** komplett fertig im Ordner `katalog/` – 19 Bilder (1200 × 1200) und alle Texte in `katalog/Katalog-Texte.md`. Schnellantwort `/katalog` siehe dort.
