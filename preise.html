@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130t"></script>
+<script src="i18n.js?v=20261130u"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preise für Websites, Werbeclips & Chatbots · Scrollwerk Bielefeld</title>
 <meta name="description" content="Startpreise für Websites ab 690 €, Werbeclips ab 249 €, Chatbots ab 390 € – plus Extras und Preisrechner. Festpreis nach dem Gespräch.">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130t">
+<link rel="stylesheet" href="styles.css?v=20261130u">
 </head>
 <body data-page="preise">
 <main>
@@ -75,9 +75,9 @@
     <p class="price-hint" style="padding:0" data-cfg="vatNote"></p>
   </section>
 </main>
-<script src="config.js?v=20261130t"></script>
-<script src="data.js?v=20261130t"></script>
-<script src="site.js?v=20261130t"></script>
+<script src="config.js?v=20261130u"></script>
+<script src="data.js?v=20261130u"></script>
+<script src="site.js?v=20261130u"></script>
 <script>
 (() => {
   const { esc, euro } = window.SITE;
@@ -95,6 +95,7 @@
     </div>`).join('')}</div></div>`).join('');
   const set = window.SITE.tabs(document.querySelector('.seg-wrap').parentElement, id => history.replaceState(null, '', '#' + id));
   const h = location.hash.slice(1); set(keys.includes(h) ? h : 'spots');
+  addEventListener('hashchange', () => { const x = location.hash.slice(1); if (keys.includes(x)) set(x); });
 
   document.getElementById('catalog').innerHTML = CATALOG.map((g, i) => `<details ${i ? '' : 'open'}><summary><span class="no">0${i + 1}</span>${esc(g.group)}</summary>
     <div class="acc-body"><div class="cat">${g.items.map(it => `<div class="citem"><b>${esc(it.name)}</b><p>${esc(it.text)}</p>
