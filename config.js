@@ -8,7 +8,7 @@ window.CONFIG = {
   owner: 'Mika Wittenborn',
   role: 'Gründer · Motion & Web',
   city: 'Bielefeld',
-  region: 'Bielefeld, OWL & remote',
+  region: 'Bielefeld · deutschlandweit & remote',
 
   email: '',                             // z. B. 'hallo@scrollwerk.de'  ← sobald du die Mail-Adresse hast
   phone: '',                             // z. B. '+49 170 1234567'

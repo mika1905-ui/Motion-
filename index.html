@@ -2,16 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130q"></script>
+<script src="i18n.js?v=20261130r"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webdesign Bielefeld – Websites, die Anfragen bringen | Scrollwerk</title>
-<meta name="description" content="Webdesign aus Bielefeld: Websites, Relaunch und Online-Shops, die gefunden werden und Anfragen bringen. Dazu Werbeclips und Branding – zum Festpreis.">
+<meta name="description" content="Webdesign aus Bielefeld für ganz Deutschland: Websites, Relaunch und Online-Shops, die Anfragen bringen. Dazu Werbeclips und Branding – zum Festpreis.">
 <link rel="canonical" href="https://scrollwerk.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scrollwerk">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Webdesign Bielefeld – Websites, die Anfragen bringen | Scrollwerk">
-<meta property="og:description" content="Webdesign aus Bielefeld: Websites, Relaunch und Online-Shops, die gefunden werden und Anfragen bringen. Dazu Werbeclips und Branding – zum Festpreis.">
+<meta property="og:description" content="Webdesign aus Bielefeld für ganz Deutschland: Websites, Relaunch und Online-Shops, die Anfragen bringen. Dazu Werbeclips und Branding – zum Festpreis.">
 <meta property="og:url" content="https://scrollwerk.de/">
 <meta property="og:image" content="https://scrollwerk.de/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130q">
+<link rel="stylesheet" href="styles.css?v=20261130r">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://scrollwerk.de/#website", "name": "Scrollwerk", "url": "https://scrollwerk.de/", "inLanguage": "de-DE", "publisher": {"@id": "https://scrollwerk.de/#mika"}}, {"@context": "https://schema.org", "@type": "Person", "@id": "https://scrollwerk.de/#mika", "name": "Mika Wittenborn", "url": "https://scrollwerk.de/ueber-mich.html", "image": "https://scrollwerk.de/img/team/mika-avatar.webp", "jobTitle": "Webdesigner", "description": "Webdesign, Werbeclips und Branding aus Bielefeld – Gründer der Marke Scrollwerk (in Vorbereitung).", "address": {"@type": "PostalAddress", "addressLocality": "Bielefeld", "addressRegion": "Nordrhein-Westfalen", "addressCountry": "DE"}, "knowsAbout": ["Webdesign", "Website-Relaunch", "UX/UI-Design", "Online-Shops", "Werbeclips", "Branding", "Chatbots"], "brand": {"@type": "Brand", "name": "Scrollwerk", "slogan": "Hier hört das Scrollen auf.", "logo": "https://scrollwerk.de/brand/scrollwerk-mark-1024.png"}, "sameAs": ["https://www.instagram.com/scrollwerk.de/"]}]</script>
 </head>
 <body data-page="start">
@@ -129,7 +129,7 @@
       <div><b>24 h</b><span>Antwort auf jede Anfrage</span></div>
       <div><b>1:1</b><span>Du sprichst direkt mit dem, der baut</span></div>
       <div><b>Fix</b><span>Festpreis, bevor es losgeht</span></div>
-      <div><b>OWL</b><span>Bielefeld – vor Ort oder per Video</span></div>
+      <div><b>DE</b><span>Deutschlandweit per Video – in Bielefeld auch vor Ort</span></div>
     </div>
   </section>
 
@@ -233,15 +233,15 @@
   </section>
 </main>
 
-<script src="config.js?v=20261130q"></script>
-<script src="data.js?v=20261130q"></script>
-<script src="site.js?v=20261130q"></script>
-<script src="carousel.js?v=20261130q"></script>
+<script src="config.js?v=20261130r"></script>
+<script src="data.js?v=20261130r"></script>
+<script src="site.js?v=20261130r"></script>
+<script src="carousel.js?v=20261130r"></script>
 <script>
 (() => {
   const { esc, projectCard } = window.SITE;
   // Hero: Vertrauens-Leiste + Fächer aus Handy-Screens
-  document.getElementById('heroTrust').innerHTML = `<span class="ht"><b>${PROJECTS.length}</b> Konzepte</span><span class="ht"><b>24 h</b> Antwort</span><span class="ht"><b>Festpreis</b> vor Start</span><span class="ht"><b>Bielefeld</b> &amp; OWL</span>`;
+  document.getElementById('heroTrust').innerHTML = `<span class="ht"><b>${PROJECTS.length}</b> Konzepte</span><span class="ht"><b>24 h</b> Antwort</span><span class="ht"><b>Festpreis</b> vor Start</span><span class="ht"><b>Deutschlandweit</b> &amp; remote</span>`;
   const fanIds = ['aurene', 'beschte', 'lindenhof', 'vestier', 'schwarzstich'];
   const fan = fanIds.map(id => PROJECTS.find(p => p.id === id)).filter(p => p && p.mobile);
   document.getElementById('heroFan').innerHTML = fan.map((p, i) => `<span class="hf" style="--i:${i - (fan.length - 1) / 2};--a:${Math.abs(i - (fan.length - 1) / 2)};--z:${10 - Math.abs(i - (fan.length - 1) / 2)};--c:${p.color}"><img src="${esc(p.mobile.replace('-mobile.webp', '-mobile-600.webp'))}" alt="" width="600" height="1298" decoding="async" fetchpriority="${i === 2 ? 'high' : 'low'}"></span>`).join('');
