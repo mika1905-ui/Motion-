@@ -1738,3 +1738,6 @@ main:focus { outline: none; }
 #plans:empty { min-height: 1100px; }
 .seg:not(:has(button)) { min-height: 47px; min-width: 520px; }
 @media (max-width: 760px) { #plans:empty { min-height: 3000px; } .seg:not(:has(button)) { min-height: 44px; min-width: 300px; } }
+#chips:empty { min-height: 32px; }
+#grid:empty { min-height: 2900px; }
+@media (max-width: 760px) { #grid:empty { min-height: 7800px; } }
