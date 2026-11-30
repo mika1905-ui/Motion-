@@ -189,8 +189,8 @@ input[type=range]{accent-color:#6a28ff;width:100%;height:28px}
 <sc-if value="{{ p.tag }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #D61F73; letter-spacing: .04em">{{ p.tag }}</span></sc-if>
 <h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{{ p.name }}</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #6e6e73; flex: 1">{{ p.desc }}</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px">
-<span style="font-size: 17px; font-weight: 600">{{ p.priceLabel }}</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px">
+<span style="font-size: 17px; font-weight: 600; white-space: nowrap">{{ p.priceLabel }}</span>
 <button class="cta" onClick="{{ p.add }}" style="background: #D7FF3D; color: #111; border: 0; padding: 10px 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px">{{ p.btn }}</button>
 </div>
 </div>
@@ -282,11 +282,11 @@ input[type=range]{accent-color:#6a28ff;width:100%;height:28px}
 </div>
 <label style="display: flex; align-items: center; gap: 12px; font-size: 15px; min-height: 44px; cursor: pointer">
 <input type="checkbox" checked="{{ personal }}" onChange="{{ togglePersonal }}" style="width: 22px; height: 22px; accent-color: #6a28ff">
-<span>Personalisiert mit Namen &amp; Datum <span style="color: #6e6e73">(+0,80 € pro Kit)</span></span>
+<span>Personalisiert mit Namen &amp; Datum <span style="color: #6e6e73; white-space: nowrap">(+0,80 € pro Kit)</span></span>
 </label>
 <div style="border-top: 1px solid #ece7df; padding-top: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73"><span>Pro Kit</span><span>{{ perKit }}</span></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 600">Gesamt</span><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em">{{ total }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 600">Gesamt</span><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap">{{ total }}</span></div>
 <sc-if value="{{ saving }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #00754f; font-weight: 600">{{ saving }}</p></sc-if>
 </div>
 <button class="cta" onClick="{{ addWedding }}" style="background: #2b2116; color: #fff; border: 0; padding: 15px 22px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; min-height: 48px">Set in die Tasche</button>

@@ -247,6 +247,7 @@ section.block { padding-block: 72px; }
 input[type=range] { width: 100%; accent-color: var(--accent); }
 .result { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--mint) 40%, transparent); border-radius: 16px; padding: 22px; display: grid; gap: 12px; align-content: start; }
 .result .big { font: 800 40px var(--f-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.result .row b { white-space: nowrap; text-align: right; }
 .result .row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); padding-top: 10px; }
 .result .row b { font-variant-numeric: tabular-nums; }
 @media (max-width: 820px) { .calc { grid-template-columns: 1fr; } }
@@ -639,7 +640,7 @@ summary::after { transition: rotate .25s; } details[open] summary::after { rotat
           <div style="color:var(--muted);font-size:14px;margin-top:-8px">Telefonzeit pro Monat, die Ihr Team zurückgewinnt</div>
           <div class="row"><span>Wert der Arbeitszeit</span><b id="rValue">1.372 €</b></div>
           <div class="row"><span>Passendes Paket</span><b id="rPlan">Praxis · 289 €</b></div>
-          <div class="row"><span>Rechnerischer Nutzen</span><b id="rNet">+1.083 € / Monat</b></div>
+          <div class="row"><span>Rechnerischer Nutzen</span><b id="rNet" style="white-space:nowrap">+1.083 € / Monat</b></div>
           <div style="font-size:12px;color:var(--muted)">Annahme: 21 Praxistage im Monat; Lumyx übernimmt den gewählten Anteil der Routine-Anrufe. Grobe Schätzung, kein Angebot.</div>
         </div>
       </div>

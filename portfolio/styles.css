@@ -1795,3 +1795,12 @@ main:focus { outline: none; }
 @media (max-width: 560px) { .bp-cards { grid-template-columns: minmax(0, 1fr); } }
 .bp-card-any { border-style: dashed !important; }
 .bp-more h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 900; margin: 8px 0 6px; } .bp-more .pm-cta { margin-top: 18px; }
+.bp-packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+.bp-packs > div { padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); }
+.bp-packs b { display: block; font-size: 20px; }
+.bp-packs .bp-pk-price { display: block; white-space: nowrap; font-size: 30px; font-weight: 900; letter-spacing: -.02em; color: var(--lime-ink); margin: 8px 0 8px; }
+.bp-packs .bp-pk-price small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.bp-packs p { color: var(--muted); margin: 0; }
+@media (max-width: 900px) { .bp-packs { grid-template-columns: minmax(0, 1fr); gap: 10px; } .bp-packs > div { padding: 20px; } }
+/* Sehr schmale Handys (bis 380 px): Demo-Tabs passen in eine Zeile */
+@media (max-width: 380px) { .demo-tabs { max-width: 100%; gap: 2px; padding: 4px; } .demo-tabs button { padding: 8px 9px; font-size: 13px; gap: 5px; } .demo-tabs button svg { width: 15px; height: 15px; } }

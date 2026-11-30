@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130t"></script>
+<script src="i18n.js?v=20261130u"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Branchen-Pakete für Gastro, Handwerk, Praxis & mehr · Scrollwerk</title>
 <meta name="description" content="Fertige Website-Pakete für Gastro, Handwerk, Praxen, Beauty, Immobilien und Shops – zum Festpreis, selbst konfigurierbar und günstiger als einzeln.">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130t">
+<link rel="stylesheet" href="styles.css?v=20261130u">
 </head>
 <body data-page="preise">
 <main>
@@ -48,9 +48,9 @@
   </section>
 </main>
 <div class="pk-mbar" id="pkMbar" hidden><div><small>Einmalig</small><b></b><span></span></div><a class="btn" href="#">Anfragen</a></div>
-<script src="config.js?v=20261130t"></script>
-<script src="data.js?v=20261130t"></script>
-<script src="site.js?v=20261130t"></script>
+<script src="config.js?v=20261130u"></script>
+<script src="data.js?v=20261130u"></script>
+<script src="site.js?v=20261130u"></script>
 <script>
 (() => {
   const { esc } = window.SITE;
@@ -138,6 +138,7 @@
     if (x) { const i = +x.dataset.ei; s.extras.has(i) ? s.extras.delete(i) : s.extras.add(i); const on = s.extras.has(i); x.classList.toggle('on', on); x.setAttribute('aria-checked', on); renderSum(); }
   });
   render();
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== cur && BN.some(b => b.id === h)) { cur = h; render(); document.getElementById('pkTiles').scrollIntoView({ block: 'start' }); } });
 
   // Handy: kompakte Leiste unten, solange der Konfigurator sichtbar und die Summe nicht im Bild ist
   const mq = matchMedia('(max-width: 900px)');

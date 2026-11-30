@@ -441,7 +441,7 @@ def kmu_page():
     out = head(slug, KMU['title'], KMU['desc'], ld); t(*KMU['desc'])
     cards = ''.join(f'''<a class="bp-card reveal" href="webdesign-{s['slug']}.html" style="--c:{BUNDLES[s['bundle']]['color']}"><span class="bp-ic">{BUNDLES[s['bundle']]['icon']}</span><b>{t(*s['nav'])}</b><small>{t(BUNDLES[s['bundle']]['fits'], FITS_EN.get(BUNDLES[s['bundle']]['fits'], ''))}</small><em>{t(f"ab {eur(BUNDLES[s['bundle']]['base'])}", f"from €{BUNDLES[s['bundle']]['base']:,}")}</em></a>''' for s in SEITEN)
     pk = PAKETE
-    packs = ''.join(f'''<div class="reveal"><i>{eur(pk[n]['price'])}</i><b>{t('Paket ' + n, n + ' package')}</b><p>{t(pk[n]['text'], '')}</p></div>''' for n in ('Starter', 'Business', 'Launch'))
+    packs = ''.join(f'''<div class="reveal"><b>{t('Paket ' + n, n + ' package')}</b><span class="bp-pk-price"><small>{t('ab', 'from')}</small> {eur(pk[n]['price'])}</span><p>{t(pk[n]['text'], '')}</p></div>''' for n in ('Starter', 'Business', 'Launch'))
     out += f'''  <section class="phero">
     <p class="kicker reveal">{t('Webdesign für kleine &amp; mittlere Unternehmen', 'Web design for small &amp; medium-sized businesses')}</p>
     <h1 class="reveal">{t('Websites für KMU.<br>Gebaut für Anfragen.', 'Websites for SMEs.<br>Built for enquiries.')}</h1>
@@ -468,7 +468,7 @@ def kmu_page():
   <section class="sec">
     <div class="sec-head reveal"><p class="kicker">{t('Für alle anderen', 'For everyone else')}</p><h2>{t('Passt für fast jedes Unternehmen.', 'Fits almost any business.')}</h2>
       <p class="lead">{t('Dienstleister, Kanzleien, Agenturen, Vereine, Start-ups: Die meisten Projekte passen in eines der allgemeinen Pakete – oder du stellst dir im Preisrechner selbst etwas zusammen.', 'Service providers, law firms, agencies, associations, start-ups: most projects fit one of the general packages – or you put together your own in the price calculator.')}</p></div>
-    <div class="values">{packs}</div>
+    <div class="bp-packs">{packs}</div>
     <div class="pm-cta reveal" style="margin-top:22px"><a class="btn" href="preise.html#rechner">{t('Zum Preisrechner', 'To the price calculator')}</a><a class="btn btn-ghost" href="preise.html">{t('Alle Preise', 'All prices')}</a></div>
   </section>
 
