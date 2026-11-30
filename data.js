@@ -132,7 +132,7 @@ window.CATALOG = [
   { group: 'Service', items: [
     { name: 'Express in 48 Stunden', price: '+ 30 %', text: 'Dein Projekt rückt in der Planung nach vorne.', why: 'Für Aktionen, Events und kurzfristige Launches.' },
     { name: 'Zusätzliche Korrekturrunde', price: '49 €', text: 'Eine weitere Feedbackschleife nach den inklusiven Runden.', why: 'Wenn mehrere Leute mitentscheiden.' },
-    { name: 'Zusätzliche Arbeit', price: '65 € / Std.', text: 'Alles außerhalb des Angebots – fair nach Aufwand abgerechnet.', why: 'Transparent statt Pauschale: Du zahlst nur, was wirklich anfällt.' },
+    { name: 'Zusätzliche Arbeit', price: 'nach Absprache', text: 'Alles außerhalb des Angebots – vorher abgesprochen und fair nach Aufwand berechnet.', why: 'Transparent statt Pauschale: Du zahlst nur, was wirklich anfällt.' },
     { name: 'Texte & Copywriting', price: 'ab 99 €', text: 'Überschriften und Texte, die klar sagen, was du anbietest.', why: 'Besucher lesen nur kurz – jedes Wort muss sitzen.' },
   ]},
 ];
@@ -186,7 +186,7 @@ window.FAQ = [
   { cat: 'Chatbots', q: 'Ist ein Chatbot datenschutzkonform?', a: 'Der FAQ-Chatbot läuft komplett im Browser und sendet keine Daten nach außen. Beim KI-Chatbot gibt es einen Datenschutz-Hinweis und einen Anbieter mit Auftragsverarbeitungsvertrag.' },
   { cat: 'Preise & Zahlung', q: 'Wie läuft die Bezahlung?', a: '50 % bei Auftrag, 50 % bei Abnahme. Abos und Betreuung monatlich im Voraus.' },
   { cat: 'Preise & Zahlung', q: 'Sind die Preise Festpreise?', a: 'Die Preise auf der Seite sind Startpreise. Nach dem Gespräch bekommst du einen festen Preis für genau dein Projekt – und der ändert sich nicht, solange der Umfang gleich bleibt.' },
-  { cat: 'Preise & Zahlung', q: 'Wie kommen die Preise zustande?', a: 'Jeder Startpreis basiert auf realistischem Aufwand und einem Stundensatz von 65 €. Du arbeitest direkt mit mir – ohne Abstimmungsschleifen über mehrere Ebenen. Nach dem Gespräch bekommst du einen Festpreis, der gilt.' },
+  { cat: 'Preise & Zahlung', q: 'Wie kommen die Preise zustande?', a: 'Jeder Startpreis basiert auf realistischem Aufwand. Du arbeitest direkt mit mir – ohne Abstimmungsschleifen über mehrere Ebenen. Nach dem Gespräch bekommst du einen Festpreis, der gilt.' },
   { cat: 'Rechtliches', q: 'Wem gehören die Rechte am Ende?', a: 'Nach vollständiger Bezahlung darfst du Spots und Website zeitlich unbegrenzt für deine Marke nutzen. Musik und Bilder sind lizenziert oder selbst erstellt.' },
   { cat: 'Rechtliches', q: 'Schreibst du auch Impressum und Datenschutzerklärung?', a: 'Nein, Rechtstexte schreibe ich nicht. Ich binde aber Texte von Anbietern wie eRecht24 oder IT-Recht-Kanzlei sauber ein (49 €).' },
   { cat: 'Branding & Social Media', q: 'Was bekomme ich beim Logo genau?', a: 'Drei Entwürfe, zwei Korrekturrunden und am Ende alle Dateien: SVG, PNG und PDF, jeweils in Hell- und Dunkel-Version – fertig für Schild, Website, Instagram und Druck. Die Nutzungsrechte gehen vollständig an dich.' },
