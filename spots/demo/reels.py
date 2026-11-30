@@ -382,9 +382,13 @@ if REEL == '2':
     TIMING['clicks'] = [2.0 + (e['f'] - 1500) / FPS for e in M['events'] if 1500 <= e['f'] <= 1806]
 TIMING['dur'] = DUR
 
+WARP = json.load(open(os.environ['REEL_WARP'])) if os.environ.get('REEL_WARP') else None   # Zeitachse auf einen fremden Song umrechnen
+def tau(t):
+    if not WARP: return t
+    k = WARP['knots']; return min(DUR - 1 / FPS, float(np.interp(t, [a for a, _ in k], [r for _, r in k])))
 def job(i):
-    global T_NOW; T_NOW = i / FPS
-    return R(i / FPS)[0].tobytes()
+    global T_NOW; T_NOW = tau(i / FPS)
+    return R(T_NOW)[0].tobytes()
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
@@ -393,7 +397,7 @@ if __name__ == '__main__':
         for s in prev:
             T_NOW = s; Image.fromarray(R(s)[0]).save(os.path.join(HERE, 'out', f'reel{REEL}_{s:.2f}.jpg'), quality=90)
         sys.exit()
-    N = int(DUR * FPS); out = os.path.join(HERE, 'out', f'reel-{REEL}-video.mp4')
+    N = int((WARP['dur'] if WARP else DUR) * FPS); out = os.path.join(HERE, 'out', f"reel-{REEL}{os.environ.get('REEL_TAG', '')}-video.mp4")
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{OW}x{OH}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     import multiprocessing as mp
@@ -401,5 +405,5 @@ if __name__ == '__main__':
         for j, b in enumerate(p.imap(job, range(N), chunksize=6)):
             ff.stdin.write(b)
     ff.stdin.close(); ff.wait()
-    json.dump(TIMING, open(os.path.join(HERE, 'out', f'reel-{REEL}-timing.json'), 'w'))
+    if not WARP: json.dump(TIMING, open(os.path.join(HERE, 'out', f'reel-{REEL}-timing.json'), 'w'))
     print('fertig', out)

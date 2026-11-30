@@ -35,8 +35,8 @@ def build(dark):
     lg = (LOGO_H if dark else LOGO_D); lg = lg.resize((210, int(210 * lg.height / lg.width)), Image.LANCZOS)
     im.alpha_composite(lg, (x0, 66))
     dr = ImageDraw.Draw(im)
-    dr.text((x0, 128), 'Websites, Werbeclips & Chatbots', font=M.F('black', 38), fill=fg)
-    dr.text((x0, 178), 'für Betriebe in Bielefeld und OWL.', font=M.F('semi', 27), fill=mu)
+    dr.text((x0, 128), 'Webdesign aus Bielefeld', font=M.F('black', 40), fill=fg)
+    dr.text((x0, 178), 'Websites, die Anfragen bringen – plus Werbeclips & Branding.', font=M.F('semi', 27), fill=mu)
     # dünne Linie im Markenverlauf
     gl = M.brand_grad(64, 4).convert('RGBA'); im.alpha_composite(gl, (x0, 250))
     f = M.F('semi', 19); y = 272; x = x0
