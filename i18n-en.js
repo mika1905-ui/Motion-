@@ -1,5 +1,6 @@
 /* Englisches Wörterbuch für i18n.js – Schlüssel: deutscher Text (wie er auf der Seite steht), Wert: englischer Text. */
 window.I18N_EN = {
+"Beispielwerte · „Vorher“ ist eine nachgebaute, typische Makler-Seite, LINDENHOF ein <a href=\"projekte/lindenhof/\">Konzeptprojekt</a>.": "Sample values · “Before” is a recreated, typical estate agent site, LINDENHOF is a <a href=\"projekte/lindenhof/\">concept project</a>.",
 "Live-Rundgang": "Live tour",
 "Die Seite <mark>in Aktion</mark>.": "The site <mark>in action</mark>.",
 "Klicken, wischen, zusammenstellen: So fühlt sich scrollwerk.de an – am Computer, am Tablet und am Handy.": "Click, swipe, put it together: this is how scrollwerk.de feels – on a computer, tablet and phone.",
