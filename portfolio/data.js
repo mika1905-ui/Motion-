@@ -54,7 +54,7 @@ window.PROJECTS = [
   { id: 'schwarzstich', kind: 'web', branche: 'mode', title: 'Schwarzstich', sub: 'Tattoo-Studio · Website', color: '#e0261b', featured: true,
     live: 'projekte/schwarzstich/', images: ['img/schwarzstich-1.webp', 'img/schwarzstich-2.webp', 'img/schwarzstich-3.webp'], mobile: 'img/schwarzstich-mobile.webp',
     text: 'Düstere, kraftvolle Website für ein Tattoo-Atelier: Blackletter-Branding, laufendes Stil-Band (Fineline bis Japanese), Bereiche für Stile, Arbeiten und Team sowie ein direkter Weg zur Terminanfrage mit Ideen-Upload.',
-    tags: ['Branding', 'Galerie', 'Terminanfrage', 'Mobile first'], note: 'Konzeptprojekt mit fiktiver Marke.' },
+    tags: ['Branding', 'Galerie', 'Terminanfrage', 'Responsive'], note: 'Konzeptprojekt mit fiktiver Marke.' },
   { id: 'lumyx', kind: 'web', branche: 'gesundheit', title: 'Lumyx', sub: 'SaaS-Website · KI-Praxistelefon', color: '#3ecfa0', light: true, featured: true,
     live: 'projekte/lumyx/', images: ['img/lumyx-1.webp', 'img/lumyx-2.webp', 'img/lumyx-3.webp'], mobile: 'img/lumyx-mobile.webp',
     text: 'Ruhig, klinisch sauber, vertrauenswürdig: dezentes 3D-Linienband, funktionierende Telefon-Demo mit Sprachausgabe, Praxis-Dashboard, Ersparnis-Rechner und Preis-Umschalter.',
@@ -87,7 +87,7 @@ window.PRICES = {
     { name: 'Kampagne', price: 990, unit: '', text: 'Fünf zusammengehörige Clips für eine Eröffnung, einen Launch oder eine Aktion.', list: ['5 Spots', 'Alle Formate', 'Untertitel', 'Thumbnail-Set'] },
   ]},
   web: { label: 'Webseiten', items: [
-    { name: 'Onepager', price: 690, unit: '', text: 'Eine einzige, gut aufgebaute Seite mit allem, was Kunden wissen müssen – perfekt für den Start.', list: ['1 Seite, mehrere Bereiche', 'Kontaktformular', 'Mobil optimiert', 'Hosting-Setup'] },
+    { name: 'Onepager', price: 690, unit: '', text: 'Eine einzige, gut aufgebaute Seite mit allem, was Kunden wissen müssen – perfekt für den Start.', list: ['1 Seite, mehrere Bereiche', 'Kontaktformular', 'Für Handy & Desktop', 'Hosting-Setup'] },
     { name: 'Website', price: 1290, unit: '', badge: 'Beliebt', text: 'Firmen-Website mit mehreren Unterseiten, individuell programmiert und schnell geladen.', list: ['Bis 5 Seiten', 'Kontaktformular', 'SEO-Basics', 'Impressum & Datenschutz eingebunden'] },
     { name: '3D-Website', price: 1990, unit: '', text: 'Markenseite mit 3D-Szene, die sich beim Scrollen bewegt – für Produkte, die auffallen sollen.', list: ['Bis 5 Bereiche', '3D-Szene', 'Kontaktformular', 'SEO-Basics'] },
     { name: 'Online-Shop', price: 2490, unit: '', text: 'Shop mit sicherer Zahlung (Karte, PayPal, Apple Pay) über Stripe oder Shopify.', list: ['Produktseiten', 'Warenkorb & Checkout', 'Rechtstexte-Einbindung', 'Einweisung'] },

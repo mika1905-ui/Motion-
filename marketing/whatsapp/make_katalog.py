@@ -180,8 +180,8 @@ def v_social(im, box):
 # (Nr, Kollektion-Kicker, Titel, Preiszeile, Stichpunkte, Motiv, Konzept-Hinweis)
 ITEMS = [
     ('01', 'Kostenlos', 'Gratis-Erstgespräch', '0 € · 15 Min.', ['Telefon oder Video', 'Ehrliche Einschätzung', 'Festpreis-Angebot'], v_talk, ''),
-    ('02', 'Kostenlos', 'Website-Sofort-Check', '0 € · 1 Minute', ['Ladezeit', 'Handy-Ansicht', 'Google'], v_check, ''),
-    ('03', 'Websites', 'Onepager', 'ab 690 €', ['Eine starke Seite', 'Kontaktformular', 'Mobil optimiert'], v_web('beschte-1.webp', 'beschte-mobile.webp'), 'Konzept Beschte'),
+    ('02', 'Kostenlos', 'Website-Sofort-Check', '0 € · 1 Minute', ['Ladezeit', 'Handy & Desktop', 'Google'], v_check, ''),
+    ('03', 'Websites', 'Onepager', 'ab 690 €', ['Eine starke Seite', 'Kontaktformular', 'Handy & Desktop'], v_web('beschte-1.webp', 'beschte-mobile.webp'), 'Konzept Beschte'),
     ('04', 'Websites', 'Website', 'ab 1.290 €', ['Bis 5 Seiten', 'SEO-Basics', 'Schnell geladen'], v_web('lindenhof-1.webp', 'lindenhof-mobile.webp'), 'Konzept LINDENHOF'),
     ('05', 'Websites', 'Online-Shop', 'ab 2.490 €', ['Karte, PayPal, Apple Pay', 'Produktseiten', 'Einweisung'], v_web('aurene-1.webp', 'aurene-mobile.webp'), 'Konzept AURÈNE'),
     ('06', 'Websites', 'Website-Betreuung', 'ab 29 € / Monat', ['Hosting & Domain', 'Updates & Backups', 'Monatlich kündbar'], v_care, 'Konzept LINDENHOF'),

@@ -17,14 +17,14 @@
     'render-blocking-resources': ['Dateien blockieren den Seitenaufbau', 'Der Browser muss erst Skripte und Styles laden, bevor er etwas zeigt.', 'Wichtiges direkt einbetten, den Rest später laden.'],
     'uses-optimized-images': ['Bilder sind unnötig groß', 'Die Fotos kosten Ladezeit und Datenvolumen.', 'Bilder komprimieren und passend zuschneiden.'],
     'modern-image-formats': ['Bilder im veralteten Format', 'JPG/PNG statt modernem WebP/AVIF – meist doppelt so schwer.', 'Bilder in WebP oder AVIF ausliefern.'],
-    'uses-responsive-images': ['Zu große Bilder fürs Handy', 'Das Handy lädt Desktop-Bilder herunter.', 'Für jede Bildschirmgröße die passende Bildgröße.'],
+    'uses-responsive-images': ['Bilder größer als nötig', 'Die Seite lädt Bilder in viel höherer Auflösung, als angezeigt wird.', 'Für jede Bildschirmgröße die passende Bildgröße.'],
     'offscreen-images': ['Alle Bilder laden sofort', 'Auch Bilder ganz unten werden direkt geladen.', 'Bilder erst laden, wenn man hinscrollt.'],
     'unused-javascript': ['Unnötiger Code wird mitgeladen', 'Ein großer Teil des JavaScripts wird gar nicht gebraucht.', 'Baukasten-Ballast und alte Plugins entfernen.'],
     'unused-css-rules': ['Unnötige Styles bremsen', 'Viel CSS wird geladen, aber nicht genutzt.', 'Nur das CSS laden, das die Seite braucht.'],
     'server-response-time': ['Der Server antwortet langsam', 'Schon die erste Antwort des Servers dauert zu lange.', 'Schnelleres Hosting oder Caching.'],
     'uses-text-compression': ['Dateien werden nicht komprimiert', 'Texte, Skripte und Styles gehen unkomprimiert übers Netz.', 'Komprimierung (gzip/brotli) auf dem Server aktivieren.'],
     'uses-long-cache-ttl': ['Wiederkehrende Besucher laden alles neu', 'Der Browser darf kaum etwas zwischenspeichern.', 'Sinnvolle Cache-Zeiten einstellen.'],
-    'total-byte-weight': ['Die Seite ist sehr schwer', 'Insgesamt {v} – am Handy mit schwachem Netz eine Geduldsprobe.', 'Bilder, Videos und Skripte verschlanken.'],
+    'total-byte-weight': ['Die Seite ist sehr schwer', 'Insgesamt {v} – unterwegs im Mobilfunknetz oder mit schwachem WLAN eine Geduldsprobe.', 'Bilder, Videos und Skripte verschlanken.'],
     'third-party-summary': ['Fremd-Dienste bremsen die Seite', 'Externe Widgets, Tracker oder Plugins kosten Ladezeit.', 'Nur behalten, was wirklich gebraucht wird.'],
     'dom-size': ['Die Seite ist überladen', 'Sehr viele Elemente – das macht sie langsam und schwer zu pflegen.', 'Aufbau vereinfachen.'],
     'viewport': ['Nicht fürs Handy eingerichtet', 'Die Seite skaliert am Handy nicht richtig.', 'Mobile Darstellung einrichten.'],
@@ -60,12 +60,12 @@
         <input id="icUrl" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="deine-website.de" required></label>
       <button class="btn" type="submit" id="icGo">Jetzt prüfen</button>
     </form>
-    <p class="ic-note">Kostenlos, ohne Anmeldung. Gemessen wird wie mit einem Handy über Google PageSpeed Insights – dabei wird die eingegebene Adresse an Google übertragen (<a href="datenschutz.html#sofort-check">Datenschutz</a>).</p>
+    <p class="ic-note">Kostenlos, ohne Anmeldung. Gemessen werden Handy- und Desktop-Ansicht über Google PageSpeed Insights – dabei wird die eingegebene Adresse an Google übertragen (<a href="datenschutz.html#sofort-check">Datenschutz</a>).</p>
     <div class="ic-out" id="icOut" aria-live="polite"></div>`;
   const form = host.querySelector('#icForm'), inp = host.querySelector('#icUrl'), out = host.querySelector('#icOut'), go = host.querySelector('#icGo');
 
   const loading = url => {
-    const steps = ['Seite wird aufgerufen …', 'Handy-Ansicht wird gemessen …', 'Ladezeit wird ausgewertet …', 'Google-Faktoren werden geprüft …', 'Ergebnis wird aufbereitet …'];
+    const steps = ['Seite wird aufgerufen …', 'Handy- und Desktop-Ansicht werden gemessen …', 'Ladezeit wird ausgewertet …', 'Google-Faktoren werden geprüft …', 'Ergebnis wird aufbereitet …'];
     out.innerHTML = `<div class="ic-load"><div class="ic-spin"></div><div><b>${esc(new URL(url).hostname)}</b><span id="icStep">${steps[0]}</span><small>Dauert meist 15–40 Sekunden.</small></div></div>`;
     let i = 0; const st = out.querySelector('#icStep');
     return setInterval(() => { i = Math.min(steps.length - 1, i + 1); st.textContent = steps[i]; }, 6000);
@@ -84,33 +84,40 @@
     const z = f.querySelector('[name=Ziel]'); if (z && summary) z.value = summary;
   });
 
-  const run = async url => {
-    go.disabled = true; const timer = loading(url);
+  const measure = async (url, strategy) => {
+    const q = new URLSearchParams({ url, strategy, locale: 'de' });
+    CAT.forEach(([c]) => q.append('category', c));
+    if (C.psiKey) q.set('key', C.psiKey);
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 90000);
     try {
-      const q = new URLSearchParams({ url, strategy: 'mobile', locale: 'de' });
-      CAT.forEach(([c]) => q.append('category', c));
-      if (C.psiKey) q.set('key', C.psiKey);
-      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 90000);
       const res = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?' + q, { signal: ctl.signal });
-      clearTimeout(to);
       const j = await res.json();
       if (!res.ok || j.error) {
         const m = (j.error && j.error.message) || '';
         throw new Error(res.status === 429 || /quota/i.test(m) ? 'Der Prüfdienst ist gerade ausgelastet.' : /FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|resolve/i.test(m) ? 'Die Seite war nicht erreichbar – stimmt die Adresse?' : 'Die Seite konnte nicht gemessen werden.');
       }
-      render(url, j.lighthouseResult);
+      return j.lighthouseResult;
+    } catch (e) { throw e.name === 'AbortError' ? new Error('Die Messung hat zu lange gedauert.') : e; }
+    finally { clearTimeout(to); }
+  };
+  const run = async url => {
+    go.disabled = true; const timer = loading(url);
+    try {
+      const [m, d] = await Promise.allSettled([measure(url, 'mobile'), measure(url, 'desktop')]);
+      if (m.status === 'rejected' && d.status === 'rejected') throw m.reason;
+      render(url, { mobile: m.value || null, desktop: d.value || null });
     } catch (e) {
-      fail(url, e.name === 'AbortError' ? 'Die Messung hat zu lange gedauert.' : e.message || 'Unbekannter Fehler.');
+      fail(url, e.message || 'Unbekannter Fehler.');
     } finally { clearInterval(timer); go.disabled = false; }
   };
 
-  const render = (url, lh) => {
+  const panel = (url, lh, mode, hidden) => {
     const A = lh.audits || {}, cats = lh.categories || {};
     const sc = Object.fromEntries(CAT.map(([k]) => [k, cats[k] ? Math.round((cats[k].score || 0) * 100) : null]));
     const perf = sc.performance ?? 0;
     const verdict = perf >= 90 && (sc.seo ?? 100) >= 90 ? ['Stark!', 'Deine Seite ist technisch gut aufgestellt. Jetzt geht es um Wirkung: Bringt sie auch Anfragen?']
       : perf >= 50 ? ['Da geht noch einiges.', 'Deine Seite funktioniert – aber sie verschenkt Besucher. Die drei größten Bremsen findest du unten.']
-      : ['Hier verlierst du Kunden.', 'Am Handy ist deine Seite deutlich zu langsam. Viele Besucher springen ab, bevor sie dein Angebot überhaupt sehen.'];
+      : ['Hier verlierst du Kunden.', (mode === 'mobile' ? 'Am Handy' : 'Am Desktop') + ' ist deine Seite deutlich zu langsam. Viele Besucher springen ab, bevor sie dein Angebot überhaupt sehen.'];
     const lcp = A['largest-contentful-paint'], cls = A['cumulative-layout-shift'], tbw = A['total-byte-weight'];
     const dv = a => { if (!a) return '–'; if (a === tbw) { const n = a.numericValue || (parseFloat(String(a.displayValue || '').replace(/[^\d,]/g, '').replace(',', '.')) * 1024); return n ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : String(a.displayValue || '–').replace(/^[^:]*:\s*/, ''); } return a.displayValue || '–'; };
     const metric = (a, label, good) => a ? `<div class="ic-m"><b style="color:${col(Math.round((a.score || 0) * 100))}">${esc(dv(a))}</b><span>${label}</span><small>${good}</small></div>` : '';
@@ -121,13 +128,14 @@
     const seen = new Set(); const top = [];
     for (const it of issues) { const k = T[it.id][0]; if (seen.has(k)) continue; seen.add(k); top.push(it); if (top.length === 3) break; }
     const shot = A['final-screenshot'] && A['final-screenshot'].details && A['final-screenshot'].details.data;
-    const summary = `Sofort-Check: Ladezeit ${sc.performance ?? '–'}/100, Google ${sc.seo ?? '–'}/100${lcp ? `, Hauptinhalt nach ${lcp.displayValue}` : ''}. Größte Probleme: ${top.map(t => T[t.id][0]).join('; ') || 'keine großen'}.`;
-    out.innerHTML = `
-      <div class="ic-res">
+    const summary = `${mode === 'mobile' ? 'Handy' : 'Desktop'}: Ladezeit ${sc.performance ?? '–'}/100, Google ${sc.seo ?? '–'}/100${lcp ? `, Hauptinhalt nach ${lcp.displayValue}` : ''}. Größte Probleme: ${top.map(t => T[t.id][0]).join('; ') || 'keine großen'}.`;
+    const dev = mode === 'mobile' ? 'am Handy' : 'am Desktop';
+    return { summary, html: `
+      <div class="ic-panel" data-mode="${mode}"${hidden ? ' hidden' : ''}>
         <div class="ic-top">
-          ${shot ? `<div class="ic-phone"><img src="${shot}" alt="So sieht ${esc(new URL(url).hostname)} am Handy aus"></div>` : ''}
+          ${shot ? `<div class="${mode === 'mobile' ? 'ic-phone' : 'ic-laptop'}"><img src="${shot}" alt="So sieht ${esc(new URL(url).hostname)} ${dev} aus"></div>` : ''}
           <div class="ic-sum">
-            <p class="ic-host">${esc(new URL(url).hostname)} · gemessen wie am Handy</p>
+            <p class="ic-host">${esc(new URL(url).hostname)} · gemessen ${dev}</p>
             <h3>${verdict[0]}</h3><p class="ic-verdict">${verdict[1]}</p>
             <div class="ic-scores">${CAT.map(([k, l]) => sc[k] == null ? '' : `<div class="ic-ring" style="--p:${sc[k]};--c:${col(sc[k])}"><b>${sc[k]}</b><span>${l}</span></div>`).join('')}</div>
           </div>
@@ -140,13 +148,28 @@
         ${top.length ? `<h4 class="ic-h">Die ${top.length === 1 ? 'größte Bremse' : `${top.length} größten Bremsen`}</h4>
         <ol class="ic-issues">${top.map((t, i) => { const [h, what, fix] = T[t.id]; return `<li><i>${i + 1}</i><div><b>${esc(h)}</b><p>${esc(what.replace('{v}', t.id === 'total-byte-weight' ? dv(tbw) : t.a.displayValue || ''))}</p><small><em>Lösung:</em> ${esc(fix)}</small></div></li>`; }).join('')}</ol>
         ${issues.length > 3 ? `<p class="ic-more">+ ${issues.length - 3} weitere Punkte gefunden.</p>` : ''}` : `<p class="ic-verdict">Keine großen technischen Bremsen gefunden. 👏</p>`}
+      </div>` };
+  };
+
+  const render = (url, R) => {
+    const modes = ['mobile', 'desktop'].filter(m => R[m]);
+    const P = modes.map((m, i) => panel(url, R[m], m, i > 0));
+    const summary = 'Sofort-Check – ' + P.map(p => p.summary).join(' | ');
+    const score = m => { const c = R[m] && R[m].categories && R[m].categories.performance; return c ? Math.round((c.score || 0) * 100) : null; };
+    out.innerHTML = `
+      <div class="ic-res">
+        ${modes.length > 1 ? `<div class="ic-tabs" role="tablist" aria-label="Ergebnis für">${modes.map((m, i) => `<button type="button" role="tab" data-mode="${m}" aria-selected="${!i}">${m === 'mobile' ? 'Handy' : 'Desktop'} <i style="--c:${col(score(m))}">${score(m)}</i></button>`).join('')}</div>`
+          : `<p class="ic-only">Nur ${modes[0] === 'mobile' ? 'die Handy-Ansicht' : 'die Desktop-Ansicht'} konnte gemessen werden – die andere Messung war gerade nicht möglich.</p>`}
+        ${P.map(p => p.html).join('')}
         <div class="ic-cta">
           <div><b>Soll ich das für dich fixen?</b><span>Du bekommst einen kostenlosen Fix-Plan als kurzes Video – mit Festpreis, falls du es umsetzen lassen willst.</span></div>
           <a class="btn" href="#form" data-prefill>Kostenlosen Fix-Plan anfordern →</a>
         </div>
         <button class="ic-again" type="button">Andere Seite prüfen</button>
-        <p class="ic-src">Messwerte: Google PageSpeed Insights (Lighthouse), Handy-Simulation. Werte schwanken je nach Messung leicht.</p>
+        <p class="ic-src">Messwerte: Google PageSpeed Insights (Lighthouse), Handy- und Desktop-Simulation. Werte schwanken je nach Messung leicht.</p>
       </div>`;
+    const tabs = [...out.querySelectorAll('.ic-tabs button')], panels = [...out.querySelectorAll('.ic-panel')];
+    tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === t)); panels.forEach(p => p.hidden = p.dataset.mode !== t.dataset.mode); }));
     prefillLink(out.querySelector('[data-prefill]'), url, summary);
     out.querySelector('.ic-again').addEventListener('click', () => { out.innerHTML = ''; inp.value = ''; inp.focus(); });
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });

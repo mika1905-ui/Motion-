@@ -50,7 +50,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 - **Nr.:** SW-02
 - **Link:** https://scrollwerk.de/check.html
 - **Beschreibung:**
-> Wie gut ist deine Website wirklich? Adresse eingeben und in rund einer Minute siehst du: Ladezeit, Handy-Ansicht, Google-Auffindbarkeit und Sicherheit – in verständlichen Worten statt Fachchinesisch. Mit einem konkreten Plan, was sich verbessern lässt. Kostenlos und ohne Anmeldung.
+> Wie gut ist deine Website wirklich? Adresse eingeben und in rund einer Minute siehst du für Handy und Desktop: Ladezeit, Darstellung, Google-Auffindbarkeit und Sicherheit – in verständlichen Worten statt Fachchinesisch. Mit einem konkreten Plan, was sich verbessern lässt. Kostenlos und ohne Anmeldung.
 
 ## 2 · Websites
 
@@ -62,7 +62,7 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 - **Beschreibung:**
 > Startpreis – Festpreis nach dem Gespräch.
 > Eine einzige, gut aufgebaute Seite mit allem, was Kunden wissen müssen – perfekt für den Start.
-> Inklusive: mehrere Bereiche auf einer Seite, Kontaktformular, für Handy optimiert, Hosting-Setup.
+> Inklusive: mehrere Bereiche auf einer Seite, Kontaktformular, sauber auf Handy, Tablet und Desktop, Hosting-Setup.
 > Dauer: ca. 1 Woche.
 
 ### 04 · Website
