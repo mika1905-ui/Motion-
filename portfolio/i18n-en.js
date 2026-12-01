@@ -385,6 +385,9 @@ window.I18N_EN = {
 "Machst du auch Fotos und Videos?": "Do you also do photos and videos?",
 "Videos und Reels mache ich selbst, für Fotoshootings vor Ort arbeite ich mit Fotografen zusammen.": "I make videos and reels myself; for on-site photo shoots I work with photographers.",
 /*BRANCHEN-ENDE*/
+"Im Mittelpunkt stehen": "The focus is on",
+"<b>Websites</b>: Onepager ab 690 €, Website ab 1.290 €, Online-Shop ab 2.490 €, 3D-Website ab 1.990 €": "<b>Websites</b>: one-pager from €690, website from €1,290, online shop from €2,490, 3D website from €1,990",
+"<b>Betreuung</b>: ab 29 € / Monat": "<b>Care</b>: from €29 / month",
 "<b>Logo &amp; Branding</b> – damit Schild, Website und Instagram nach einem Betrieb aussehen: Logo ab 290 €, komplettes Branding-Paket mit Farben, Schriften und Vorlagen ab 690 €. Du bekommst alle Dateien (SVG, PNG, PDF) und alle Nutzungsrechte.": "<b>Logo &amp; branding</b> – so your sign, website and Instagram look like one business: logo from €290, complete branding package with colours, fonts and templates from €690. You get all files (SVG, PNG, PDF) and full usage rights.",
 "Eine laufende <b>Social-Media-Betreuung</b> biete ich nicht an – mein Fokus ist deine Website. Was ich dafür mache: einzelne <b>Werbeclips</b> für Reels und TikTok ab 249 €, die zu deiner Seite passen.": "I don't offer ongoing <b>social media management</b> – my focus is your website. What I do instead: individual <b>ad clips</b> for Reels and TikTok from €249 that match your site.",
 "<b>Erklär- und Produktvideos</b> biete ich nicht an – ich konzentriere mich auf Websites. Was es gibt: kurze <b>Werbeclips</b> (10–20 Sekunden) für Website, Reels und TikTok ab 249 €.": "I don't offer <b>explainer or product videos</b> – I focus on websites. What I do offer: short <b>ad clips</b> (10–20 seconds) for your website, Reels and TikTok from €249.",
