@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130u"></script>
+<script src="i18n.js?v=20261130v"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontakt & kostenloses Erstgespräch · Scrollwerk Bielefeld</title>
 <meta name="description" content="Projekt anfragen, per WhatsApp schreiben oder ein kostenloses 15-Minuten-Erstgespräch buchen. Antwort innerhalb von 24 Stunden.">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130u">
+<link rel="stylesheet" href="styles.css?v=20261130v">
 </head>
 <body data-page="kontakt">
 <main>
@@ -48,15 +48,12 @@
               <h3>Worum geht es?</h3>
               <div class="field"><span>Was brauchst du? <i>*</i></span>
                 <div class="pick" id="pickLeistung">
-                  <label><input type="checkbox" name="Leistung" value="Werbespot"><span><b>Werbespot</b><small>TikTok, Reels, Ads</small></span></label>
-                  <label><input type="checkbox" name="Leistung" value="Website"><span><b>Website</b><small>Onepager, Firmenseite, 3D</small></span></label>
-                  <label><input type="checkbox" name="Leistung" value="Chatbot"><span><b>Chatbot</b><small>FAQ- oder KI-Bot</small></span></label>
+                  <label><input type="checkbox" name="Leistung" value="Website"><span><b>Website</b><small>Onepager oder mehrere Seiten</small></span></label>
+                  <label><input type="checkbox" name="Leistung" value="Relaunch"><span><b>Relaunch</b><small>Alte Website erneuern</small></span></label>
                   <label><input type="checkbox" name="Leistung" value="Online-Shop"><span><b>Online-Shop</b><small>Mit Zahlung</small></span></label>
-                  <label><input type="checkbox" name="Leistung" value="Reel-Abo"><span><b>Reel-Abo</b><small>Monatlicher Content</small></span></label>
-                  <label><input type="checkbox" name="Leistung" value="Erklär- / Produktvideo"><span><b>Erklär- / Produktvideo</b><small>Animiert oder 3D</small></span></label>
+                  <label><input type="checkbox" name="Leistung" value="Werbeclip"><span><b>Werbeclip</b><small>Für Website, Reels, TikTok</small></span></label>
                   <label><input type="checkbox" name="Leistung" value="Logo &amp; Branding"><span><b>Logo &amp; Branding</b><small>Logo, Farben, Vorlagen</small></span></label>
-                  <label><input type="checkbox" name="Leistung" value="Social Media"><span><b>Social Media</b><small>Posts &amp; Reels für dich</small></span></label>
-                  <label><input type="checkbox" name="Leistung" value="Speisekarte"><span><b>Speisekarte</b><small>Digital mit QR-Code</small></span></label>
+                  <label><input type="checkbox" name="Leistung" value="Chatbot"><span><b>Chatbot</b><small>Beantwortet Fragen rund um die Uhr</small></span></label>
                   <label><input type="checkbox" name="Leistung" value="Betreuung"><span><b>Betreuung</b><small>Hosting &amp; Updates</small></span></label>
                   <label><input type="checkbox" name="Leistung" value="Noch unsicher"><span><b>Noch unsicher</b><small>Lass uns reden</small></span></label>
                 </div>
@@ -126,9 +123,9 @@
     </div>
   </section>
 </main>
-<script src="config.js?v=20261130u"></script>
-<script src="data.js?v=20261130u"></script>
-<script src="site.js?v=20261130u"></script>
+<script src="config.js?v=20261130v"></script>
+<script src="data.js?v=20261130v"></script>
+<script src="site.js?v=20261130v"></script>
 <script>
 (() => {
   const C = window.CONFIG, { esc } = window.SITE;
@@ -159,7 +156,7 @@
   if (q.get('check')) pre.push(q.get('check'));
   if (q.get('frage')) pre.push(`Meine Frage: ${q.get('frage')}`);
   if (pre.length) $('#msg').value = pre.join('\n') + '\n\n';
-  const lmap = { 'Online-Shop': 'Online-Shop', 'Werbespot': 'Werbespot', 'Website': 'Website', 'Chatbot': 'Chatbot', 'FAQ-Chatbot': 'Chatbot', 'KI-Chatbot': 'Chatbot', 'Reel-Abo': 'Reel-Abo', 'Onepager': 'Website', '3D-Website': 'Website', 'Social Spot': 'Werbespot', 'Produkt-Spot': 'Werbespot', 'Kampagne': 'Werbespot', 'Erklärvideo': 'Erklär- / Produktvideo', 'Produktvideo': 'Erklär- / Produktvideo', 'Logo': 'Logo & Branding', 'Branding-Paket': 'Logo & Branding', 'Logo & Branding': 'Logo & Branding', 'Social-Media-Kit': 'Logo & Branding', 'Social Media': 'Social Media', 'Social Starter': 'Social Media', 'Social Pro': 'Social Media', 'Profil-Setup': 'Social Media', 'Speisekarte': 'Speisekarte', 'Digitale Speisekarte': 'Speisekarte' };
+  const lmap = { 'Online-Shop': 'Online-Shop', 'Werbespot': 'Werbeclip', 'Werbeclip': 'Werbeclip', 'Website': 'Website', 'Relaunch': 'Relaunch', 'Chatbot': 'Chatbot', 'FAQ-Chatbot': 'Chatbot', 'Onepager': 'Website', '3D-Website': 'Website', 'Logo': 'Logo & Branding', 'Branding-Paket': 'Logo & Branding', 'Logo & Branding': 'Logo & Branding', 'Betreuung': 'Betreuung', 'Basic': 'Betreuung', 'Plus': 'Betreuung', 'Speisekarte': 'Website' };
   if (q.get('leistung') && lmap[q.get('leistung')]) document.querySelector(`input[name=Leistung][value="${lmap[q.get('leistung')]}"]`).checked = true;
   $('#herkunft').value = document.referrer ? new URL(document.referrer).pathname.split('/').pop() || 'Start' : 'direkt';
 

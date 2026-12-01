@@ -2,16 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130u"></script>
+<script src="i18n.js?v=20261130v"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karriere & Jobs in Bielefeld · Scrollwerk</title>
-<meta name="description" content="Arbeite mit Scrollwerk in Bielefeld: freie Mitarbeit in Vertrieb, Foto & Video oder Social Media – flexibel neben Studium oder Job.">
+<meta name="description" content="Arbeite mit Scrollwerk in Bielefeld: freie Mitarbeit in Vertrieb oder Foto & Video – flexibel neben Studium oder Job.">
 <link rel="canonical" href="https://scrollwerk.de/karriere.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scrollwerk">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Karriere & Jobs in Bielefeld · Scrollwerk">
-<meta property="og:description" content="Arbeite mit Scrollwerk in Bielefeld: freie Mitarbeit in Vertrieb, Foto & Video oder Social Media – flexibel neben Studium oder Job.">
+<meta property="og:description" content="Arbeite mit Scrollwerk in Bielefeld: freie Mitarbeit in Vertrieb oder Foto & Video – flexibel neben Studium oder Job.">
 <meta property="og:url" content="https://scrollwerk.de/karriere.html">
 <meta property="og:image" content="https://scrollwerk.de/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130u">
+<link rel="stylesheet" href="styles.css?v=20261130v">
 </head>
 <body data-page="karriere">
 <main>
@@ -35,7 +35,7 @@
   <section class="section-head">
     <div class="values">
       <div class="reveal"><i>⌖</i><b>Ort</b><p>Bielefeld &amp; remote – Treffen in der Stadt, Arbeit von überall.</p></div>
-      <div class="reveal"><i>◆</i><b>Bereiche</b><p>Motion Design, 3D, Webentwicklung, Content &amp; Social Media.</p></div>
+      <div class="reveal"><i>◆</i><b>Bereiche</b><p>Webentwicklung, Design, 3D und Video.</p></div>
       <div class="reveal"><i>✦</i><b>Was du bekommst</b><p>Echte Projekte fürs Portfolio, faire Bezahlung, kurze Wege, viel Freiheit.</p></div>
     </div>
   </section>
@@ -77,14 +77,14 @@
     </div>
   </section>
 </main>
-<script src="config.js?v=20261130u"></script>
-<script src="data.js?v=20261130u"></script>
-<script src="site.js?v=20261130u"></script>
+<script src="config.js?v=20261130v"></script>
+<script src="data.js?v=20261130v"></script>
+<script src="site.js?v=20261130v"></script>
 <script>
 (() => {
   const { esc } = window.SITE;
   const jobs = document.getElementById('jobs'), stelle = document.getElementById('stelle');
-  const areas = ['Initiativ – Motion Design', 'Initiativ – 3D / WebGL', 'Initiativ – Webentwicklung', 'Initiativ – Content & Social Media', 'Initiativ – Vertrieb & Kundenkontakt'];
+  const areas = ['Initiativ – Motion Design', 'Initiativ – 3D / WebGL', 'Initiativ – Webentwicklung', 'Initiativ – Vertrieb & Kundenkontakt'];
   if (JOBS.length) {
     jobs.innerHTML = JOBS.map((j, i) => `<details class="job reveal" ${i ? '' : 'open'}><summary><span><b>${esc(j.title)}</b><small>${esc(j.type)} · ${esc(j.hours)}</small></span><span class="add-btn" style="pointer-events:none">Details</span></summary>
       <div class="jb"><p>${esc(j.text)}</p>

@@ -66,7 +66,7 @@
     [/^(.+) ansehen →$/, (m, x) => `See ${part(x)} →`],
     [/^(.+) ansehen$/, (m, x) => `View ${part(x)}`],
     [/^Bild (\d+)$/, (m, n) => `Image ${n}`],
-    [/^(Video & Spots|Webseiten|Logo & Branding|Social Media|Chatbots & Tools|Pakete|Betreuung|Extra): (.+?)( entfernen)?$/, (m, c, x, r) => `${part(c)}: ${r ? 'remove ' : ''}${part(x)}`],
+    [/^(Video & Spots|Webseiten|Websites|Dazu passend|Logo & Branding|Social Media|Chatbots & Tools|Pakete|Betreuung|Extra): (.+?)( entfernen)?$/, (m, c, x, r) => `${part(c)}: ${r ? 'remove ' : ''}${part(x)}`],
     [/^<i>(.)<\/i> (.+)$/, (m, i, x) => `<i>${i}</i> ${part(x)}`],
     [/^<span class="no">(\d+)<\/span>(.+)$/, (m, n, x) => `<span class="no">${n}</span>${part(x)}`],
     [/^<em>Warum das wichtig ist<\/em>(.+)$/, (m, x) => `<em>Why it matters</em>${part(x)}`],

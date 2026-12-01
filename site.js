@@ -18,7 +18,7 @@ const NAV = [
       head: 'Arbeiten nach Branche', big: B.slice(0, 5).map(b => [`arbeiten.html#${b.id}`, b.name, count(b.id) ? `${count(b.id)} Projekt${count(b.id) > 1 ? 'e' : ''}` : 'Demnächst']),
       small: [['arbeiten.html', 'Alle Projekte'], ['arbeiten.html#spots', 'Nur Werbespots'], ['arbeiten.html#web', 'Nur Webseiten'], ['arbeiten.html#bots', 'Nur Chatbots'], ...B.slice(5).map(b => [`arbeiten.html#${b.id}`, b.name])] } },
   { href: 'leistungen.html', label: 'Leistungen', key: 'leistungen', flyout: {
-      head: 'Leistungen', big: [['leistungen.html#web', 'Web', 'Website · Online-Shop · 3D'], ['leistungen.html#spots', 'Video & Motion', 'Werbespots · Erklär- & Produktvideo'], ['leistungen.html#branding', 'Marke & Social', 'Logo · Branding · Social Media'], ['leistungen.html#chatbots', 'Tools', 'Chatbot · Speisekarte mit QR · Betreuung']],
+      head: 'Leistungen', big: [['leistungen.html#web', 'Websites', 'Onepager · Website · Relaunch'], ['leistungen.html#shop', 'Online-Shops', 'Stripe · Shopify'], ['leistungen.html#extras', 'Dazu passend', 'Werbeclip · Branding · Chatbot'], ['leistungen.html#betreuung', 'Betreuung', 'Hosting · Updates · Änderungen']],
       small: [['webdesign-kmu.html', 'Webdesign für KMU'], ['leistungen.html#ablauf', 'So läuft ein Projekt'], ['preise.html', 'Preise ansehen'], ['faq.html', 'Häufige Fragen']] } },
   { href: 'preise.html', label: 'Preise', key: 'preise', flyout: {
       head: 'Preise', big: [['pakete.html', 'Branchen-Pakete', 'Fertig geschnürt & konfigurierbar'], ['preise.html', 'Alle Preise', 'Startpreise für jede Leistung'], ['preise.html#rechner', 'Preisrechner', 'Was kostet mein Projekt?']],
