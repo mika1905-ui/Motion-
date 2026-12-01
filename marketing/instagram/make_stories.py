@@ -41,7 +41,7 @@ def title(im, txt, y, maxsize=104):
 
 # ── Projekte ──
 def projekte(D):
-    pick = [('vestier', 'IMMOBILIEN'), ('beschte', 'HANDWERK'), ('lamome', 'GASTRONOMIE'), ('aurene', 'ONLINE-SHOP'), ('redbull', '3D-PRODUKTSEITE')]
+    pick = [('vestier', 'IMMOBILIEN'), ('beschte', 'HANDWERK'), ('lindenhof', 'NEUBAU'), ('aurene', 'ONLINE-SHOP'), ('voltix', '3D-PRODUKTSEITE')]
     P = {p['id']: p for p in D['P']}
     n = len(pick)
     for i, (pid, kick) in enumerate(pick, 1):
@@ -55,7 +55,7 @@ def projekte(D):
         big = y < 640                                   # einzeilige Überschrift → mehr Platz für die Geräte
         M.laptop(im, img(p['images'][0]), 120, y + (130 if big else 100), 700 if big else 640)
         M.phone(im, img(p['mobile']), 720 if big else 700, y + (260 if big else 200), 250 if big else 215)
-        SPEC = {'redbull': 'Unbeauftragte Spec-Arbeit · keine Verbindung zu Red Bull', 'lamome': 'Unbeauftragtes Konzept · keine Verbindung zu La Môme Plage',
+        SPEC = {'voltix': 'Konzeptprojekt mit fiktiver Marke', 'lindenhof': 'Konzeptprojekt mit fiktiver Marke',
                 'beschte': 'Konzeptprojekt · Kontaktdaten sind Platzhalter', 'vestier': 'Konzeptprojekt mit fiktiver Marke', 'aurene': 'Konzeptprojekt mit fiktiver Marke'}
         if pid in SPEC:
             M.text(im, (64, 1390), SPEC[pid], 24, 'semi', (130, 130, 140))
@@ -67,9 +67,9 @@ def projekte(D):
 def spots(D):
     P = {p['id']: p for p in D['P']}
     d = os.path.join(OUT, 'spots'); os.makedirs(d, exist_ok=True)
-    order = ['scrollwerk', 'claude', 'gpt']
+    order = ['scrollwerk']
     for i, pid in enumerate(order, 1):
-        p = P[pid]; src = os.path.join(M.ROOT, 'portfolio', p['video']); dst = os.path.join(d, f'story-{i}-{pid}.mp4')
+        p = P[pid]; src = os.path.join(M.ROOT, 'portfolio', p['video'].split('?')[0]); dst = os.path.join(d, f'story-{i}-{pid}.mp4')
         if not p.get('wide'):
             shutil.copy(src, dst); continue
         # Querformat: unscharfer Hintergrund + Video mittig + Titel
@@ -89,10 +89,10 @@ def spots(D):
 # ── Preise ──
 def preise(D):
     PR = D['PR']
-    rows = [(PR['spots']['items'][0]['name'], PR['spots']['items'][0]['price'], ''), (PR['web']['items'][0]['name'], PR['web']['items'][0]['price'], ''),
-            (PR['web']['items'][1]['name'], PR['web']['items'][1]['price'], ''), (PR['web']['items'][3]['name'], PR['web']['items'][3]['price'], ''),
-            (PR['marke']['items'][0]['name'], PR['marke']['items'][0]['price'], ''), (PR['chatbots']['items'][0]['name'], PR['chatbots']['items'][0]['price'], ''),
-            (PR['chatbots']['items'][2]['name'], PR['chatbots']['items'][2]['price'], ''), (PR['social']['items'][0]['name'], PR['social']['items'][0]['price'], ' / Mon.')]
+    X, Wb = PR['extras']['items'], PR['web']['items']
+    rows = [(Wb[0]['name'], Wb[0]['price'], ''), (Wb[1]['name'], Wb[1]['price'], ''), (Wb[2]['name'], Wb[2]['price'], ''),
+            (X[0]['name'], X[0]['price'], ''), (X[1]['name'], X[1]['price'], ''), (X[3]['name'], X[3]['price'], ''),
+            ('Betreuung', PR['betreuung']['items'][0]['price'], ' / Mon.')]
     im = M.canvas(W, H, (0.5, 0.25), ga=80); head(im, 1, 2)
     M.pill(im, 'PREISE', 64, 400)
     M.text(im, (64, 490), 'Preise, die du\nvorher kennst.', 76, 'black', spacing=-2)
@@ -196,7 +196,7 @@ def ueber(D):
     M.pill(im, 'WARUM', 64, 400)
     M.text(im, (64, 490), 'Gute Arbeit\nverdient\nAufmerksamkeit.', 88, 'black', spacing=-4)
     bullets(im, ['Du schreibst direkt mit dem, der baut', 'Antwort auf jede Anfrage in 24 Stunden', 'Festes Angebot vor dem Start, keine Überraschungen',
-                 'Aus Bielefeld – vor Ort in OWL und remote'], 64, 860, W - 128, 40, 30)
+                 'Aus Bielefeld – deutschlandweit, per Video oder vor Ort'], 64, 860, W - 128, 40, 30)
     sticker(im, 1430, 'Link-Sticker hierhin ↓', 'Kostenloses Erstgespräch')
     save(im, 'ueber-mich', 2)
 

@@ -1,7 +1,25 @@
 {
  "vestier": {
+  "id": "vestier",
+  "brief": "Ein Makler im Luxussegment soll so hochwertig wirken wie seine Objekte – und vertrauliche Off-Market-Angebote nur gezielt zeigen.",
+  "why": [
+   "Viel Weißraum und große Fotos statt Textblöcke – das Objekt steht im Mittelpunkt.",
+   "Der Off-Market-Bereich ist bewusst gesperrt: Exklusivität wird zum Grund für die Anfrage.",
+   "Das Anfrageformular bietet drei klare Wege: kaufen, verkaufen, Off-Market."
+  ],
+  "kind": "web",
+  "branche": "immobilien",
   "title": "VÉSTIER",
   "sub": "Private Estates · Luxus-Immobilien",
+  "color": "#b89b6a",
+  "featured": true,
+  "live": "projekte/vestier/",
+  "images": [
+   "img/vestier-1.webp",
+   "img/vestier-2.webp",
+   "img/vestier-3.webp"
+  ],
+  "mobile": "img/vestier-mobile.webp",
   "text": "Edle Makler-Website im Apple-Stil: Hero mit Parallax, Objekt des Monats mit Scroll-Zoom, filterbarer Bestand mit Exposé-Ansicht, verschlüsseltes Off-Market-Portfolio, Team, Karriere, FAQ und Anfrageformular mit Kaufen/Verkaufen/Off-Market.",
   "tags": [
    "Immobilien",
@@ -9,52 +27,146 @@
    "Objektfilter",
    "Exposé-Ansicht"
   ],
-  "images": [
-   "img/vestier-1.webp",
-   "img/vestier-2.webp",
-   "img/vestier-3.webp"
-  ],
-  "mobile": "img/vestier-mobile.webp",
   "note": "Konzeptprojekt mit fiktiver Marke."
  },
+ "lindenhof": {
+  "id": "lindenhof",
+  "brief": "Ein Neubau, den es noch nicht gibt, soll sich wie eine Besichtigung anfühlen – damit Interessenten früh anfragen.",
+  "why": [
+   "Eine Scroll-Story vom Haus bis zur Dachterrasse ersetzt die klassische Bildergalerie.",
+   "Wohnungsliste mit Filter und Markierung im Gebäudebild: Man sieht sofort, wo die Wohnung liegt.",
+   "Die Exposé-Anfrage sitzt direkt an jeder Wohnung – kein langes Kontaktformular."
+  ],
+  "kind": "web",
+  "branche": "immobilien",
+  "title": "LINDENHOF",
+  "sub": "Neubau-Projekt · Wohnen am Johannisberg",
+  "color": "#9a7446",
+  "featured": true,
+  "live": "projekte/lindenhof/",
+  "images": [
+   "img/lindenhof-1.webp",
+   "img/lindenhof-2.webp",
+   "img/lindenhof-3.webp"
+  ],
+  "mobile": "img/lindenhof-mobile.webp",
+  "text": "Vermarktungsseite für ein Neubau-Projekt: Beim Scrollen geht man vom Haus über Lage und Fassade durch Wohnzimmer, Küche, Schlafzimmer und Bad bis auf die Dachterrasse – jedes Bild zoomt langsam und blendet weich ins nächste. Dazu Wohnungsliste mit Filter, Markierung im Gebäudebild und Exposé-Anfrage.",
+  "tags": [
+   "Konzept",
+   "Scroll-Story",
+   "Wohnungsfilter",
+   "Exposé-Anfrage"
+  ],
+  "note": "Konzeptprojekt mit fiktivem Bauvorhaben. Visualisierungen KI-generiert."
+ },
  "beschte": {
+  "id": "beschte",
+  "brief": "Ein Elektro-Meisterbetrieb soll schneller Aufträge und Bewerbungen bekommen – ohne dass jemand lange suchen muss.",
+  "why": [
+   "Notdienst und Telefonnummer stehen ganz oben, weil Handwerkskunden oft in Eile sind.",
+   "Bewerbung in zwei Minuten ohne Anschreiben – das senkt die Hürde für Fachkräfte.",
+   "Der Chat-Assistent nimmt Anfragen Schritt für Schritt auf, auch nach Feierabend."
+  ],
+  "kind": "web",
+  "branche": "handwerk",
   "title": "Elektrotechnik Beschte",
   "sub": "Elektro-Meisterbetrieb · Website & Chatbot",
-  "text": "Website für einen Elektro-Meisterbetrieb: 24/7-Notdienst prominent, neun Leistungsbereiche von Photovoltaik bis Wallbox, Karriere mit Stellen und 2-Minuten-Bewerbung, FAQ, Anfrageformular und Chat-Assistent „Volti“, der Anfragen Schritt für Schritt aufnimmt.",
-  "tags": [
-   "Handwerk",
-   "Chatbot",
-   "Karriere & Bewerbung",
-   "Anfrageformular"
-  ],
+  "color": "#FFC93C",
+  "featured": true,
+  "live": "projekte/beschte/",
   "images": [
    "img/beschte-1.webp",
    "img/beschte-2.webp",
    "img/beschte-3.webp"
   ],
   "mobile": "img/beschte-mobile.webp",
-  "note": "Kontaktdaten in dieser Vorschau durch Platzhalter ersetzt."
+  "text": "Website-Konzept für einen Elektro-Meisterbetrieb: 24/7-Notdienst prominent, neun Leistungsbereiche von Photovoltaik bis Wallbox, Karriere mit Stellen und 2-Minuten-Bewerbung, FAQ, Anfrageformular und Chat-Assistent „Volti“, der Anfragen Schritt für Schritt aufnimmt.",
+  "tags": [
+   "Konzept",
+   "Handwerk",
+   "Chatbot",
+   "Karriere & Bewerbung"
+  ],
+  "note": "Konzeptprojekt – nicht im Auftrag eines Betriebs entstanden. Kontaktdaten sind Platzhalter."
  },
- "redbull": {
-  "title": "Red Bull",
-  "sub": "3D-Produktseite · Spec-Arbeit",
-  "text": "Eine Dose, die man anfassen will: originale Slim-Can-Form in 3D, neun Sorten von Original über Zero bis zu den sieben Editions. Die Dose dreht sich beim Scrollen, öffnet die Lasche und versprüht Tropfen – und ein 24er Tray füllt sich Dose für Dose, in jeder Sorte.",
+ "speisekarte": {
+  "id": "speisekarte",
+  "brief": "Eine Speisekarte, die sich ohne Neudruck ändern lässt und Gästen am Tisch sofort hilft.",
+  "why": [
+   "Handy zuerst: große Tippflächen und Kategorien zum Wischen.",
+   "Vegan-, Vegetarisch- und Allergen-Filter ersparen Rückfragen beim Service.",
+   "„Jetzt geöffnet“ und Zweisprachigkeit für Laufkundschaft und Touristen."
+  ],
+  "kind": "web",
+  "branche": "gastro",
+  "title": "Café Weidenhof",
+  "sub": "Digitale Speisekarte mit QR-Code",
+  "color": "#b4532a",
+  "live": "projekte/speisekarte/",
+  "images": [
+   "img/speisekarte-1.webp",
+   "img/speisekarte-3.webp",
+   "img/speisekarte-2.webp"
+  ],
+  "mobile": "img/speisekarte-mobile.webp",
+  "text": "QR-Code auf den Tisch, Gäste scannen – fertig. Kategorien zum Wischen, Suche, Vegan- und Vegetarisch-Filter, Allergene, „Jetzt geöffnet“ nach Uhrzeit und Deutsch/Englisch auf Knopfdruck. Preise ändern ohne Neudruck.",
+  "tags": [
+   "QR-Code",
+   "Mobil zuerst",
+   "Zweisprachig"
+  ],
+  "note": "Demo mit fiktivem Café."
+ },
+ "voltix": {
+  "id": "voltix",
+  "brief": "Zeigen, wie eine 3D-Produktseite ein Getränk erlebbar macht – mit eigener, komplett gestalteter Marke.",
+  "why": [
+   "Die Dose reagiert aufs Scrollen: drehen, öffnen, Tropfen – das Produkt erzählt die Geschichte.",
+   "Der Sortenwechsel ändert Farbe und Stimmung der ganzen Seite.",
+   "Der 24er-Tray füllt sich Dose für Dose – Mengen werden greifbar."
+  ],
+  "kind": "web",
+  "branche": "food",
+  "title": "VOLTIX",
+  "sub": "3D-Produktseite · Energy Drink",
+  "color": "#5d6bff",
+  "featured": true,
+  "live": "projekte/voltix/",
+  "images": [
+   "img/voltix-1.webp",
+   "img/voltix-2.webp",
+   "img/voltix-3.webp"
+  ],
+  "mobile": "img/voltix-mobile.webp",
+  "text": "Eine Dose, die man anfassen will: eigene Energy-Drink-Marke mit Logo, Etikett und neun Sorten – komplett in 3D gebaut. Die Dose dreht sich beim Scrollen, öffnet die Lasche und versprüht Tropfen, und ein 24er Tray füllt sich Dose für Dose, in jeder Sorte.",
   "tags": [
    "Three.js",
-   "3D-Tray",
-   "Markenwechsel"
+   "Markendesign",
+   "3D-Tray"
   ],
-  "images": [
-   "img/redbull-3.webp",
-   "img/redbull-2.webp",
-   "img/redbull-1.webp"
-  ],
-  "mobile": "img/redbull-mobile.webp",
-  "note": "Unbeauftragte Spec-Arbeit, keine Verbindung zu Red Bull. Marken und Produktabbildungen gehören der Red Bull GmbH."
+  "note": "Konzeptprojekt mit fiktiver Marke."
  },
  "katerkit": {
+  "id": "katerkit",
+  "brief": "Ein augenzwinkerndes Produkt braucht einen Shop mit eigener Persönlichkeit – und einfache Bestellwege.",
+  "why": [
+   "Eine eigene Marke mit Humor statt eines austauschbaren Shop-Templates.",
+   "Der Hochzeits-Konfigurator berechnet Menge und Rabatt automatisch.",
+   "Ein Produktvergleich hilft bei der Entscheidung zwischen den Kits."
+  ],
+  "kind": "web",
+  "branche": "lifestyle",
   "title": "Kater Kit",
   "sub": "Online-Shop · Hangover-Kits",
+  "color": "#D7FF3D",
+  "featured": true,
+  "live": "projekte/kater-kit/",
+  "images": [
+   "img/katerkit-1.webp",
+   "img/katerkit-2.webp",
+   "img/katerkit-3.webp"
+  ],
+  "mobile": "img/katerkit-mobile.webp",
   "text": "Frecher Shop für „den Morgen danach“: Kategorien-Filter, Warenkorb, Hochzeits-Konfigurator mit Gästeanzahl und Mengenrabatt, Produktvergleich, eigenes Logo und Markenauftritt. Produktfotos im einheitlichen Studio-Look.",
   "tags": [
    "Online-Shop",
@@ -62,35 +174,144 @@
    "Konfigurator",
    "Branding"
   ],
-  "images": [
-   "img/katerkit-1.webp",
-   "img/katerkit-2.webp",
-   "img/katerkit-3.webp"
-  ],
-  "mobile": "img/katerkit-mobile.webp",
   "note": "Konzeptprojekt mit fiktiver Marke."
  },
  "aurene": {
+  "id": "aurene",
+  "brief": "Parfum lässt sich online nicht riechen – also muss die Seite die Stimmung transportieren.",
+  "why": [
+   "Jeder Duft hat eine eigene Bildwelt und Farbe, die beim Wechsel weich überblendet.",
+   "Kopf-, Herz- und Basisnote als Foto-Story erklären den Duft ohne Fachsprache.",
+   "Duftfinder und Discovery-Set senken die Hürde für den ersten Kauf."
+  ],
+  "kind": "web",
+  "branche": "mode",
   "title": "AURÈNE",
   "sub": "Maison de Parfum · Online-Shop",
-  "text": "Luxuriöser Parfum-Shop mit 3D-Flakon, der sich beim Scrollen dreht und die Duftnoten (Kopf, Herz, Basis) entfaltet. Farbwechsel je Duft, Duftfinder, Discovery-Set, Warenkorb und Cookie-Einwilligung.",
-  "tags": [
-   "3D-Flakon",
-   "Online-Shop",
-   "Duftfinder",
-   "Scroll-Animation"
-  ],
+  "color": "#c8a46a",
+  "featured": true,
+  "live": "projekte/aurene/",
   "images": [
    "img/aurene-1.webp",
    "img/aurene-2.webp",
    "img/aurene-3.webp"
   ],
   "mobile": "img/aurene-mobile.webp",
+  "text": "Luxuriöser Parfum-Shop im Kampagnen-Look: Jeder Duft hat sein eigenes Bild, das beim Wechsel weich überblendet. Beim Scrollen wandern Kopf-, Herz- und Basisnote als Foto-Story vorbei, dazu Duftfinder, Discovery-Set, Geschenkservice und Warenkorb.",
+  "tags": [
+   "Online-Shop",
+   "Foto-Story",
+   "Duftfinder",
+   "Scroll-Animation"
+  ],
+  "note": "Konzeptprojekt mit fiktiver Marke. Kampagnenbilder KI-generiert."
+ },
+ "scrollwerk": {
+  "id": "scrollwerk",
+  "brief": "Ein eigener Clip, der in den ersten zwei Sekunden hängen bleibt und zeigt, was eine moderne Website ausmacht.",
+  "why": [
+   "Der Hook zeigt ein Problem, das jeder kennt: die nicht angepasste Seite am Handy.",
+   "Schnitte exakt auf den Beat, Texte in der sicheren Zone von TikTok und Reels.",
+   "Das Ende führt zu einem klaren nächsten Schritt: dem Gratis-Check."
+  ],
+  "kind": "spot",
+  "branche": "tech",
+  "title": "Scrollwerk",
+  "sub": "Eigenwerbung für TikTok & Reels",
+  "format": "9:16 · 18 s",
+  "video": "video/scrollwerk-reel.mp4?v=2",
+  "poster": "img/spots/scrollwerk-reel.webp",
+  "color": "#6A3BFF",
+  "text": "Der eigene Werbeclip für TikTok und Reels: Hook mit einer typischen, nicht angepassten Makler-Seite, dann der Wechsel zum modernen Neubau-Auftritt, Zahlen im Vergleich und der Aufruf zum Gratis-Check – jeder Schnitt auf den Beat.",
+  "tags": [
+   "Hook in 2 s",
+   "Screen-Recording",
+   "Beat-Schnitt",
+   "Hochformat"
+  ],
+  "note": "Eigenes Projekt – Werbung für Scrollwerk selbst."
+ },
+ "schwarzstich": {
+  "id": "schwarzstich",
+  "brief": "Ein Tattoo-Studio soll online genauso eigen wirken wie seine Arbeiten – und Anfragen mit Ideen bekommen.",
+  "why": [
+   "Blackletter-Branding und eine dunkle Farbwelt passen zur Szene statt zum Standard-Look.",
+   "Das Stil-Band von Fineline bis Japanese zeigt die Bandbreite auf einen Blick.",
+   "Terminanfrage mit Ideen-Upload: Das Studio bekommt direkt alle Infos."
+  ],
+  "kind": "web",
+  "branche": "mode",
+  "title": "Schwarzstich",
+  "sub": "Tattoo-Studio · Website",
+  "color": "#e0261b",
+  "featured": true,
+  "live": "projekte/schwarzstich/",
+  "images": [
+   "img/schwarzstich-1.webp",
+   "img/schwarzstich-2.webp",
+   "img/schwarzstich-3.webp"
+  ],
+  "mobile": "img/schwarzstich-mobile.webp",
+  "text": "Düstere, kraftvolle Website für ein Tattoo-Atelier: Blackletter-Branding, laufendes Stil-Band (Fineline bis Japanese), Bereiche für Stile, Arbeiten und Team sowie ein direkter Weg zur Terminanfrage mit Ideen-Upload.",
+  "tags": [
+   "Branding",
+   "Galerie",
+   "Terminanfrage",
+   "Responsive"
+  ],
+  "note": "Konzeptprojekt mit fiktiver Marke."
+ },
+ "lumyx": {
+  "id": "lumyx",
+  "brief": "Ein Software-Produkt für Arztpraxen muss Vertrauen schaffen und den Nutzen sofort zeigen.",
+  "why": [
+   "Ruhige, klinisch saubere Gestaltung statt Tech-Effekten – passend für Praxen.",
+   "Eine funktionierende Telefon-Demo: Man hört, was das Produkt macht.",
+   "Der Ersparnis-Rechner übersetzt Funktionen in Zeit und Geld."
+  ],
+  "kind": "web",
+  "branche": "gesundheit",
+  "title": "Lumyx",
+  "sub": "SaaS-Website · KI-Praxistelefon",
+  "color": "#3ecfa0",
+  "light": true,
+  "featured": true,
+  "live": "projekte/lumyx/",
+  "images": [
+   "img/lumyx-1.webp",
+   "img/lumyx-2.webp",
+   "img/lumyx-3.webp"
+  ],
+  "mobile": "img/lumyx-mobile.webp",
+  "text": "Ruhig, klinisch sauber, vertrauenswürdig: dezentes 3D-Linienband, funktionierende Telefon-Demo mit Sprachausgabe, Praxis-Dashboard, Ersparnis-Rechner und Preis-Umschalter.",
+  "tags": [
+   "Interaktive Demo",
+   "Preisrechner",
+   "B2B"
+  ],
   "note": "Konzeptprojekt mit fiktiver Marke."
  },
  "assistent": {
+  "id": "assistent",
+  "brief": "Besucher sollen Antworten bekommen, ohne zu suchen – und direkt auf der passenden Seite landen.",
+  "why": [
+   "Antworten aus den echten Inhalten der Website, mit Preisen und Links.",
+   "Vorschlags-Chips für die häufigsten Fragen – niemand muss tippen.",
+   "Läuft im Browser ohne Datenweitergabe und ohne laufende Kosten."
+  ],
+  "kind": "bot",
+  "branche": "tech",
   "title": "Website-Assistent",
   "sub": "FAQ-Chatbot · Live auf dieser Seite",
+  "color": "#6A3BFF",
+  "featured": true,
+  "live": "#chat",
+  "images": [
+   "img/chatbot-v3-1.webp",
+   "img/chatbot-v3-2.webp"
+  ],
+  "mobile": "img/chatbot-v3-mobile.webp",
+  "ring": "img/chatbot-v3-panel.webp",
   "text": "Der Chat unten rechts: kennt alle Leistungen, Preise, Projekte und Abläufe dieser Website, gibt Schritt-für-Schritt-Anleitungen und leitet Besucher direkt zur richtigen Seite oder ins Formular. Läuft komplett im Browser – ohne laufende Kosten. So etwas baue ich auch für deine Website.",
   "tags": [
    "FAQ-Chatbot",
@@ -98,27 +319,34 @@
    "Anleitungen",
    "Datenschutzfreundlich"
   ],
-  "images": [
-   "img/chatbot-v2-1.webp",
-   "img/chatbot-v2-2.webp"
-  ],
-  "mobile": "img/chatbot-v2-mobile.webp",
   "note": "Eigenes Projekt – direkt hier live testen."
  },
- "lamome": {
-  "title": "La Môme Plage",
-  "sub": "Strandrestaurant · Cannes, La Croisette",
-  "text": "Neue Website für das Strandrestaurant an der Croisette.",
-  "tags": [
-   "Gastronomie",
-   "Zweisprachig",
-   "Reservierung"
+ "kryo": {
+  "id": "kryo",
+  "brief": "Ein Produkt aus dem Plastikregal soll so hochwertig wirken wie ein Tech-Launch.",
+  "why": [
+   "Eine 3D-Dose, die sich öffnet – das Produkt wird zum Erlebnis.",
+   "Jede Sorte hat eine eigene Farbe und Stärke-Skala für die schnelle Orientierung.",
+   "Die Altersabfrage steht vor dem Shop, weil das Produkt erst ab 18 ist."
   ],
+  "kind": "web",
+  "branche": "lifestyle",
+  "title": "KRYO",
+  "sub": "3D-Shop · Nicotine Pouches",
+  "color": "#4aa8ff",
+  "live": "projekte/kryo/",
   "images": [
-   "img/lamome-1.webp",
-   "img/lamome-2.webp",
-   "img/lamome-3.webp"
+   "img/kryo-1.webp",
+   "img/kryo-2.webp",
+   "img/kryo-3.webp"
   ],
-  "mobile": "img/lamome-mobile.webp"
+  "mobile": "img/kryo-mobile.webp",
+  "text": "Apple-Look für ein Produkt aus dem Plastikregal: Der Deckel hebt sich, 20 Pouches fliegen heraus, jede Sorte hat eigene Farbe. Dazu Stärke-Skala, Bundles, Warenkorb und Altersabfrage.",
+  "tags": [
+   "Three.js",
+   "Warenkorb",
+   "18+-Gate"
+  ],
+  "note": "Konzeptprojekt mit fiktiver Marke."
  }
 }

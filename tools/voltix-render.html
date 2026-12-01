@@ -1,0 +1,49 @@
+<!-- Render-Studio für VOLTIX-Produktbilder. Zum Benutzen nach portfolio/projekte/voltix/render.html kopieren, lokal öffnen (?ids=original&w=800&h=2000), danach wieder löschen. -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="css/fonts-jost.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { FLAVORS, createCan, labelTextures, studioEnvironment } from './js/can.js';
+import { loadLabelAssets } from './js/label.js';
+import { buildTray } from './js/tray.js';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 800, H = +q.get('h') || 2000, mode = q.get('mode') || 'can';
+const ids = (q.get('ids') || 'original').split(',');
+const rot = +(q.get('rot') || 0), tilt = +(q.get('tilt') || 0), drops = q.get('drops') !== '0', open = +(q.get('open') || 0);
+await loadLabelAssets();
+const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H; canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H, false);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.environment = studioEnvironment(r);
+const f0 = FLAVORS.find(f => f.id === ids[0]);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 4, 5); scene.add(key);
+const rimA = new THREE.PointLight(f0.glow, 40, 20, 1.6); rimA.position.set(2.6, 1.5, -2.5);
+const rimB = new THREE.PointLight(f0.glow, 25, 20, 1.6); rimB.position.set(-2.8, -1.2, -2); scene.add(rimA, rimB);
+const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 18), W / H, 0.1, 100);
+if (mode === 'tray') {
+  const t = buildTray(r, f0, { labelWidth: 2048 });
+  scene.add(t.group);
+  cam.fov = 26; cam.aspect = W / H; cam.updateProjectionMatrix();
+  cam.position.set(+(q.get('tx')||-7.2), 7.4, +(q.get('tz')||10.2)); cam.lookAt(0, 0.6, 0);
+  r.render(scene, cam); document.title = 'ready';
+  throw 'done';
+}
+const n = ids.length, gap = 1.12;
+ids.forEach((id, i) => {
+  const f = FLAVORS.find(x => x.id === id);
+  const c = createCan(labelTextures(f, r, 4096), { droplets: drops });
+  c.setOpen(open);
+  c.group.position.x = (i - (n - 1) / 2) * gap;
+  c.group.rotation.y = rot + (n > 1 ? (i - (n - 1) / 2) * -0.05 : 0);
+  c.group.rotation.z = tilt;
+  scene.add(c.group);
+});
+const dist = +(q.get('dist') || (n > 1 ? 4.2 + n * 1.05 : 9.2));
+cam.position.set(0, +(q.get('cy') || 0.15), dist); cam.lookAt(0, 0, 0);
+r.render(scene, cam);
+document.title = 'ready';
+</script></body></html>

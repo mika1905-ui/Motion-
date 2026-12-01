@@ -24,7 +24,7 @@ Alles zum Kopieren, in der Reihenfolge, in der du es eintragen solltest. Die Bil
 > Was ich umgesetzt habe:
 > • Marke von Grund auf: Name, Logo, Farbwelt und Claim „Hier hört das Scrollen auf.“
 > • Website scrollwerk.de – zweisprachig (DE/EN), Preisrechner, Chat-Assistent, Gratis-Check, optimiert auf Ladezeit und Google
-> • 13 Konzeptprojekte aus Immobilien, Gastronomie, Handwerk, Tattoo, Beauty und Produktmarken – jeweils mit Aufgabe, Designentscheidungen und Live-Version
+> • 12 Konzeptprojekte aus Immobilien, Gastronomie, Handwerk, Tattoo, Beauty und Produktmarken – jeweils mit Aufgabe, Designentscheidungen und Live-Version
 > • Werbeclips und Website-Demos für Instagram, TikTok und die Website
 > • Preis- und Angebotsstruktur mit Festpreisen
 >
@@ -70,7 +70,7 @@ Damit Scrollwerk auch ganz oben im Profil neben deinem Namen auftaucht.
 | **Medien** | Link `https://scrollwerk.de` |
 
 **Beschreibung:**
-> Aufbau von Scrollwerk – Webdesign aus Bielefeld (in Vorbereitung). Websites, Onepager und Online-Shops für Betriebe deutschlandweit, ergänzt um Werbeclips und Branding. Portfolio mit 13 Konzeptprojekten: scrollwerk.de
+> Aufbau von Scrollwerk – Webdesign aus Bielefeld (in Vorbereitung). Websites, Onepager und Online-Shops für Betriebe deutschlandweit, ergänzt um Werbeclips und Branding. Portfolio mit 12 Konzeptprojekten: scrollwerk.de
 
 ---
 

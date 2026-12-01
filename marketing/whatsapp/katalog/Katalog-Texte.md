@@ -1,6 +1,6 @@
 # WhatsApp-Business-Katalog – Scrollwerk
 
-23 Artikel in 6 Kollektionen. Für jeden Artikel gibt es ein Bild in diesem Ordner, z. B. `04-website.jpg`.
+19 Artikel in 4 Kollektionen. Für jeden Artikel gibt es ein Bild in diesem Ordner, z. B. `04-website.jpg`.
 
 ## So trägst du einen Artikel ein
 App: **Einstellungen → Unternehmenstools → Katalog → Neuer Artikel**
@@ -19,10 +19,8 @@ App: **Einstellungen → Unternehmenstools → Katalog → Neuer Artikel**
 Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einsortieren. Die Kollektionen sind:
 1. **Kostenlos**
 2. **Websites**
-3. **Werbeclips**
-4. **Chatbots & Tools**
-5. **Branding & Social Media**
-6. **Branchen-Pakete**
+3. **Dazu passend** (Werbeclip, Chatbot, Logo & Branding)
+4. **Branchen-Pakete**
 
 **Zum Preis:** Ins Preisfeld kommt immer der Startpreis. Das Feld „Aktionspreis“ bleibt leer: Ein durchgestrichener Preis wirkt wie eine Preissenkung und ist rechtlich heikel. Den Paketvorteil nennt stattdessen die Beschreibung („im Paket günstiger als einzeln, Einzelwert …“). Deshalb beginnt jede Beschreibung mit „Startpreis“.
 
@@ -100,38 +98,16 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 
 ## 3 · Werbeclips
 
-### 07 · Social Spot
-- **Bild:** `07-social-spot.jpg`
+### 07 · Werbeclip
+- **Bild:** `07-werbeclip.jpg`
 - **Preis:** 249
 - **Nr.:** SW-CLIP-01
 - **Link:** https://scrollwerk.de/preise.html
 - **Beschreibung:**
 > Startpreis – Festpreis nach dem Gespräch.
-> Ein kurzer Clip für Reels, TikTok oder Anzeigen, der in der ersten Sekunde hängen bleibt – mit Text und eigenem Sound.
-> Inklusive: 10–20 Sekunden, Hochformat 9:16, 2 Korrekturrunden.
+> Ein kurzer Clip für deine Website, Reels, TikTok oder Anzeigen, der in der ersten Sekunde hängen bleibt – mit Text und eigenem Sound.
+> Inklusive: 10–20 Sekunden, Hoch- oder Querformat, 2 Korrekturrunden.
 > Dauer: meist 3–5 Werktage.
-
-### 08 · Erklärvideo
-- **Bild:** `08-erklaervideo.jpg`
-- **Preis:** 690
-- **Nr.:** SW-CLIP-02
-- **Link:** https://scrollwerk.de/preise.html
-- **Beschreibung:**
-> Startpreis – Festpreis nach dem Gespräch.
-> Ein animiertes Video, das dein Angebot in 60 Sekunden verständlich macht – für Website, Social Media und Präsentationen.
-> Inklusive: Skript & Storyboard, Animation & Sound, Sprecher optional.
-
-### 09 · Reel-Abo (monatlich)
-- **Bild:** `09-reel-abo.jpg`
-- **Preis:** 690
-- **Nr.:** SW-CLIP-03
-- **Link:** https://scrollwerk.de/preise.html
-- **Beschreibung:**
-> Preis pro Monat, monatlich kündbar.
-> Jede Woche ein neuer Clip – vier pro Monat, alle im gleichen Look. Ideal für Gastro, Clubs und lokale Läden, die regelmäßig sichtbar sein wollen.
-> Inklusive: 4 Spots pro Monat, Planung, alle Clips im Hochformat.
-
-## 4 · Chatbots & Tools
 
 ### 10 · Chatbot für deine Website
 - **Bild:** `10-chatbot-fuer-deine-website.jpg`
@@ -145,18 +121,6 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 > KI-Chatbot ab 890 €: antwortet frei auf Basis deiner Inhalte.
 > Live ausprobieren: unten rechts auf scrollwerk.de.
 
-### 11 · Digitale Speisekarte
-- **Bild:** `11-digitale-speisekarte.jpg`
-- **Preis:** 290
-- **Nr.:** SW-BOT-02
-- **Link:** https://scrollwerk.de/preise.html
-- **Beschreibung:**
-> Startpreis – Festpreis nach dem Gespräch.
-> Deine Speisekarte fürs Handy – Gäste scannen den QR-Code am Tisch und sehen sofort alles. Preise änderst du ohne Neudruck.
-> Inklusive: druckfertige QR-Aufsteller, Vegan- & Allergen-Filter, Deutsch & Englisch, 3 Monate Änderungen.
-
-## 5 · Branding & Social Media
-
 ### 12 · Logo & Branding
 - **Bild:** `12-logo-branding.jpg`
 - **Preis:** 290
@@ -167,19 +131,6 @@ Danach im Katalog oben **Kollektion hinzufügen** antippen und die Artikel einso
 > Logo ab 290 €: 3 Entwürfe, 2 Korrekturrunden, Hell- & Dunkel-Version, alle Dateien (SVG, PNG, PDF).
 > Branding-Paket ab 690 €: Logo + Bildzeichen, Farben & Schriften, Visitenkarte & Briefpapier, Brand-Guide als PDF.
 > Die Nutzungsrechte gehen vollständig an dich.
-
-### 13 · Social-Media-Betreuung (monatlich)
-- **Bild:** `13-social-media-betreuung.jpg`
-- **Preis:** 390
-- **Nr.:** SW-BRAND-02
-- **Link:** https://scrollwerk.de/preise.html
-- **Beschreibung:**
-> Startpreis pro Monat, monatlich kündbar.
-> Ich plane, gestalte und poste – du gibst nur frei.
-> Social Starter 390 €/Monat: 8 Beiträge + 2 Reels, Redaktionsplan, Texte & Hashtags.
-> Social Pro 790 €/Monat: 12 Beiträge + 4 Reels, Stories, Antworten auf Kommentare, monatliche Auswertung.
-
-## 6 · Branchen-Pakete
 
 ### 14 · Paket Gastro
 - **Bild:** `14-paket-gastro.jpg`

@@ -2,10 +2,10 @@
 
 Alle Bilder liegen in diesem Ordner:
 - `profilbild.png` – Profilbild (nur das Zeichen, damit es auch im kleinen Kreis gut lesbar ist)
-- `highlights/` – 8 Highlight-Cover (Projekte, Spots, Preise, Ablauf, Kunden, Chatbot, Über mich, Karriere)
-- `stories-karriere/` – 5 Stories für das Highlight „Karriere“ (`python3 make_karriere.py` erzeugt sie neu aus den Stellen auf der Website)
-- `posts-fertig/01 … 09` – die ersten 9 Beiträge als **Karussell** (mehrere Bilder + `caption.txt`), **in dieser Reihenfolge posten** (01 zuerst). Dann stehen oben im Profil VÉSTIER, Beschte und Red Bull.
-- `stories/` – fertige Stories für **alle 8 Highlights** (Bilder + Spot-Videos), `python3 make_stories.py` erzeugt sie neu
+- `highlights/` – Highlight-Cover (Projekte, Spots, Preise, Ablauf, Chatbot, Über mich, Karriere). Das Cover „Kunden“ nicht verwenden, solange es keine echten Kundenstimmen gibt.
+- `stories-karriere/` – 4 Stories für das Highlight „Karriere“ (`python3 make_karriere.py` erzeugt sie neu aus den Stellen auf der Website)
+- `posts-fertig/01 … 09` – die ersten 9 Beiträge als **Karussell** (mehrere Bilder + `caption.txt`), **in dieser Reihenfolge posten** (01 zuerst). Dann stehen oben im Profil VÉSTIER, Beschte und VOLTIX.
+- `stories/` – fertige Stories für **alle 7 Highlights** (Bilder + Spot-Videos), `python3 make_stories.py` erzeugt sie neu
 - `reel-cover.png` – Titelbild für den TikTok-/Reel-Spot
 - `vorschau/profil-vorschau.png` – so sieht das Profil am Ende ungefähr aus
 
@@ -54,13 +54,13 @@ Webdesign aus Bielefeld – Websites, die Anfragen bringen.
 
 | Highlight | Cover | Stories (Ordner `stories/…`) | Link-Sticker |
 |---|---|---|---|
-| Projekte | projekte.png | `projekte/` – VÉSTIER, Beschte, La Môme, AURÈNE, Red Bull | jeweils Live-Seite des Projekts |
+| Projekte | projekte.png | `projekte/` – VÉSTIER, Beschte, LINDENHOF, AURÈNE, VOLTIX | jeweils Live-Seite des Projekts |
 | Spots | spots.png | Scrollwerk-Reel (`spots/final/scrollwerk-reel-1-song.mp4`) + Website-Demos Handy/Tablet/Desktop | → `scrollwerk.de` |
 | Preise | preise.png | `preise/` – Preisliste + Branchen-Pakete | Story 2 → `scrollwerk.de/pakete.html` |
 | Ablauf | ablauf.png | `ablauf/` – 4 Schritte | → `scrollwerk.de/kontakt.html#termin` |
 | Chatbot | chatbot.png | `chatbot/` – Chatbot + „Frag meinen Assistenten“ | Story 2 → Startseite (Chat unten rechts) |
 | Über mich | ueber-mich.png | `ueber-mich/` – Foto + Warum | Story 2 → `scrollwerk.de/kontakt.html#termin` |
-| Karriere | karriere.png | `karriere/` – 3 Stellen + Bewerbung | Story 5 → `scrollwerk.de/karriere.html` |
+| Karriere | karriere.png | `karriere/` – 2 Stellen + Bewerbung | Story 4 → `scrollwerk.de/karriere.html` |
 
 Alle Links laufen über deine Domain `scrollwerk.de`.
 
@@ -68,83 +68,7 @@ Alle Links laufen über deine Domain `scrollwerk.de`.
 
 ## 2. Die ersten 9 Beiträge – Captions
 
-Tipp: Am besten 3 Beiträge am ersten Tag (damit das Profil nicht leer wirkt), danach 3–4 pro Woche.
-Der TikTok-Spot geht zusätzlich als **Reel** raus (Cover: `reel-cover.png`).
-
-### 01 – Hi, ich bin Mika
-```
-Hi, ich bin Mika 👋
-
-20, BWL-Student an der FHM Bielefeld – und ich baue Websites, Werbespots und Chatbots für Betriebe, die online endlich so gut aussehen wollen, wie sie wirklich sind.
-
-Bei mir schreibst du direkt mit dem, der dein Projekt baut – mit fester Preisabsprache und Antwort innerhalb von 24 Stunden.
-
-Hier zeige ich dir ab jetzt meine Projekte, Tipps für deinen Auftritt und wie viel eine gute Website wirklich kostet.
-
-👉 Folgen, wenn du ein Unternehmen hast oder gründen willst.
-
-#webdesign #bielefeld #owl #selbstständig #gründer #website #werbespot #webdesigner #kleinunternehmen #marketing
-```
-
-### 02 – Preise
-```
-Was kostet eine Website? 💸
-
-Hier siehst du, wo meine Preise starten:
-• Social-Spot ab 249 €
-• Onepager ab 690 €
-• Website (bis 5 Seiten) ab 1.290 €
-• 3D-Website ab 1.990 €
-• Online-Shop ab 2.490 €
-• Chatbot ab 390 €
-• Betreuung ab 29 € / Monat
-
-Nach einem kostenlosen Erstgespräch bekommst du ein festes Angebot. Kein Stundenzettel, keine Überraschung.
-
-💬 Schreib „PREIS“ in die Kommentare und ich sag dir, was dein Projekt ungefähr kostet.
-
-#websitekosten #webdesign #website #preise #selbstständig #handwerk #bielefeld #owl #kleinunternehmer #onlinemarketing
-```
-
-### 03 – Ablauf
-```
-So läuft ein Projekt bei mir ab 👇
-
-01 Erstgespräch – 15–30 Minuten, kostenlos
-02 Festes Angebot – schriftlich, ohne Überraschungen
-03 Umsetzung – mit Zwischenständen zum Anklicken
-04 Launch – und danach bin ich weiter für dich da
-
-Antwort auf jede Anfrage innerhalb von 24 Stunden.
-
-Speicher dir den Beitrag, wenn du bald eine Website brauchst 📌
-
-#webdesign #website #ablauf #freelancer #bielefeld #owl #unternehmer #digitalisierung #webentwicklung
-```
-
-### 04 – AURÈNE
-```
-Parfum-Shop, der sich nach Luxus anfühlt ✨
-
-Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: Kampagnen-Look, Duftnoten als Foto-Story, Duftfinder, Warenkorb – und eine Seite, auf der man einfach länger bleiben will.
-
-Wischen für mehr Screens 👉
-
-#onlineshop #webdesign #parfum #luxus #ecommerce #shopdesign #3dwebsite #bielefeld #webdesigner
-```
-
-### 05 – La Môme Plage (Konzept)
-```
-Wie würde ich die Website eines Strandrestaurants in Cannes neu denken? 🌅
-
-Mein Konzept für La Môme Plage an der Croisette: Golden-Hour-Look, ein Tag zum Durchwischen vom ersten Café bis zum Feuerwerk über der Bucht, die ganze Karte online und Reservierung auf Französisch und Englisch.
-
-Unbeauftragtes Konzept – keine Verbindung zu La Môme Plage. Gemacht, um zu zeigen, was für Restaurants möglich ist.
-
-Wisch durch für mehr Screens 👉
-
-#restaurantwebsite #webdesign #gastronomie #cannes #cotedazur #konzept #website #bielefeld #scrollwerk
-```
+Die fertigen Captions stehen jeweils in `posts-fertig/<Post>/caption.txt` – einfach kopieren. Reihenfolge: 01 Vorstellung, 02 Preise, 03 Ablauf, 04 AURÈNE, 05 LINDENHOF, 06 Chatbot, 07 VOLTIX, 08 Beschte, 09 VÉSTIER.
 
 ## 4. Die ersten 2 Wochen
 
@@ -153,9 +77,9 @@ Wisch durch für mehr Screens 👉
 | 1 | 01, 02, 03 posten | „Neu hier“ + Umfrage |
 | 2 | Reel (TikTok-Spot) | Spot teilen + Link-Sticker |
 | 4 | 04 AURÈNE | Behind the Scenes vom Shop |
-| 6 | 05 La Môme Plage | Bildschirmaufnahme: durch den Tagesverlauf wischen |
+| 6 | 05 LINDENHOF | Bildschirmaufnahme: durch das Haus scrollen |
 | 8 | 06 Chatbot | Bildschirmaufnahme Chatbot |
-| 10 | 07 Red Bull | 3D-Dose in Aktion (Bildschirmaufnahme) |
+| 10 | 07 VOLTIX | 3D-Dose in Aktion (Bildschirmaufnahme) |
 | 12 | 08 Beschte | „So findet dich der Kunde bei Google“ |
 | 14 | 09 VÉSTIER | Erstgespräch-Aktion: „3 Plätze zum Startpreis“ |
 
@@ -166,18 +90,18 @@ Wisch durch für mehr Screens 👉
 ## 5. Rechtliches (wichtig in Deutschland)
 
 - **Impressum** muss vom Profil aus mit 2 Klicks erreichbar sein → im Link-Ziel (Portfolio-Footer) ist das Impressum verlinkt. ✅ Es braucht aber noch deine **echten Daten** (Name, Anschrift, E-Mail).
-- Spec-Arbeiten mit echten Marken (Red Bull, Claude, GPT …) immer als solche kennzeichnen, Marken nicht markieren, keine Werbung *für* die Marke behaupten.
+- Keine echten Marken in Konzepten – nur fiktive Marken, klar als Konzept gekennzeichnet.
 - Kundenbewertungen nur mit Einverständnis und echt.
 - Musik: Nur Sounds aus der App-Bibliothek oder den eigenen Sound aus dem Spot verwenden (der ist selbst erzeugt und lizenzfrei).
 
 
 ## Highlight „Karriere“
 
-1. Die 5 Bilder aus `stories-karriere/` nacheinander als Story posten.
-2. Auf **Story 5** einen **Link-Sticker** in den markierten Rahmen setzen: Link zur Karriere-Seite (`scrollwerk.de/karriere.html`), Sticker-Text „Jetzt bewerben“.
+1. Die 4 Bilder aus `stories-karriere/` nacheinander als Story posten.
+2. Auf **Story 4** einen **Link-Sticker** in den markierten Rahmen setzen: Link zur Karriere-Seite (`scrollwerk.de/karriere.html`), Sticker-Text „Jetzt bewerben“.
 3. Optional auf Story 1 eine **Umfrage** („Kennst du jemanden?“ – Ja / Ich bin's) für mehr Reichweite.
-4. Alle 5 Stories als Highlight **„Karriere“** speichern, Cover: `highlights/karriere.png`.
+4. Alle 4 Stories als Highlight **„Karriere“** speichern, Cover: `highlights/karriere.png`.
 5. Neue oder geänderte Stellen? In `portfolio/data.js` (JOBS) ändern, `python3 make_karriere.py` ausführen – Website und Stories sind wieder gleich.
 
 **Story-Text zum Teilen (optional):**
-Scrollwerk wächst 🚀 Ich suche Leute für Vertrieb, Foto/Video und Social Media – freiberuflich, flexibel, perfekt neben dem Studium. Alle Infos im Highlight „Karriere“ 💼
+Scrollwerk wächst 🚀 Ich suche Leute für Vertrieb und Foto/Video – freiberuflich, flexibel, perfekt neben dem Studium. Alle Infos im Highlight „Karriere“ 💼

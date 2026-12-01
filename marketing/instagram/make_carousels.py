@@ -132,15 +132,15 @@ intro = M.canvas(W, H, (0.7, 0.35), gc=M.VIOLET, ga=90)
 me = Image.open(os.path.join(M.IMG, 'team', 'mika.png')).convert('RGBA'); me = me.resize((int(760 * me.width / me.height), 760), Image.LANCZOS)
 intro.alpha_composite(me, (W - me.width + 40, H - me.height - 150)); M.pill(intro, 'NEU HIER', 64, 70)
 M.text(intro, (64, 160), 'Hi, ich bin\nMika.', 120, 'black', spacing=-6)
-M.text(intro, (64, 470), 'Ich baue Websites,\nWerbeclips und Chatbots\nfür Betriebe, die mehr\ndraufhaben, als man sieht.', 40, 'semi', (210, 210, 214), spacing=10)
-M.text(intro, (64, 800), 'Bielefeld · OWL · remote', 32, 'bold', LV); M.footer(intro)
+M.text(intro, (64, 470), 'Ich baue Websites\nfür KMU aus jeder Branche –\nfür alle, die mehr\ndraufhaben, als man sieht.', 40, 'semi', (210, 210, 214), spacing=10)
+M.text(intro, (64, 800), 'Bielefeld · deutschlandweit', 32, 'bold', LV); M.footer(intro)
 POSTS.append(('01-hi-ich-bin-mika', [intro,
-    text_slide('WAS ICH MACHE', 'Vier Bereiche,\nein Plan.', [('Web', 'Websites, Online-Shops, 3D-Seiten'), ('Video & Motion', 'Werbespots, Erklär- und Produktvideos'), ('Marke & Social', 'Logo, Branding, Social-Media-Betreuung'), ('Tools', 'Chatbots, digitale Speisekarte, Betreuung')]),
+    text_slide('WAS ICH MACHE', 'Websites zuerst.\nDer Rest passt dazu.', [('Websites', 'Onepager, Website, Relaunch, Online-Shop'), ('Dazu passend', 'Werbeclip, Logo & Branding, FAQ-Chatbot'), ('Betreuung', 'Hosting, Updates und kleine Änderungen')]),
     text_slide('WARUM', 'Gute Arbeit\nverdient Aufmerksamkeit.', [('Auffallen', 'Bei Google und auf Instagram so wirken, wie du wirklich bist.'), ('Anfragen bekommen', 'Der Weg zu dir ist nie weit – auch nachts per Chat.'), ('Klare Preise', 'Der Preis steht fest, bevor es losgeht.')]),
     cta('Lass uns\nkennenlernen.', 'BWL-Student an der FHM Bielefeld · Gründer von Scrollwerk.')],
 f"""Hi, ich bin Mika 👋
 
-20, BWL-Student an der FHM Bielefeld – und Gründer von Scrollwerk. Ich baue Websites, Werbespots, Logos und Chatbots für Betriebe, die online endlich so gut aussehen wollen, wie sie wirklich sind.
+20, BWL-Student an der FHM Bielefeld – und Gründer von Scrollwerk. Ich baue Websites für kleine und mittlere Unternehmen aus jeder Branche – für alle, die online endlich so gut aussehen wollen, wie sie wirklich sind. Dazu passend: Werbeclips, Logo & Branding und Chatbots.
 
 Bei mir schreibst du direkt mit dem, der dein Projekt baut – mit fester Preisabsprache und Antwort innerhalb von 24 Stunden.
 
@@ -151,14 +151,13 @@ Bei mir schreibst du direkt mit dem, der dein Projekt baut – mit fester Preisa
 # 02 – Preise (alle 4 Bereiche)
 POSTS.append(('02-preise', [
     text_slide('PREISE', 'Was kostet\ndas eigentlich?', [('Festpreise', 'Du weißt vorher, was es kostet.'), ('Startpreise', 'Für jede Leistung – auf den nächsten Slides.'), ('Kostenloses Erstgespräch', 'Danach bekommst du ein festes Angebot.')]),
-    price_slide('Web', [('Onepager', 'ab 690 €'), ('Website (bis 5 Seiten)', 'ab 1.290 €'), ('3D-Website', 'ab 1.990 €'), ('Online-Shop', 'ab 2.490 €')]),
-    price_slide('Video & Motion', [('Social-Spot', 'ab 249 €'), ('Produkt-Spot', 'ab 449 €'), ('Erklärvideo', 'ab 690 €'), ('Produktvideo', 'ab 890 €'), ('Reel-Abo (4 Spots)', '690 € / Mon.')]),
-    price_slide('Marke & Social', [('Logo', 'ab 290 €'), ('Branding-Paket', 'ab 690 €'), ('Social-Media-Kit', 'ab 190 €'), ('Social Starter', '390 € / Mon.'), ('Social Pro', '790 € / Mon.')]),
-    price_slide('Tools', [('FAQ-Chatbot', 'ab 390 €'), ('KI-Chatbot', 'ab 890 €'), ('Digitale Speisekarte + QR', 'ab 290 €'), ('Betreuung', 'ab 29 € / Mon.')]),
+    price_slide('Websites', [('Onepager', 'ab 690 €'), ('Website oder Relaunch', 'ab 1.290 €'), ('Online-Shop', 'ab 2.490 €'), ('3D-Website', 'ab 1.990 €')]),
+    price_slide('Dazu passend', [('Werbeclip', 'ab 249 €'), ('Logo', 'ab 290 €'), ('Branding-Paket', 'ab 690 €'), ('FAQ-Chatbot', 'ab 390 €'), ('Betreuung', 'ab 29 € / Mon.')]),
+    price_slide('Pakete', [('Starter: Onepager + Clip', '890 €'), ('Business: Website + Chatbot + 3 Clips', '1.990 €'), ('Launch: 3D/Shop + 5 Clips + Betreuung', '3.490 €'), ('Branchen-Pakete', 'ab 990 €')]),
     cta('Was kostet\ndein Projekt?', 'Schreib „PREIS“ in die Kommentare – ich sag’s dir.')],
-f"""Was kostet eine Website – oder ein Logo, ein Werbespot, ein Chatbot? 💸
+f"""Was kostet eine Website für dein Unternehmen? 💸
 
-Hier siehst du, wo meine Preise starten – für alle vier Bereiche. Wisch durch 👉
+Hier siehst du, wo meine Preise starten – und warum es im Paket günstiger wird. Wisch durch 👉
 
 Nach einem kostenlosen Erstgespräch bekommst du ein festes Angebot. Kein Stundenzettel, keine Überraschung.
 
@@ -192,18 +191,19 @@ Für AURÈNE (Konzept) habe ich einen Online-Shop gebaut: Kampagnen-Look, Duftno
 Wisch durch für mehr Screens 👉
 
 #onlineshop #webdesign #parfum #luxus #ecommerce #shopdesign {TAGS_LOCAL}"""))
-POSTS.append(('05-la-mome-plage', project(5, 'lamome', 'KONZEPT · GASTRONOMIE', 'La Môme Plage', 'Website-Konzept für ein Strandrestaurant',
-    [('Golden Hour', 'Creme, Terrakotta, Gold – die Seite fühlt sich nach Abendsonne an.'), ('Ganze Karte online', 'Alle Gerichte mit Preisen, sortiert nach Kategorie.'), ('Reservierung · FR/EN', 'Tisch oder Transat anfragen, zweisprachig auf Knopfdruck.')],
-    spec='Unbeauftragtes Konzept · keine Verbindung zu La Môme Plage'),
-f"""Wie würde ich die Website eines Strandrestaurants in Cannes neu denken? 🌅
+POSTS.append(('05-lindenhof', project(5, 'lindenhof', 'KONZEPT · IMMOBILIEN', 'LINDENHOF', 'Neubau-Website zum Durchscrollen',
+    [('Scroll-Story', 'Vom Haus bis zur Dachterrasse – wie eine Besichtigung.'), ('Wohnungsfilter', 'Mit Markierung im Gebäudebild.'), ('Exposé-Anfrage', 'Direkt an jeder Wohnung, ohne langes Formular.')],
+    spec='Konzeptprojekt mit fiktiver Marke'),
+f"""Wie verkauft man Wohnungen, die es noch gar nicht gibt? 🏡
 
-Mein Konzept für La Môme Plage an der Croisette: Golden-Hour-Look, ein Tag zum Durchwischen vom ersten Café bis zum Feuerwerk über der Bucht, die ganze Karte online und Reservierung auf Französisch und Englisch.
+Mein Konzept LINDENHOF: Beim Scrollen geht man vom Haus über Lage und Fassade bis auf die Dachterrasse – jedes Bild zoomt langsam ins nächste. Dazu eine Wohnungsliste mit Filter und die Exposé-Anfrage direkt an jeder Wohnung.
 
-Unbeauftragtes Konzept – keine Verbindung zu La Môme Plage. Gemacht, um zu zeigen, was für Restaurants möglich ist.
+Konzeptprojekt mit fiktiver Marke – gemacht, um zu zeigen, was für Bauträger und Makler möglich ist.
 
-Wisch durch für mehr Screens 👉
+Soll ich so etwas für dein Projekt bauen? Schreib mir 👇
 
-#restaurantwebsite #webdesign #gastronomie #cannes #cotedazur #konzept #website {TAGS_LOCAL}"""))
+#immobilien #neubau #makler #bautraeger #webdesign #website #immobilienmarketing {TAGS_LOCAL}"""))
+
 chat = P['assistent']
 POSTS.append(('06-chatbot', [
     shot_slide('Dein Betrieb\nantwortet um\n3 Uhr nachts.', None, mobile=chat['mobile'], kicker='CHATBOT'),
@@ -219,18 +219,19 @@ Ab 390 € – ohne monatliche Pflicht.
 👉 Teste ihn live auf meiner Website (Link in Bio).
 
 #chatbot #ki #digitalisierung #kundenservice #website #handwerk #praxis #automatisierung {TAGS_LOCAL}"""))
-POSTS.append(('07-red-bull-3d', project(7, 'redbull', '3D-PRODUKTSEITE', 'Red Bull in 3D', 'Dose dreht sich, Tray füllt sich – beim Scrollen',
-    [('Echte Dose in 3D', 'Originale Slim-Can-Form, dreht sich beim Scrollen.'), ('9 Sorten', 'Ein Tap – die ganze Seite färbt sich um.'), ('24er Tray', 'Füllt sich Dose für Dose, in jeder Sorte.')],
-    spec='Unbeauftragte Spec-Arbeit · keine Verbindung zu Red Bull'),
-f"""Was wäre, wenn eine Produktseite so aussieht? 🥫
+POSTS.append(('07-voltix-3d', project(7, 'voltix', '3D-PRODUKTSEITE', 'VOLTIX in 3D', 'Eigene Marke · Dose dreht sich beim Scrollen',
+    [('Eigene Marke', 'Logo, Etikett und neun Sorten – komplett selbst gestaltet.'), ('Dose in 3D', 'Dreht sich, öffnet die Lasche, versprüht Tropfen.'), ('24er Tray', 'Füllt sich Dose für Dose, in jeder Sorte.')],
+    spec='Konzeptprojekt mit fiktiver Marke'),
+f"""Was wäre, wenn eine Produktseite so aussieht? 🥫⚡
 
-3D-Dose, die sich beim Scrollen dreht, die Lasche öffnet und Tropfen versprüht. Dazu ein 24er Tray, das sich Dose für Dose füllt – in allen 9 Sorten.
+VOLTIX ist eine Energy-Drink-Marke, die es nicht gibt – Logo, Dose, neun Sorten und Tray habe ich komplett selbst gestaltet und in 3D gebaut. Die Dose dreht sich beim Scrollen, öffnet die Lasche und versprüht Tropfen. Und das 24er Tray füllt sich Dose für Dose.
 
-Unbeauftragte Spec-Arbeit, keine Verbindung zu Red Bull. Gemacht, um zu zeigen, was mit 3D-Produktseiten möglich ist.
+Konzeptprojekt mit fiktiver Marke – gemacht, um zu zeigen, was mit 3D-Produktseiten möglich ist.
 
 Soll ich so etwas für dein Produkt bauen? Schreib mir 👇
 
-#threejs #webdesign #produktdesign #creativecoding #specwork #webdevelopment #motiondesign {TAGS_LOCAL}"""))
+#3d #webdesign #produktseite #threejs #branding #energydrink #packagingdesign {TAGS_LOCAL}"""))
+
 POSTS.append(('08-elektrotechnik-beschte', project(8, 'beschte', 'KONZEPT · HANDWERK', 'Elektrotechnik Beschte', 'Website-Konzept für einen Meisterbetrieb',
     [('24/7-Notdienst oben', 'Die wichtigste Nummer sofort sichtbar.'), ('9 Leistungen', 'Von Photovoltaik bis Wallbox – klar sortiert.'), ('Chatbot & Karriere', 'Anfragen auch nach Feierabend, Bewerber inklusive.')],
     spec='Konzeptprojekt · Kontaktdaten sind Platzhalter'),
