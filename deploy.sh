@@ -20,6 +20,8 @@ redirect() {  # $1 = alter Pfad (Datei), $2 = neues Ziel (absolut)
 done
 redirect "kryo/index.html" "/projekte/kryo/"
 redirect "kryo/pablo.html" "/projekte/kryo/pablo.html"
+redirect "projekte/redbull/index.html" "/projekte/voltix/"
+redirect "projekte/la-mome-plage/index.html" "/arbeiten.html"
 cd "$W"
 git add -A
 git commit -qm "Deploy: scrollwerk.de
