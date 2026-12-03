@@ -433,7 +433,7 @@ section { scroll-margin-top: 70px; }
 .opt { display: flex; flex-wrap: wrap; gap: 8px; }
 .opt label { cursor: pointer; }
 .opt input { position: absolute; opacity: 0; pointer-events: none; }
-.opt span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); color: #3a3b42; font-size: 14px; transition: all .2s; }
+.opt span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); color: #3a3b42; font-size: 14px; transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, transform .2s; }
 .opt input:checked + span { background: var(--lime); border-color: var(--lime); color: #000; font-weight: 600; }
 .opt input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
 .calc-out { display: flex; flex-direction: column; justify-content: center; padding: 30px; border-radius: 20px; background: radial-gradient(100% 100% at 0 0, rgba(106,59,255,.08), transparent 70%), #ffffff; border: 1px solid var(--line); }
@@ -470,7 +470,7 @@ section { scroll-margin-top: 70px; }
 .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .pick label { cursor: pointer; }
 .pick input { position: absolute; opacity: 0; pointer-events: none; }
-.pick span { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px; border-radius: 16px; border: 1px solid rgba(14,14,22,.105); background: #ffffff; transition: all .2s; }
+.pick span { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px; border-radius: 16px; border: 1px solid rgba(14,14,22,.105); background: #ffffff; transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, transform .2s; }
 .pick span b { font-size: 16px; } .pick span small { color: var(--muted); font-size: 13px; }
 .pick input:checked + span { border-color: var(--lime); background: rgba(106,59,255,.05); box-shadow: inset 0 0 0 1px var(--lime); }
 .pick input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
@@ -559,7 +559,7 @@ body[data-page="kontakt"] .foot-cta { display: none; }
 .motion-toggle { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 html.still *, html.still *::before, html.still *::after { animation-play-state: paused !important; }
 html.still .track, html.still .blob, html.still .grain { animation: none !important; }
-.add-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 14px 'Inter Display', sans-serif; padding: 9px 14px 9px 10px; border-radius: 999px; cursor: pointer; transition: all .25s; }
+.add-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 14px 'Inter Display', sans-serif; padding: 9px 14px 9px 10px; border-radius: 999px; cursor: pointer; transition: color .25s, background-color .25s, border-color .25s, box-shadow .25s, transform .25s; }
 .add-btn::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(14,14,22,.075); font-size: 16px; }
 .add-btn.on { border-color: var(--lime); color: var(--lime-ink); }
 .add-btn.on::before { content: '✓'; background: var(--lime); color: #000; font-size: 12px; }
@@ -1397,7 +1397,7 @@ h1 mark, h2 mark, .story .big em { background: var(--hl) no-repeat 0 88% / 100% 
 .qpick { display: flex; flex-wrap: wrap; gap: 8px; }
 .qpick label { cursor: pointer; position: relative; }
 .qpick input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-.qpick span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line-2); background: #fff; font-size: 14px; font-weight: 600; transition: all .2s; }
+.qpick span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line-2); background: #fff; font-size: 14px; font-weight: 600; transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, transform .2s; }
 .qpick input:checked + span { border-color: #6A3BFF; background: #EEE8FF; color: #3b1fb0; }
 .qpick input:focus-visible + span { outline: 2px solid #6A3BFF; outline-offset: 2px; }
 .quick-go { width: 100%; justify-content: center; padding-top: 16px; padding-bottom: 16px; font-size: 17px; }
@@ -1821,3 +1821,8 @@ main:focus { outline: none; }
 .svc-groups { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; }
 .svc-groups .svc-core { grid-column: auto; }
 @media (max-width: 1100px) { .svc-groups { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* Fokus sichtbar machen (Tastatur) */
+.ic-form:focus-within { border-color: rgba(255,255,255,.55); box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.ic-teaser input:focus-visible { border-color: rgba(255,255,255,.6); box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.bot-input input:focus-visible { box-shadow: 0 0 0 3px rgba(106,59,255,.14); }

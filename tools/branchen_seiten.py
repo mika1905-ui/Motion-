@@ -31,7 +31,13 @@ def t(de, en):
 def img(pid, n=0, alt=''):
     src = PROJ[pid]['images'][n]; b = src[:-5]
     ss = f' srcset="{b}-960.webp 960w, {b}-1440.webp 1440w, {src} 2880w" sizes="(max-width: 900px) 92vw, 46vw"' if os.path.exists(os.path.join(ROOT, b + '-960.webp')) else ''
-    return f'<img src="{b}-960.webp" {ss.strip()} alt="{alt}" loading="lazy" decoding="async">' if ss else f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async">'
+    first = f'{b}-960.webp' if ss else src
+    try:
+        from PIL import Image
+        w, h = Image.open(os.path.join(ROOT, first)).size; wh = f' width="{w}" height="{h}"'
+    except Exception:
+        wh = ''
+    return f'<img src="{first}" {ss.strip()}{wh} alt="{alt}" loading="lazy" decoding="async">' if ss else f'<img src="{src}"{wh} alt="{alt}" loading="lazy" decoding="async">'
 
 
 # ───────────────────────── Branchen ─────────────────────────
