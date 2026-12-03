@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=20261130v"></script>
+<script src="i18n.js?v=20261203a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gratis Website-Check für Handy & Desktop · Scrollwerk</title>
 <meta name="description" content="Kostenloser Sofort-Check deiner Website: Ladezeit, Darstellung auf Handy und Desktop, Google und die drei größten Bremsen – in Klartext, ohne Anmeldung.">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261130v">
+<link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body data-page="check">
 <main>
@@ -58,12 +58,12 @@
             <label><input type="checkbox" name="Pruefen" value="Website"><span><b>Website</b><small>Wirkung, Handy &amp; Desktop</small></span></label>
           </div>
         </div>
-        <label class="field"><span>Link(s) <i>*</i></span><input name="Links" required placeholder="z. B. instagram.com/deinbetrieb, deinbetrieb.de"></label>
+        <label class="field"><span>Link(s) <i>*</i></span><input name="Links" autocomplete="off" required placeholder="z. B. instagram.com/deinbetrieb, deinbetrieb.de"></label>
         <div class="row">
           <label class="field"><span>Name <i>*</i></span><input name="Name" required autocomplete="name"></label>
           <label class="field"><span>E-Mail <i>*</i></span><input name="E_Mail" type="email" required autocomplete="email"></label>
         </div>
-        <label class="field"><span>Was ist dir am wichtigsten? (optional)</span><input name="Ziel" placeholder="z. B. mehr Reichweite, mehr Anfragen, moderner wirken"></label>
+        <label class="field"><span>Was ist dir am wichtigsten? (optional)</span><input name="Ziel" autocomplete="off" placeholder="z. B. mehr Reichweite, mehr Anfragen, moderner wirken"></label>
         <label class="consent"><input type="checkbox" name="Datenschutz" value="zugestimmt" required><span>Ich bin einverstanden, dass meine Angaben zur Erstellung des Checks verarbeitet werden. <a href="datenschutz.html" target="_blank">Datenschutz</a> <i style="color:var(--lime);font-style:normal">*</i></span></label>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-status" hidden role="status"></div>
@@ -79,10 +79,10 @@
     </div>
   </section>
 </main>
-<script src="config.js?v=20261130v"></script>
-<script src="data.js?v=20261130v"></script>
-<script src="site.js?v=20261130v"></script>
-<script src="check.js?v=20261130v"></script>
+<script src="config.js?v=20261203a"></script>
+<script src="data.js?v=20261203a"></script>
+<script src="site.js?v=20261203a"></script>
+<script src="check.js?v=20261203a"></script>
 <script>
 (() => {
   const form = document.getElementById('form');
