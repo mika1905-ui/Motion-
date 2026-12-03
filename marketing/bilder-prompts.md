@@ -48,3 +48,24 @@ Die 3D-Dose auf der Seite rendere ich selbst im exakten Design. Von dir brauche 
 
 ### Optional: lifestyle – Stimmungsbild für Instagram und Portfolio · Querformat 3:2
 > Realistic lifestyle photograph at night in a city, a hand holding a slim glossy black energy drink can with a pale icy-cyan zigzag lightning bolt and the bold italic word "VOLTIX", neon reflections on wet asphalt, blurred street lights and traffic bokeh in the background, cyan and magenta color accents, energetic mood, 50mm lens, f/1.8, shallow depth of field, cinematic, realistic skin and condensation details, no other brands, no extra text
+
+---
+
+## 3. Elektrotechnik Beschte – fehlende Leistungsfotos (fiktiv)
+
+Fünf Leistungen im Sicherungskasten zeigen noch ein Symbol statt eines Fotos. Stil wie die vorhandenen Bilder: helles Tageslicht, modernes deutsches Wohngebiet bzw. Gewerbe, Elektriker in **dunkelblauer Arbeitskleidung ohne Logo**. Alle im **Querformat 16:9**.
+
+### echeck – E-Check & Prüfungen
+> Realistic photograph of an electrician in plain navy blue workwear without logos testing a wall socket with a professional digital installation tester in a bright modern German apartment, display of the tester showing readings, clipboard with an inspection checklist on a side table, soft daylight from a window, natural colors, 35mm lens, f/4, high detail, no text, no logos
+
+### netzwerk – Netzwerk & Kommunikation
+> Realistic photograph of a neat home network cabinet being installed by an electrician in plain navy workwear without logos, patch panel with blue and white network cables neatly bundled, small network switch with status lights, bright utility room in a modern German house, daylight, shallow depth of field, 35mm lens, f/2.8, high detail, no readable brand names, no text, no logos
+
+### sicherheit – Sicherheitstechnik
+> Realistic photograph of an electrician in plain navy workwear without logos mounting a small white security camera under the eaves of a modern German family house, ladder, bright afternoon light, clean white facade, green garden in the background, 50mm lens, f/4, natural colors, high detail, no text, no logos
+
+### gewerbe – Gewerbe & Industrie
+> Realistic photograph of a bright modern commercial hall with long rows of LED linear lights just installed, an electrician in plain navy workwear without logos on a mobile scaffold checking a light fitting, clean concrete floor, large windows, daylight mixed with cool LED light, wide angle 24mm lens, f/5.6, high detail, no text, no logos
+
+### notdienst – 24/7 Notdienst
+> Realistic photograph at night of an electrician in plain navy workwear without logos with a headlamp opening a residential fuse box in a dark hallway of a German apartment building, beam of the headlamp lighting up the circuit breakers, a worried resident holding a phone flashlight in the background slightly out of focus, cinematic but natural, 35mm lens, f/2, realistic low-light grain, no text, no logos
