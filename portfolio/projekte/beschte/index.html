@@ -256,6 +256,50 @@ footer a:hover{color:var(--volt)}
 .about-visual .seal{position:absolute;top:22px;right:22px;width:150px;height:150px}.about-visual .seal b{font-size:42px}
 @media(max-width:900px){.hero{background:linear-gradient(180deg,rgba(14,23,38,.82) 0%,rgba(14,23,38,.95) 55%,var(--navy) 100%),url(img/elektriker-sm.webp) 70% 0/cover no-repeat,var(--navy)}.svc .ph{height:160px}}
 @media(max-width:600px){.about-visual{aspect-ratio:auto;min-height:360px;place-items:start center;padding-top:26px}.about-visual .seal{width:160px;height:160px;font-size:16px;line-height:1.05;padding:0 14px}.about-visual .seal b{font-size:40px}}
+
+/* Leistungen als Sicherungskasten */
+.board-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.board{background:linear-gradient(180deg,#E9ECF1,#DCE1E8);border-radius:22px;padding:18px;box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(14,23,38,.12);border:1px solid #CBD2DC}
+.board-box{background:#C9D0DA;border-radius:12px;padding:26px 16px 14px;box-shadow:inset 0 2px 8px rgba(14,23,38,.18)}
+.board-rail{display:flex;justify-content:center;gap:2px;position:relative;padding:10px 0}
+.board-rail::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:34px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#AEB6C2 0 10px,#BCC3CD 10px 12px);border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.brk{position:relative;z-index:1;width:44px;height:168px;border:0;border-radius:5px;cursor:pointer;background:linear-gradient(90deg,#F1F3F6,#FFFFFF 40%,#ECEFF3);box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(14,23,38,.25);display:flex;flex-direction:column;align-items:center;padding:12px 0;font:inherit;color:var(--navy)}
+.brk.fi{width:76px}
+.brk::before,.brk::after{content:"";position:absolute;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle,#9AA3B0 30%,#C8CED7 32%);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.brk::before{top:8px}.brk::after{bottom:8px}
+.brk-id{margin-top:18px;font:700 12px/1 Inter,sans-serif;letter-spacing:.02em}
+.brk-win{margin-top:10px;width:26px;height:64px;border-radius:5px;background:#1A2233;position:relative;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.brk-lever{position:absolute;left:3px;right:3px;height:30px;bottom:3px;border-radius:3px;background:linear-gradient(180deg,#3A4766,#24304A);transition:transform .22s cubic-bezier(.3,1.5,.5,1),background-color .2s;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.brk[aria-pressed="true"] .brk-lever{transform:translateY(-28px);background:linear-gradient(180deg,#FFD866,var(--volt-2))}
+.brk[aria-pressed="true"] .brk-win{box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 0 0 2px var(--volt),0 0 18px rgba(255,201,60,.55)}
+.brk-t{margin-top:8px;width:20px;height:20px;border-radius:50%;background:#E0484B;color:#fff;font:700 10px/20px Inter,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.brk:hover .brk-win{box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 0 0 2px rgba(255,201,60,.5)}
+.brk:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.board-hint{text-align:center;font-size:13px;color:#4B5568;margin-top:12px}
+.board-legend{margin-top:16px;background:#FFFEF8;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(14,23,38,.15);transform:rotate(-.4deg)}
+.board-legend>span{font-weight:700;font-size:13px;color:var(--navy)}
+.board-legend ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px;margin-top:8px}
+.board-legend button{background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:#3A4458;cursor:pointer;text-align:left;display:flex;gap:6px;border-bottom:1px dashed #D8DCE3;width:100%}
+.board-legend button b{min-width:22px;color:var(--navy)}
+.board-legend button[aria-current="true"]{color:var(--navy);font-weight:600;border-bottom-color:var(--volt-2)}
+.kreise{position:sticky;top:96px}
+.kreis{background:var(--navy);color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(14,23,38,.25)}
+.kreis.power{animation:power .5s steps(1) 1}
+@keyframes power{0%{opacity:.35}12%{opacity:1}22%{opacity:.55}34%{opacity:1}}
+.kr-ph{height:240px;overflow:hidden}
+.kr-ph img{width:100%;height:100%;object-fit:cover}
+.kr-ico{display:grid;place-items:center;background:radial-gradient(400px 200px at 50% 120%,rgba(255,201,60,.35),transparent 70%),var(--navy-2);color:var(--volt)}
+.kr-ico svg{width:84px;height:84px;stroke-width:1.4}
+.kr-body{padding:26px 28px 30px}
+.kr-id{font-size:13px;color:var(--volt);font-weight:600}
+.kreis h3{font-size:34px;margin:6px 0 10px;color:#fff}
+.kreis p{color:#C9D2E3;font-size:15.5px}
+.kreis ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:15px}
+.kreis li::before{content:"✓";color:var(--volt);font-weight:700;margin-right:10px}
+@media(max-width:900px){.board-wrap{grid-template-columns:1fr}.kreise{position:static}}
+@media(max-width:520px){.board{padding:10px}.board-box{padding:18px 6px 12px}.brk{width:30px;height:140px}.brk.fi{width:52px}.brk-win{width:20px;height:56px}.brk-lever{height:26px}.brk[aria-pressed="true"] .brk-lever{transform:translateY(-24px)}.brk-id{font-size:10.5px;margin-top:16px}.board-legend ul{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-ph{height:190px}.kreis h3{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.brk-lever{transition:none}.kreis.power{animation:none}}
 </style>
 <style id="sw-fit">html,body{overflow-x:clip}div:has(>table){overflow-x:auto;-webkit-overflow-scrolling:touch}@media(max-width:420px){[class*="grid"]>*,[class*="wrap"]>*,.benefits>*,.hero>*{min-width:0}h1,h2,h3,h4,p,li,td,th,b{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}}@media(max-width:380px){.values{grid-template-columns:1fr}.value>div{min-width:0}}</style>
 </head>
@@ -341,65 +385,22 @@ footer a:hover{color:var(--volt)}
       <h2>Alles rund um Elektrik – aus einer Hand.</h2>
       <p>Für Privatkunden, Hausverwaltungen und Gewerbe. Wir beraten ehrlich, arbeiten normgerecht nach VDE und hinterlassen die Baustelle so, wie wir sie vorgefunden haben.</p>
     </div>
-    <div class="services-grid">
-      <article class="svc">
-        <div class="ph"><img src="img/elektriker-sm.webp" alt="" loading="lazy"></div>
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/></svg></div>
-        <h3>Elektroinstallation</h3>
-        <p>Neubau, Umbau und Altbausanierung – fachgerecht geplant und sauber ausgeführt.</p>
-        <ul><li>Neubau & Sanierung</li><li>Zählerschrank & Unterverteilung</li><li>Beleuchtungskonzepte</li></ul>
-      </article>
-      <article class="svc feature">
-        <div class="ph"><img src="img/photovoltaik-sm.webp" alt="" loading="lazy"></div>
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
-        <h3>Photovoltaik & Speicher</h3>
-        <p>Eigener Strom vom Dach – inklusive Planung, Anmeldung beim Netzbetreiber und Batteriespeicher.</p>
-        <ul><li>PV-Anlagen & Balkonkraftwerke</li><li>Stromspeicher</li><li>Energiemanagement</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ph"><img src="img/wallbox-sm.webp" alt="" loading="lazy"></div>
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14l-1.5-6h-11z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M13 3l-2 4h3l-2 4"/></svg></div>
-        <h3>Wallbox & E-Mobilität</h3>
-        <p>Laden Sie Ihr E-Auto bequem zu Hause oder am Firmenparkplatz.</p>
-        <ul><li>Beratung & Installation</li><li>Anmeldung beim Netzbetreiber</li><li>Lastmanagement für mehrere Ladepunkte</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ph"><img src="img/smarthome-sm.webp" alt="" loading="lazy"></div>
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 14a4 4 0 0 1 6 0M10.5 16.5a1.5 1.5 0 0 1 3 0"/></svg></div>
-        <h3>Smart Home</h3>
-        <p>Licht, Heizung, Rollläden und Sicherheit intelligent vernetzt – per App oder Sprache.</p>
-        <ul><li>KNX & Funk-Systeme</li><li>Smarte Beleuchtung</li><li>Nachrüstung im Bestand</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
-        <h3>E-Check & Prüfungen</h3>
-        <p>Sicherheit mit Brief und Siegel – für Vermieter, Gewerbe und Versicherung.</p>
-        <ul><li>E-Check für Wohnungen & Häuser</li><li>DGUV V3 Prüfung für Betriebe</li><li>Prüfprotokoll & Plakette</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-        <h3>Netzwerk & Kommunikation</h3>
-        <p>Stabiles Internet in jedem Raum und moderne Kommunikationstechnik.</p>
-        <ul><li>LAN-Verkabelung & WLAN</li><li>Sat- & Antennentechnik</li><li>Video-Türsprechanlagen</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>Sicherheitstechnik</h3>
-        <p>Schützen Sie, was Ihnen wichtig ist – mit durchdachter Technik.</p>
-        <ul><li>Alarmanlagen</li><li>Videoüberwachung</li><li>Rauchwarnmelder</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-        <h3>Gewerbe & Industrie</h3>
-        <p>Zuverlässige Elektrotechnik für Büros, Praxen, Läden und Hallen.</p>
-        <ul><li>Gewerbe-Installation</li><li>Wartungsverträge</li><li>Hallen- & LED-Beleuchtung</li></ul>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <h3>24/7 Notdienst</h3>
-        <p>Stromausfall, Kurzschluss oder FI fliegt raus? Wir helfen schnell – Tag und Nacht.</p>
-        <ul><li>Störungssuche</li><li>Sofortreparatur</li><li>Auch an Feiertagen</li></ul>
-      </article>
+    <div class="board-wrap">
+      <div class="board">
+        <div class="board-box">
+          <div class="board-rail" role="group" aria-label="Leistungen – Schalter umlegen">
+            <button class="brk" type="button" aria-pressed="true" aria-controls="kreis-1" data-k="1"><span class="brk-id">F1</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Elektroinstallation</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-2" data-k="2"><span class="brk-id">F2</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Photovoltaik & Speicher</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-3" data-k="3"><span class="brk-id">F3</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Wallbox & E-Mobilität</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-4" data-k="4"><span class="brk-id">F4</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Smart Home</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-5" data-k="5"><span class="brk-id">F5</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">E-Check & Prüfungen</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-6" data-k="6"><span class="brk-id">F6</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Netzwerk & Kommunikation</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-7" data-k="7"><span class="brk-id">F7</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Sicherheitstechnik</span></button><button class="brk" type="button" aria-pressed="false" aria-controls="kreis-8" data-k="8"><span class="brk-id">F8</span><span class="brk-win"><span class="brk-lever"></span></span><span class="vh">Gewerbe & Industrie</span></button><button class="brk fi" type="button" aria-pressed="false" aria-controls="kreis-9" data-k="9"><span class="brk-id">FI</span><span class="brk-win"><span class="brk-lever"></span></span><span class="brk-t" aria-hidden="true">T</span><span class="vh">24/7 Notdienst</span></button>
+          </div>
+          <p class="board-hint">Schalter umlegen, um eine Leistung einzuschalten.</p>
+        </div>
+        <div class="board-legend">
+          <span>Stromkreise</span>
+          <ul><li><button type="button" data-k="1" aria-controls="kreis-1"><b>F1</b>Installation</button></li><li><button type="button" data-k="2" aria-controls="kreis-2"><b>F2</b>PV & Speicher</button></li><li><button type="button" data-k="3" aria-controls="kreis-3"><b>F3</b>Wallbox</button></li><li><button type="button" data-k="4" aria-controls="kreis-4"><b>F4</b>Smart Home</button></li><li><button type="button" data-k="5" aria-controls="kreis-5"><b>F5</b>E-Check</button></li><li><button type="button" data-k="6" aria-controls="kreis-6"><b>F6</b>Netzwerk</button></li><li><button type="button" data-k="7" aria-controls="kreis-7"><b>F7</b>Sicherheit</button></li><li><button type="button" data-k="8" aria-controls="kreis-8"><b>F8</b>Gewerbe</button></li><li><button type="button" data-k="9" aria-controls="kreis-9"><b>FI</b>Notdienst</button></li></ul>
+        </div>
+      </div>
+      <div class="kreise" aria-live="polite">
+        <article class="kreis" id="kreis-1"><div class="kr-ph"><img src="img/elektriker-sm.webp" width="640" height="420" alt="" loading="lazy"></div><div class="kr-body"><span class="kr-id">Stromkreis F1</span><h3>Elektroinstallation</h3><p>Neubau, Umbau und Altbausanierung – fachgerecht geplant und sauber ausgeführt.</p><ul><li>Neubau & Sanierung</li><li>Zählerschrank & Unterverteilung</li><li>Beleuchtungskonzepte</li></ul></div></article><article class="kreis" id="kreis-2" hidden><div class="kr-ph"><img src="img/photovoltaik-sm.webp" width="640" height="420" alt="" loading="lazy"></div><div class="kr-body"><span class="kr-id">Stromkreis F2</span><h3>Photovoltaik & Speicher</h3><p>Eigener Strom vom Dach – inklusive Planung, Anmeldung beim Netzbetreiber und Batteriespeicher.</p><ul><li>PV-Anlagen & Balkonkraftwerke</li><li>Stromspeicher</li><li>Energiemanagement</li></ul></div></article><article class="kreis" id="kreis-3" hidden><div class="kr-ph"><img src="img/wallbox-sm.webp" width="640" height="420" alt="" loading="lazy"></div><div class="kr-body"><span class="kr-id">Stromkreis F3</span><h3>Wallbox & E-Mobilität</h3><p>Laden Sie Ihr E-Auto bequem zu Hause oder am Firmenparkplatz.</p><ul><li>Beratung & Installation</li><li>Anmeldung beim Netzbetreiber</li><li>Lastmanagement für mehrere Ladepunkte</li></ul></div></article><article class="kreis" id="kreis-4" hidden><div class="kr-ph"><img src="img/smarthome-sm.webp" width="640" height="420" alt="" loading="lazy"></div><div class="kr-body"><span class="kr-id">Stromkreis F4</span><h3>Smart Home</h3><p>Licht, Heizung, Rollläden und Sicherheit intelligent vernetzt – per App oder Sprache.</p><ul><li>KNX & Funk-Systeme</li><li>Smarte Beleuchtung</li><li>Nachrüstung im Bestand</li></ul></div></article><article class="kreis" id="kreis-5" hidden><div class="kr-ph kr-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div class="kr-body"><span class="kr-id">Stromkreis F5</span><h3>E-Check & Prüfungen</h3><p>Sicherheit mit Brief und Siegel – für Vermieter, Gewerbe und Versicherung.</p><ul><li>E-Check für Wohnungen & Häuser</li><li>DGUV V3 Prüfung für Betriebe</li><li>Prüfprotokoll & Plakette</li></ul></div></article><article class="kreis" id="kreis-6" hidden><div class="kr-ph kr-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div class="kr-body"><span class="kr-id">Stromkreis F6</span><h3>Netzwerk & Kommunikation</h3><p>Stabiles Internet in jedem Raum und moderne Kommunikationstechnik.</p><ul><li>LAN-Verkabelung & WLAN</li><li>Sat- & Antennentechnik</li><li>Video-Türsprechanlagen</li></ul></div></article><article class="kreis" id="kreis-7" hidden><div class="kr-ph kr-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="kr-body"><span class="kr-id">Stromkreis F7</span><h3>Sicherheitstechnik</h3><p>Schützen Sie, was Ihnen wichtig ist – mit durchdachter Technik.</p><ul><li>Alarmanlagen</li><li>Videoüberwachung</li><li>Rauchwarnmelder</li></ul></div></article><article class="kreis" id="kreis-8" hidden><div class="kr-ph kr-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div class="kr-body"><span class="kr-id">Stromkreis F8</span><h3>Gewerbe & Industrie</h3><p>Zuverlässige Elektrotechnik für Büros, Praxen, Läden und Hallen.</p><ul><li>Gewerbe-Installation</li><li>Wartungsverträge</li><li>Hallen- & LED-Beleuchtung</li></ul></div></article><article class="kreis" id="kreis-9" hidden><div class="kr-ph kr-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div class="kr-body"><span class="kr-id">Stromkreis FI</span><h3>24/7 Notdienst</h3><p>Stromausfall, Kurzschluss oder FI fliegt raus? Wir helfen schnell – Tag und Nacht.</p><ul><li>Störungssuche</li><li>Sofortreparatur</li><li>Auch an Feiertagen</li></ul></div></article>
+      </div>
     </div>
   </div>
 </section>
@@ -869,6 +870,12 @@ document.getElementById('chatClose').onclick=()=>toggleChat(false);
 document.getElementById('teaser').onclick=()=>toggleChat(true);
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();handle(input.value,false);});
 setTimeout(()=>{ if(!started) document.getElementById('teaser').style.display='block'; }, 4000);
+</script>
+<script>
+(()=>{const bs=[...document.querySelectorAll('.brk')],ls=[...document.querySelectorAll('.board-legend button')],ps=[...document.querySelectorAll('.kreis')];
+const set=k=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));ls.forEach(b=>b.dataset.k===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));ps.forEach(p=>{const on=p.id==='kreis-'+k;p.hidden=!on;if(on){p.classList.remove('power');void p.offsetWidth;p.classList.add('power')}});};
+ls.forEach(b=>b.dataset.k==='1'&&b.setAttribute('aria-current','true'));
+const hint=document.querySelector('.board-hint');[...bs,...ls].forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;set(k);hint.textContent='Eingeschaltet: '+document.querySelector('#kreis-'+k+' h3').textContent;if(innerWidth<900)setTimeout(()=>document.getElementById('kreis-'+k).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'}),260)}));})();
 </script>
 </body>
 </html>
