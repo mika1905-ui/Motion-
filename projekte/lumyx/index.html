@@ -374,6 +374,44 @@ summary::after { transition: rotate .25s; } details[open] summary::after { rotat
 .result .big { transition: color .2s; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Montagmorgen-Simulation */
+section.mo{background:var(--deep);color:#E8F5EF}
+.mo h2{color:#fff;font-size:clamp(34px,4.6vw,56px);letter-spacing:-.03em}
+.mo .lead{color:#A9C9BE;margin-top:14px;max-width:46ch}
+.mo .footnote{color:#7FA597}
+.mo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.mo-mode{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.mo-mode button{border:0;background:transparent;color:#CFE6DD;font:600 15px var(--f-body);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s}
+.mo-mode button[aria-pressed="true"]{background:#fff;color:var(--deep)}
+.mo-mode button:focus-visible,.mo-play:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.mo-board{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.mo-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mo-clock{font:700 clamp(48px,7vw,84px)/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fff}
+.mo-play{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 14px var(--f-body);padding:10px 16px;border-radius:999px;cursor:pointer}
+.mo-play:hover{background:rgba(255,255,255,.08)}
+.mo-lane{position:relative;height:92px;margin-top:22px;border-bottom:1px solid rgba(255,255,255,.18)}
+.mo-dot{position:absolute;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .18s,transform .18s,background-color .25s,box-shadow .25s}
+.mo-dot.on{opacity:1;transform:none}
+.mo-dot.ok{background:#CFE6DD}
+.mo-dot.ai{background:var(--mint)}
+.mo-dot.team{background:#fff}
+.mo-dot.miss{background:transparent;box-shadow:inset 0 0 0 2px #FF8A9A}
+.mo-dot.ab{background:transparent;box-shadow:inset 0 0 0 2px #F2C46B}
+.mo-dot.amiss{background:transparent;box-shadow:inset 0 0 0 3px #FF5A72}
+.mo-dot.alarm{background:#FF5A72;box-shadow:0 0 0 3px rgba(255,90,114,.3)}
+.mo-hours{display:flex;justify-content:space-between;font:12px var(--f-mono);color:#7FA597;margin-top:8px}
+#mo-t{width:100%;margin:14px 0 4px;accent-color:var(--mint);height:28px;cursor:pointer}
+.mo-trays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.mo-tray{border-radius:16px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.mo-tray b{display:block;font:700 40px/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.mo-tray span{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#BFDCD1}
+.mo-tray i{width:9px;height:9px;border-radius:50%;flex:none}
+.mo-tray.bad b{color:#FF8A9A}
+.mo-team{margin:18px 0 0;font-size:15px;color:#BFDCD1}
+.mo-team b{color:#fff}
+@media(max-width:760px){.mo-trays{grid-template-columns:repeat(2,minmax(0,1fr))}.mo-lane{height:120px}.mo-tray b{font-size:32px}.mo-play span{display:none}.mo-play{padding:10px}}
+@media(prefers-reduced-motion:reduce){.mo-dot{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -499,6 +537,33 @@ summary::after { transition: rotate .25s; } details[open] summary::after { rotat
         <div class="step"><div class="step-n">3</div><h3>Anliegen aufnehmen</h3><p>Folgerezept oder Terminabsage werden mit kurzen, klaren Fragen vollständig erfasst.</p></div>
         <div class="step"><div class="step-n">4</div><h3>Im Dashboard übernehmen</h3><p>Ihr Team sieht eine fertige Notiz und übernimmt sie mit einem Klick in die Akte.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block mo" id="montag" aria-labelledby="mo-h">
+    <div class="wrap">
+      <div class="mo-head">
+        <div>
+          <h2 id="mo-h">Montag, 8:00 Uhr.<br>Das Telefon klingelt.</h2>
+          <p class="lead">Ziehen Sie den Regler durch den Vormittag und sehen Sie, wo die Anrufe landen.</p>
+        </div>
+        <div class="mo-mode" role="group" aria-label="Vergleich">
+          <button type="button" data-mode="ohne" aria-pressed="true">Ohne Lumyx</button>
+          <button type="button" data-mode="mit" aria-pressed="false">Mit Lumyx</button>
+        </div>
+      </div>
+      <div class="mo-board">
+        <div class="mo-top">
+          <output class="mo-clock" id="mo-clock" aria-live="off">08:00</output>
+          <button type="button" class="mo-play" id="mo-play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span>Vormittag abspielen</span></button>
+        </div>
+        <div class="mo-lane" id="mo-lane" aria-hidden="true"></div>
+        <div class="mo-hours" aria-hidden="true"><span>8 Uhr</span><span>9</span><span>10</span><span>11</span><span>12 Uhr</span></div>
+        <input type="range" id="mo-t" min="0" max="240" value="0" step="1" aria-label="Uhrzeit am Vormittag" aria-valuetext="08:00 Uhr">
+        <div class="mo-trays" id="mo-trays" aria-live="polite"></div>
+        <p class="mo-team" id="mo-team"></p>
+      </div>
+      <p class="footnote">Simulierter Vormittag einer Hausarztpraxis mit einer Person am Empfang und 92 Anrufen. Beispielwerte, keine Messung.</p>
     </div>
   </section>
 
@@ -1259,6 +1324,39 @@ if (renderer) {
   frame();
 }
 
+</script>
+<script>
+(()=>{const lane=document.getElementById('mo-lane');if(!lane)return;
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const calls=[];while(calls.length<92){const t=Math.floor(r()*240);const w=t<60?1:t<120?.62:t<180?.38:.28;if(r()<w){const x=r();calls.push({t,type:x<.34?'rez':x<.68?'ter':x<.88?'frage':x<.94?'sonst':'not',y:r(),auto:r()<.78})}}
+calls.sort((a,b)=>a.t-b.t);
+const DUR=3.5;
+function sim(mode){let free=0;return calls.map(c=>{let out;
+ if(mode==='mit'&&(c.type==='rez'||c.type==='ter')&&c.auto)out='ai';
+ else if(mode==='mit'&&c.type==='not'){out='alarm';free=Math.max(free,c.t)+DUR}
+ else if(c.t>=free){out=c.type==='not'?'alarm':(mode==='mit'?'team':'ok');free=c.t+DUR}
+ else if(mode==='mit'){out='team';free+=DUR*.4}
+ else out=c.type==='not'?'amiss':(c.y<.6?'miss':'ab');
+ return out})}
+const R={ohne:sim('ohne'),mit:sim('mit')};
+const dots=calls.map(c=>{const d=document.createElement('i');d.className='mo-dot';d.style.left=(c.t/240*100)+'%';d.style.top=(8+c.y*72)+'%';lane.appendChild(d);return d});
+let mode='ohne';const slider=document.getElementById('mo-t'),clock=document.getElementById('mo-clock'),trays=document.getElementById('mo-trays'),team=document.getElementById('mo-team');
+const fmt=m=>{const h=8+Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+const T={ohne:[['ok','Vom Team angenommen','#CFE6DD'],['miss','Besetzt, aufgelegt','#FF8A9A',1],['ab','Auf dem Anrufbeantworter','#F2C46B',1],['amiss','Dringend, nicht durchgekommen','#FF5A72',1]],
+ mit:[['ai','Von Lumyx erledigt','#3ECFA0'],['team','An das Team übergeben','#fff'],['alarm','Dringend, sofort verbunden','#FF5A72'],['miss','Besetzt, aufgelegt','#FF8A9A',1]]};
+function draw(){const t=+slider.value,res=R[mode];clock.textContent=fmt(t);slider.setAttribute('aria-valuetext',fmt(t)+' Uhr');
+ const n={};calls.forEach((c,i)=>{const on=c.t<=t;dots[i].className='mo-dot'+(on?' on '+res[i]:'');if(on)n[res[i]]=(n[res[i]]||0)+1});
+ trays.innerHTML=T[mode].map(([k,l,c,bad])=>`<div class="mo-tray${bad&&n[k]?' bad':''}"><b>${n[k]||0}</b><span><i style="background:${c}"></i>${l}</span></div>`).join('');
+ const all=calls.filter(c=>c.t<=t).length,got=all-(n.miss||0)-(n.ab||0)-(n.amiss||0);
+ team.innerHTML=t===0?'Noch ruhig. Gleich öffnet die Praxis.':`Bis ${fmt(t)} Uhr haben <b>${got} von ${all}</b> Anrufenden die Praxis erreicht.`+(mode==='ohne'&&n.ab?` ${n.ab} Nachrichten warten auf Rückruf.`:'')+(mode==='mit'&&n.ai?` ${n.ai} Anliegen liegen als fertige Notiz im Dashboard.`:'');}
+slider.addEventListener('input',()=>{stop();draw()});
+document.querySelectorAll('.mo-mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.mo-mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+let raf=0;const play=document.getElementById('mo-play'),pl=play.querySelector('span');
+function stop(){cancelAnimationFrame(raf);raf=0;pl.textContent='Vormittag abspielen'}
+play.addEventListener('click',()=>{if(raf){stop();return}if(+slider.value>=240)slider.value=0;pl.textContent='Anhalten';let last=performance.now();
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){slider.value=240;draw();stop();return}
+ let pos=+slider.value;const step=now=>{pos=Math.min(240,pos+(now-last)/1000*40);last=now;slider.value=Math.floor(pos);draw();if(pos<240)raf=requestAnimationFrame(step);else stop()};raf=requestAnimationFrame(step)});
+draw();})();
 </script>
 </body>
 </html>
