@@ -69,3 +69,59 @@ Fünf Leistungen im Sicherungskasten zeigen noch ein Symbol statt eines Fotos. S
 
 ### notdienst – 24/7 Notdienst
 > Realistic photograph at night of an electrician in plain navy workwear without logos with a headlamp opening a residential fuse box in a dark hallway of a German apartment building, beam of the headlamp lighting up the circuit breakers, a worried resident holding a phone flashlight in the background slightly out of focus, cinematic but natural, 35mm lens, f/2, realistic low-light grain, no text, no logos
+
+---
+
+## 4. REBOTE Padel Club (fiktiv)
+
+Stil für alle: dunkles Navy, Neon-Lime-Akzente, blauer Kunstrasen, echte Fotos, keine Schrift und keine Logos.
+
+**Der Court muss dem Regelwerk entsprechen:**
+- 20 × 10 m, rundum geschlossen.
+- Rückwände: 3 m Glas, darüber 1 m Gitter.
+- Seitenwände: an jedem Ende 4 m Glas, abgestuft, in der Mitte Gitter mit Türöffnungen am Netz.
+- Netz quer in der Mitte, 88 cm hoch.
+- Linien: nur je eine Aufschlaglinie knapp 3 m vor der Rückwand und die Mittellinie vom Netz bis dorthin. Keine Seitenlinien, keine Grundlinie, keine Tennislinien.
+- Schläger ohne Saiten.
+
+Bilder mit Tennislinien oder Tennisschlägern bitte verwerfen.
+
+**Court-Block (an jeden mit ✚ markierten Prompt anhängen):**
+> accurate regulation padel court: 20 x 10 meter enclosed court, back walls of 3 m high tempered glass with 1 m black metal mesh above, side walls with 4 m of stepped glass at each end and black metal mesh fencing in the middle section with door openings near the net, black net with a white top band across the middle, only these white lines on the turf: one service line on each half parallel to the net about 3 m in front of the back glass and one center service line from the net to each service line, no sidelines, no baseline, no tennis court markings, floodlights on tall black posts outside the side fences
+
+### hero · 16:9 ✚
+> Cinematic wide photograph inside a modern padel hall at night, view along three panoramic padel courts side by side with frameless glass and no columns at the glass corners, bright blue artificial turf with sand infill, glare-free LED lighting, dark navy steel ceiling about 10 m high with subtle lime green accent lighting, a single yellow padel ball lying on the turf in the foreground near the back glass, no people, moody premium atmosphere, 24mm lens, f/4, realistic reflections on the glass, no text, no logos
+
+### action · 3:2 ✚
+> Dynamic sports photograph of a padel doubles match, one player in a plain dark navy shirt hitting an overhead smash close to the net, partner beside him, opponents on the other side of the net, solid padel racket without strings, yellow ball frozen in motion, glass back wall behind them, 135mm lens, f/2.8, 1/2000s, editorial sports photography, realistic, no text, no logos
+
+### glass · 4:5 ✚
+> Low-angle close-up photograph from the turf of a yellow padel ball bouncing back off the glass back wall of a padel court, the service line and center service line visible on the blue turf, black metal mesh above the 3 m glass, cool LED light, 35mm lens, f/2.8, crisp detail, realistic, no text, no logos
+
+### balls · 1:1
+> Macro photograph of three yellow padel balls on blue artificial turf with fine sand infill, part of a white 5 cm wide court line in the frame, soft side light, felt texture visible, shallow depth of field, 100mm macro lens, f/4, realistic, no text, no brand prints on the balls
+
+### academy · 3:2 ✚
+> Natural photograph of a padel coach in a plain navy polo showing two adult beginners how to hold a solid padel racket without strings, standing in the service box near the net, basket of yellow balls on the turf, bright even LED light, friendly mood, 50mm lens, f/2.8, realistic, no text, no logos
+
+### americano · 3:2 ✚
+> Lively photograph of an evening padel doubles tournament in an indoor padel club, four players high-fiving across the net, spectators with drinks watching from behind the glass back wall, warm string lights in the lounge area and cool court lighting, documentary style, 35mm lens, f/2, realistic, no text, no logos
+
+### lounge · 3:2 ✚
+> Interior photograph of a modern sports bar lounge looking through a large window onto indoor padel courts, dark navy walls, oak tables, olive green velvet bar stools, subtle lime green neon line on the bar, a few guests blurred, evening mood, 24mm lens, f/2.8, realistic architectural photography, no readable text, no logos
+
+### terrace · 3:2 ✚
+> Photograph of a wooden terrace of a padel club at golden hour with lounge chairs and drinks, two outdoor padel courts with blue turf directly behind, warm sunset light, a few relaxed people blurred, 35mm lens, f/4, realistic, no text, no logos
+
+### court-outdoor · 16:9
+> Top-down aerial drone photograph of two outdoor padel courts side by side, each exactly 20 x 10 m with a 2:1 rectangle shape, blue turf, the black net across the middle of each court, white service lines parallel to the net about 3 m from each end and a center service line from the net to each service line, no sidelines and no baselines, glass walls at both ends and on the first 4 m of each side, black mesh in the middle of the long sides, floodlight posts outside the fences casting long late afternoon shadows, green landscaping around, realistic, high detail, no people, no text, no logos
+
+### spa · 3:2
+> Interior photograph of a premium club changing area with a glass-fronted wooden sauna, dark slate tiles, warm indirect light, rolled white towels on a bench, calm atmosphere, 24mm lens, f/4, realistic architectural photography, no text, no logos
+
+### coach-1 · 1:1
+> Professional portrait of a confident Spanish padel coach in his thirties in a plain dark navy polo, holding a solid padel racket without strings over his shoulder, blurred blue padel court with glass wall behind, soft key light, 85mm lens, f/2, realistic skin texture, no text, no logos
+
+coach-2: Personenbeschreibung tauschen gegen „woman in her late twenties with a ponytail“ · coach-3: gegen „German man in his forties with short grey hair and a warm smile“.
+
+Die Schläger für den Pro-Shop werden als Grafik gezeichnet, dafür sind keine Bilder nötig.
