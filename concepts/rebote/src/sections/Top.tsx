@@ -85,9 +85,20 @@ export function Hero() {
 
   const free = useMemo(() => {
     const now = new Date()
-    const next = SLOTS.find((s) => parseInt(s, 10) * 60 + parseInt(s.slice(3), 10) > now.getHours() * 60 + now.getMinutes())
-    if (!next) return null
-    return { slot: next, n: COURTS.filter((c) => !isTaken(now, next, c.id, 90)).length }
+    const mins = (s: string) => parseInt(s, 10) * 60 + parseInt(s.slice(3), 10)
+    const count = (d: Date, s: string) => COURTS.filter((c) => !isTaken(d, s, c.id, 90)).length
+    for (const s of SLOTS) {
+      if (mins(s) <= now.getHours() * 60 + now.getMinutes()) continue
+      const n = count(now, s)
+      if (n > 0) return { day: 'Heute', slot: s, n }
+    }
+    const tomorrow = new Date(now)
+    tomorrow.setDate(now.getDate() + 1)
+    for (const s of SLOTS) {
+      const n = count(tomorrow, s)
+      if (n > 0) return { day: 'Morgen', slot: s, n }
+    }
+    return null
   }, [])
 
   const item = {
@@ -115,7 +126,7 @@ export function Hero() {
         {free && (
           <motion.p variants={item} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-navy-900/50 px-3.5 py-1.5 text-sm font-semibold text-white/85 backdrop-blur">
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-60 motion-reduce:hidden" /><span className="relative h-2.5 w-2.5 rounded-full bg-lime-400" /></span>
-            Heute ab {free.slot} Uhr noch {free.n} von 6 Courts frei
+            {free.day} ab {free.slot} Uhr {free.n === 1 ? 'noch 1 Court' : `noch ${free.n} von 6 Courts`} frei
           </motion.p>
         )}
         <motion.h1 variants={item} className="display max-w-[11ch] text-[clamp(58px,10.5vw,152px)] leading-[0.86]">
