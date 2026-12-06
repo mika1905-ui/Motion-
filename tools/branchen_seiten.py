@@ -209,7 +209,7 @@ SEITEN = [
        ('Lässt sich mein Kalender-Tool einbinden?', 'Can my calendar tool be integrated?', 'Ja, gängige Tools wie Calendly, Cal.com oder Microsoft Bookings lassen sich einbinden.', 'Yes, common tools like Calendly, Cal.com or Microsoft Bookings can be integrated.'),
        ('Arbeitest du auch mit mehreren Standorten?', 'Do you work with multiple locations?', 'Ja – dafür gibt es die Variante bis 10 Seiten, mit eigener Seite pro Standort.', 'Yes – there’s the up-to-10-pages option, with a separate page per location.')]),
 
- dict(slug='fitness', bundle='fitness', kontakt='Sport & Fitness', ref=None, nav=('Fitness & Sport', 'Fitness & sport'),
+ dict(slug='fitness', bundle='fitness', kontakt='Sport & Fitness', ref='rebote', nav=('Fitness & Sport', 'Fitness & sport'),
   title=('Website für Fitnessstudios, Trainer & Vereine | Scrollwerk', 'Websites for gyms, trainers & sports clubs | Scrollwerk'),
   desc=('Websites für Fitnessstudios, Personal Trainer, Yoga und Vereine: Kursplan, Preise, Probetraining online, Reel inklusive. Deutschlandweit – ab 1.590 €.',
         'Websites for gyms, personal trainers, yoga and sports clubs: class schedule, prices, online trial sessions, reel included. Germany-wide – from €1,590.'),
@@ -227,7 +227,7 @@ SEITEN = [
         ('<b>Trainer und Team</b> – Gesichter schaffen Vertrauen.', '<b>Trainers and team</b> – faces build trust.'),
         ('<b>Reel inklusive</b> – ein Clip, der Lust aufs Training macht.', '<b>Reel included</b> – a clip that makes people want to train.'),
         ('<b>Google-Unternehmensprofil</b> – für „Fitnessstudio in der Nähe“.', '<b>Google Business Profile</b> – for “gym near me”.')],
-  ex=None,
+  ex=('Zur Orientierung: das Konzept für einen Padel-Club – mit Online-Buchung, Kursanmeldung und Preisen zum Umschalten. So funktionieren auch Studio-Websites.', 'For reference: the concept for a padel club – with online booking, class sign-up and switchable prices. Gym websites work the same way.'),
   faq=[('Funktioniert das mit meiner Studio-Software?', 'Does it work with my gym software?', 'Gängige Systeme wie Eversports oder Magicline lassen sich einbinden. Ohne System gibt es eine Probetraining-Anfrage, die direkt bei dir ankommt.', 'Common systems like Eversports or Magicline can be integrated. Without a system there’s a trial request that goes straight to you.'),
        ('Ich bin Personal Trainer – brauche ich das ganze Paket?', 'I’m a personal trainer – do I need the whole package?', 'Nicht unbedingt. Für Einzelpersonen reicht oft ein Onepager ab 690 € – im Preisrechner kannst du dir das zusammenstellen.', 'Not necessarily. For individuals a one-pager from €690 is often enough – you can put it together in the price calculator.'),
        ('Kann ich den Kursplan selbst ändern?', 'Can I change the schedule myself?', 'Ja – oder du schickst mir die Änderung, im Betreuungspaket Plus ist das inklusive.', 'Yes – or you send me the change; it’s included in the Plus maintenance package.'),
