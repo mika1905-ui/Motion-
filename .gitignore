@@ -1,3 +1,6 @@
 __pycache__/
 out/preview_*
 *.wav
+spots/demo/frames/
+spots/demo/out/
+spots/demo/*.log
