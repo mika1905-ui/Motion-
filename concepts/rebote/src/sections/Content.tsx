@@ -1,8 +1,10 @@
-import { useState } from 'react'
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
-import { Check, Clock, Gauge, Layers, Repeat, Scale, ShoppingBag, Users } from 'lucide-react'
+import { Suspense, lazy, useState } from 'react'
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
+import { Camera, Check, Clock, Rotate3d, Gauge, Layers, Repeat, Scale, ShoppingBag, Users } from 'lucide-react'
 import { ACCESSORIES, COACHES, COURSES, COURSE_CATS, FEATURES, RACKETS, SHAPE_LABEL, STYLE_LABEL, type Course, type CourseCat, type PlayStyle, type Racket } from '../data'
-import { Img, Modal, Photo, RacketArt, Reveal, SectionHead, euro } from '../ui'
+import { Img, Modal, Photo, RacketArt, Reveal, SectionHead, canWebGL, euro } from '../ui'
+
+const Racket3D = lazy(() => import('../three/Racket3D'))
 
 /* ---------- Courts & Ausstattung ---------- */
 
@@ -161,6 +163,10 @@ const STYLE_HINT: Record<PlayStyle, string> = {
 export function Shop() {
   const [style, setStyle] = useState<PlayStyle | 'alle'>('alle')
   const [view, setView] = useState<Racket | null>(null)
+  const reduce = useReducedMotion()
+  const [can3d] = useState(canWebGL)
+  const [mode, setMode] = useState<'3d' | 'foto'>('3d')
+  const show3d = can3d && mode === '3d'
   const [reserved, setReserved] = useState<string[]>([])
   const list = RACKETS.filter((r) => style === 'alle' || r.style === style)
   return (
@@ -236,17 +242,37 @@ export function Shop() {
       <Modal open={!!view} onClose={() => setView(null)} title={view ? view.name : 'Schläger'} wide>
         {view && (
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)] sm:items-center">
-            <div className="relative grid h-72 place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0B1222_100%)] sm:h-[380px]">
-              <Photo
-                name={`racket-${view.id}`}
-                alt={`Padelschläger ${view.name}`}
-                fit="contain"
-                fallback={
-                  <motion.div initial={{ rotate: -20, y: 20, opacity: 0 }} animate={{ rotate: -6, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }} className="h-[86%]">
-                    <RacketArt shape={view.shape} color={view.color} accent={view.accent} className="h-full w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]" />
-                  </motion.div>
-                }
-              />
+            <div className="relative grid h-80 place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0B1222_100%)] sm:h-[420px]">
+              {show3d ? (
+                <Suspense fallback={<RacketArt shape={view.shape} color={view.color} accent={view.accent} className="h-[80%] w-auto opacity-60" />}>
+                  <Racket3D key={view.id} shape={view.shape} color={view.color} accent={view.accent} />
+                </Suspense>
+              ) : (
+                <Photo
+                  name={`racket-${view.id}`}
+                  alt={`Padelschläger ${view.name}`}
+                  fit="contain"
+                  fallback={
+                    <motion.div initial={{ rotate: -20, y: 20, opacity: 0 }} animate={{ rotate: -6, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }} className="h-[86%]">
+                      <RacketArt shape={view.shape} color={view.color} accent={view.accent} className="h-full w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]" />
+                    </motion.div>
+                  }
+                />
+              )}
+              {can3d && (
+                <div className="absolute left-3 top-3 flex rounded-full border border-white/10 bg-navy-950/70 p-1 text-xs font-semibold backdrop-blur" role="group" aria-label="Ansicht">
+                  {([['3d', '3D', Rotate3d], ['foto', 'Foto', Camera]] as const).map(([m, l, Icon]) => (
+                    <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors ${mode === m ? 'bg-lime-400 text-navy-950' : 'text-white/70 hover:text-white'}`}>
+                      <Icon size={14} />{l}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {show3d && (
+                <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy-950/60 px-3 py-1 text-xs text-white/60 backdrop-blur">
+                  {reduce ? 'Ziehen zum Drehen' : 'Ziehen zum Drehen · dreht sich von allein'}
+                </p>
+              )}
             </div>
             <div>
               <p className="text-sm font-semibold text-lime-400">REBOTE · {STYLE_LABEL[view.style]}</p>

@@ -3,6 +3,16 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { IMG, type Shape } from './data'
 
+/** Prüft, ob der Browser WebGL kann (für die 3D-Ansichten). */
+export function canWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
 /** Bild mit ruhigem Platzhalter, solange das Foto noch fehlt oder lädt. */
 export function Img({ name, alt = '', className = '', eager = false }: { name: string; alt?: string; className?: string; eager?: boolean }) {
   const [state, setState] = useState<'load' | 'ok' | 'err'>('load')
@@ -115,7 +125,7 @@ export function CourtTop({ outdoor = false, active = false, taken = false }: { o
   )
 }
 
-const RACKET_PATH: Record<Shape, string> = {
+export const RACKET_PATH: Record<Shape, string> = {
   diamant: 'M60 8 C88 8 106 34 108 64 C110 92 92 128 60 150 C28 128 10 92 12 64 C14 34 32 8 60 8 Z',
   tropfen: 'M60 8 C92 8 110 40 108 74 C106 104 88 132 60 150 C32 132 14 104 12 74 C10 40 28 8 60 8 Z',
   rund: 'M60 8 C94 8 112 38 112 74 C112 110 92 140 60 150 C28 140 8 110 8 74 C8 38 26 8 60 8 Z',
