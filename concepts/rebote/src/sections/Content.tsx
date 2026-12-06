@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
-import { Camera, Check, Clock, Rotate3d, Gauge, Layers, Repeat, Scale, ShoppingBag, Users } from 'lucide-react'
+import { ArrowLeft, Camera, Check, Clock, Rotate3d, Gauge, Layers, Repeat, Scale, ShoppingBag, Users } from 'lucide-react'
 import { ACCESSORIES, COACHES, COURSES, COURSE_CATS, FEATURES, RACKETS, SHAPE_LABEL, STYLE_LABEL, type Course, type CourseCat, type PlayStyle, type Racket } from '../data'
 import { Img, Modal, Photo, RacketArt, Reveal, SectionHead, canWebGL, euro } from '../ui'
 
@@ -302,6 +302,7 @@ export function Shop() {
                   {reserved.includes(view.id) ? <><Check size={17} />An der Bar reserviert</> : 'Zum Testen reservieren'}
                 </button>
               </div>
+              <button onClick={() => setView(null)} className="btn-ghost mt-3 w-full"><ArrowLeft size={17} />Zurück zum Shop</button>
             </div>
           </div>
         )}

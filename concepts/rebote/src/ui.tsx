@@ -213,20 +213,29 @@ export function SectionHead({ id, title, lead, children }: { id?: string; title:
 /** Dialog mit Fokusfalle light: Escape schließt, Fokus springt hinein und zurück. */
 export function Modal({ open, onClose, title, children, wide = false }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
+  // aktuelle Schließen-Funktion merken, damit der Effekt nur beim Öffnen und Schließen läuft
+  const close = useRef(onClose)
+  close.current = onClose
   useEffect(() => {
     if (!open) return
     const prev = document.activeElement as HTMLElement | null
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close.current()
+    // Zurück-Taste bzw. Wischgeste am Handy schließt das Fenster, statt die Seite zu verlassen
+    history.pushState({ rbModal: true }, '')
+    const onPop = () => close.current()
+    window.addEventListener('popstate', onPop)
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     const t = setTimeout(() => ref.current?.querySelector<HTMLElement>('input,button,select,textarea')?.focus(), 60)
     return () => {
       clearTimeout(t)
+      window.removeEventListener('popstate', onPop)
+      if (history.state?.rbModal) history.back()
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
-      prev?.focus()
+      prev?.focus({ preventScroll: true })
     }
-  }, [open, onClose])
+  }, [open])
   return (
     <AnimatePresence>
       {open && (
@@ -243,7 +252,7 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
             exit={{ y: 30, opacity: 0, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
           >
-            <button onClick={onClose} aria-label="Schließen" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/5 text-white/80 hover:bg-white/10">
+            <button onClick={onClose} aria-label="Schließen" className="absolute right-4 top-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-navy-950/80 text-white shadow-lg backdrop-blur hover:bg-navy-800">
               <X size={20} />
             </button>
             {children}
