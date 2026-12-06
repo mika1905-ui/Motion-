@@ -29,7 +29,7 @@ export function Img({ name, alt = '', className = '', eager = false }: { name: s
 }
 
 /** Produktfoto, das eine Ersatzgrafik ablöst, sobald es geladen ist. Der Elterncontainer braucht position: relative. */
-export function Photo({ name, alt = '', fallback, className = '' }: { name: string; alt?: string; fallback: ReactNode; className?: string }) {
+export function Photo({ name, alt = '', fallback, className = '', fit = 'cover' }: { name: string; alt?: string; fallback: ReactNode; className?: string; fit?: 'cover' | 'contain' }) {
   const [state, setState] = useState<'load' | 'ok' | 'err'>('load')
   return (
     <>
@@ -42,7 +42,7 @@ export function Photo({ name, alt = '', fallback, className = '' }: { name: stri
           decoding="async"
           onLoad={() => setState('ok')}
           onError={() => setState('err')}
-          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ${state === 'ok' ? 'opacity-100' : 'opacity-0'} ${className}`}
+          className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-[opacity,transform] duration-500 ${state === 'ok' ? 'opacity-100' : 'opacity-0'} ${className}`}
         />
       )}
     </>

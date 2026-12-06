@@ -113,12 +113,8 @@ export function Hero() {
       </motion.div>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,23,42,.94)_0%,rgba(15,23,42,.7)_45%,rgba(15,23,42,.25)_100%),linear-gradient(0deg,#0F172A_0%,rgba(15,23,42,0)_40%)]" />
 
-      {/* Glaswand mit abprallendem Ball */}
+      {/* Ball, der im Foto von der Glaswand abprallt */}
       <div className="absolute bottom-[10%] right-[4%] hidden h-[58%] w-[40%] lg:block">
-        <div className="absolute inset-y-0 right-0 w-[26%] rounded-sm border border-white/25 bg-white/[.04] backdrop-blur-[2px]">
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,.18)_0%,rgba(255,255,255,0)_35%)]" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-white/30" />
         <ReboundBall />
       </div>
 

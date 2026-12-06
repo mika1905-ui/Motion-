@@ -192,7 +192,7 @@ export function Shop() {
                 className="card group overflow-hidden text-left transition-shadow hover:shadow-glow"
                 aria-label={`${r.name} ansehen`}
               >
-                <div className="relative grid h-56 place-items-center overflow-hidden bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0F172A_100%)] sm:h-72">
+                <div className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0F172A_100%)]">
                   <Photo
                     name={`racket-${r.id}`}
                     alt={`Padelschläger ${r.name}`}
@@ -221,7 +221,7 @@ export function Shop() {
           {ACCESSORIES.map((a, i) => (
             <Reveal key={a.id} delay={i * 0.05}>
               <div className="card group flex h-full flex-col p-3 sm:p-4">
-                <div className="relative grid aspect-square place-items-center overflow-hidden rounded-xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0F172A_100%)]">
+                <div className="relative grid aspect-[3/4] place-items-center overflow-hidden rounded-xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0F172A_100%)]">
                   <Photo name={`acc-${a.id}`} alt={a.name} className="group-hover:scale-[1.05]" fallback={<ShoppingBag size={28} className="text-lime-400" />} />
                 </div>
                 <p className="mt-4 font-extrabold">{a.name}</p>
@@ -240,6 +240,7 @@ export function Shop() {
               <Photo
                 name={`racket-${view.id}`}
                 alt={`Padelschläger ${view.name}`}
+                fit="contain"
                 fallback={
                   <motion.div initial={{ rotate: -20, y: 20, opacity: 0 }} animate={{ rotate: -6, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }} className="h-[86%]">
                     <RacketArt shape={view.shape} color={view.color} accent={view.accent} className="h-full w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]" />
