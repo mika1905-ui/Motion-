@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { Check, Clock, Gauge, Layers, Repeat, Scale, ShoppingBag, Users } from 'lucide-react'
 import { ACCESSORIES, COACHES, COURSES, COURSE_CATS, FEATURES, RACKETS, SHAPE_LABEL, STYLE_LABEL, type Course, type CourseCat, type PlayStyle, type Racket } from '../data'
-import { Img, Modal, RacketArt, Reveal, SectionHead, euro } from '../ui'
+import { Img, Modal, Photo, RacketArt, Reveal, SectionHead, euro } from '../ui'
 
 /* ---------- Courts & Ausstattung ---------- */
 
@@ -193,9 +193,16 @@ export function Shop() {
                 aria-label={`${r.name} ansehen`}
               >
                 <div className="relative grid h-56 place-items-center overflow-hidden bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0F172A_100%)] sm:h-72">
-                  <motion.div className="h-[88%]" whileHover={{ rotate: -8, scale: 1.04 }} transition={{ type: 'spring', stiffness: 200, damping: 14 }}>
-                    <RacketArt shape={r.shape} color={r.color} accent={r.accent} className="h-full w-auto drop-shadow-[0_24px_30px_rgba(0,0,0,.5)]" />
-                  </motion.div>
+                  <Photo
+                    name={`racket-${r.id}`}
+                    alt={`Padelschläger ${r.name}`}
+                    className="group-hover:scale-[1.05]"
+                    fallback={
+                      <motion.div className="h-[88%]" whileHover={{ rotate: -8, scale: 1.04 }} transition={{ type: 'spring', stiffness: 200, damping: 14 }}>
+                        <RacketArt shape={r.shape} color={r.color} accent={r.accent} className="h-full w-auto drop-shadow-[0_24px_30px_rgba(0,0,0,.5)]" />
+                      </motion.div>
+                    }
+                  />
                   {r.rent && <span className="absolute left-3 top-3 rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold backdrop-blur">Auch zum Leihen</span>}
                 </div>
                 <div className="flex items-end justify-between gap-3 p-4 sm:p-5">
@@ -213,11 +220,13 @@ export function Shop() {
         <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
           {ACCESSORIES.map((a, i) => (
             <Reveal key={a.id} delay={i * 0.05}>
-              <div className="card flex h-full flex-col p-5">
-                <ShoppingBag size={20} className="text-lime-400" />
+              <div className="card group flex h-full flex-col p-3 sm:p-4">
+                <div className="relative grid aspect-square place-items-center overflow-hidden rounded-xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0F172A_100%)]">
+                  <Photo name={`acc-${a.id}`} alt={a.name} className="group-hover:scale-[1.05]" fallback={<ShoppingBag size={28} className="text-lime-400" />} />
+                </div>
                 <p className="mt-4 font-extrabold">{a.name}</p>
                 <p className="text-sm text-white/55">{a.detail}</p>
-                <p className="mt-auto pt-3 font-bold tabular-nums">{a.price}</p>
+                <p className="mt-auto pt-2 font-bold tabular-nums">{a.price}</p>
               </div>
             </Reveal>
           ))}
@@ -227,10 +236,16 @@ export function Shop() {
       <Modal open={!!view} onClose={() => setView(null)} title={view ? view.name : 'Schläger'} wide>
         {view && (
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)] sm:items-center">
-            <div className="grid h-72 place-items-center rounded-2xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0B1222_100%)] sm:h-[380px]">
-              <motion.div initial={{ rotate: -20, y: 20, opacity: 0 }} animate={{ rotate: -6, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }} className="h-[86%]">
-                <RacketArt shape={view.shape} color={view.color} accent={view.accent} className="h-full w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]" />
-              </motion.div>
+            <div className="relative grid h-72 place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(70%_70%_at_50%_40%,#22304F_0%,#0B1222_100%)] sm:h-[380px]">
+              <Photo
+                name={`racket-${view.id}`}
+                alt={`Padelschläger ${view.name}`}
+                fallback={
+                  <motion.div initial={{ rotate: -20, y: 20, opacity: 0 }} animate={{ rotate: -6, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 14 }} className="h-[86%]">
+                    <RacketArt shape={view.shape} color={view.color} accent={view.accent} className="h-full w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]" />
+                  </motion.div>
+                }
+              />
             </div>
             <div>
               <p className="text-sm font-semibold text-lime-400">REBOTE · {STYLE_LABEL[view.style]}</p>

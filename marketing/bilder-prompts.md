@@ -74,26 +74,26 @@ Fünf Leistungen im Sicherungskasten zeigen noch ein Symbol statt eines Fotos. S
 
 ## 4. REBOTE Padel Club (fiktiv)
 
-12 Bilder. Jeden Prompt komplett kopieren, das Court-Regelwerk steckt schon drin.
+21 Bilder: 11 vom Club, 6 Schläger, 4 Zubehör. Jeden Prompt komplett kopieren, das Court-Regelwerk steckt schon drin.
 Bilder verwerfen, auf denen Tennislinien, Seitenlinien, Grundlinien oder Schläger mit Saiten zu sehen sind.
 Dateiname = Überschrift (z. B. `hero.png`), Format egal, ich wandle sie in WebP um.
 
-### hero · 16:9 · Startbereich und Kachel „Panorama-Glas“
+### hero · 16:9 · Startbereich und Kachel „LED-Licht“
 ```
 Cinematic wide photograph inside a modern indoor padel club at night, looking along three regulation padel courts side by side. Each court is an enclosed 20 x 10 m rectangle: back walls of 3 m high frameless tempered glass with 1 m of black metal mesh above, side walls with 4 m of stepped glass at each end and black metal mesh fencing in the middle section with door openings next to the net, a black net with a white top band across the middle. Bright blue artificial turf with sand infill. The only white lines on the turf: one service line on each half, parallel to the net, about 3 m in front of the back glass, and one center line from the net to each service line. No sidelines, no baseline, no tennis markings. Dark navy steel ceiling about 10 m high, glare-free LED panels, subtle lime green accent lighting. One yellow padel ball lying on the turf in the foreground near the back glass. No people. Calm darker empty area in the left third of the frame. 24mm lens, f/4, realistic reflections on the glass, premium moody atmosphere. No text, no logos.
 ```
 
-### action · 3:2 · Kachel „LED-Licht“
+### action · 3:2 · Kachel „Deckenhöhe“
 ```
-Dynamic sports photograph of a padel doubles match in a modern indoor club. One player in a plain dark navy shirt hits an overhead smash near the net, his partner beside him, two opponents on the other side of the black net. Solid perforated padel rackets without strings. Yellow padel ball frozen in motion. Behind them the 3 m high glass back wall with black metal mesh above, blue artificial turf with a white service line parallel to the net about 3 m in front of the glass and a white center line from that service line to the net. No sidelines, no tennis markings. Bright even LED light. 135mm lens, f/2.8, 1/2000 s, editorial sports photography, realistic. No text, no logos.
+Dynamic sports photograph of a padel doubles match in a modern indoor club. One player in a plain dark navy shirt hits an overhead smash near the net, his partner beside him, two opponents on the other side of the black net. Solid perforated padel rackets without strings. Yellow padel ball frozen in motion. Behind them the 3 m high glass back wall with black metal mesh above, blue artificial turf with a white service line parallel to the net about 3 m in front of the glass and a white center line from that service line to the net. No sidelines, no tennis markings. Wide enough to show the high dark steel ceiling about 10 m above the court with LED panels. Bright even light. 50mm lens, f/2.8, 1/2000 s, editorial sports photography, realistic. No text, no logos.
 ```
 
-### glass · 4:5 · Kachel „Turnier-Kunstrasen“
+### glass · 4:5 · große Kachel „Panorama-Glas“
 ```
 Low-angle close-up photograph taken from the turf of a padel court: a yellow padel ball bouncing back off the 3 m high glass back wall, black metal mesh visible above the glass. Blue artificial turf with sand infill, a white 5 cm wide service line running parallel to the back glass about 3 m in front of it and a white center line meeting it at a right angle. No other lines. Cool LED light, crisp detail, 35mm lens, f/2.8, realistic. No text, no logos.
 ```
 
-### balls · 1:1 · Kachel „Deckenhöhe“
+### balls · 1:1 · Kachel „Turnier-Kunstrasen“
 ```
 Macro photograph of three yellow padel balls lying on blue artificial turf with fine sand infill, part of a white 5 cm wide court line crossing the frame, soft side light, felt texture clearly visible, shallow depth of field, 100mm macro lens, f/4, realistic. No brand prints on the balls, no text, no logos.
 ```
@@ -134,4 +134,58 @@ Professional portrait of a German padel coach in his mid-forties with short grey
 ```
 
 Für die Trainer möglichst dasselbe Tool und dasselbe Licht nehmen, dann wirken die drei Porträts wie aus einem Shooting.
-Die Schläger im Pro-Shop sind gezeichnete Grafiken, dafür braucht es keine Bilder.
+
+## Pro-Shop
+
+Alle mit demselben dunkelblauen Hintergrund erzeugen, dann passen sie zusammen und verschmelzen mit den Karten der Seite.
+Der Schläger muss eine geschlossene Schlagfläche mit Löchern haben, keine Saiten.
+
+### racket-volt · 4:5 · Volt 26 · Diamant, Power
+```
+Studio product photograph of a single padel racket standing upright, turned slightly to the side. Diamond-shaped head: widest near the top, narrowing towards the throat. Solid hitting surface without strings, perforated with an even pattern of round holes, thick rounded frame, open triangular throat between head and handle, black handle with overgrip and a short black wrist safety cord. Matte black carbon face with one bold diagonal neon lime green stripe and a thin parallel lime pinstripe. Seamless dark navy background with a soft blue-grey glow behind the racket, soft rim light from above, gentle shadow on the floor, racket centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names on the racket.
+```
+
+### racket-rayo · 4:5 · Rayo Pro · Diamant, Power
+```
+Studio product photograph of a single padel racket standing upright, turned slightly to the side. Diamond-shaped head: widest near the top, narrowing towards the throat. Solid hitting surface without strings, perforated with an even pattern of round holes, thick rounded frame, open triangular throat between head and handle, black handle with overgrip and a short black wrist safety cord. Glossy deep royal blue face with one bold diagonal white stripe and a thin parallel white pinstripe. Seamless dark navy background with a soft blue-grey glow behind the racket, soft rim light from above, gentle shadow on the floor, racket centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names on the racket.
+```
+
+### racket-muro · 4:5 · Muro Control · Rund, Kontrolle
+```
+Studio product photograph of a single padel racket standing upright, turned slightly to the side. Round head: almost circular, widest in the middle. Solid hitting surface without strings, perforated with an even pattern of round holes, thick rounded frame, open triangular throat between head and handle, black handle with overgrip and a short black wrist safety cord. Glossy white face with one bold diagonal cobalt blue stripe and a thin parallel blue pinstripe. Seamless dark navy background with a soft blue-grey glow behind the racket, soft rim light from above, gentle shadow on the floor, racket centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names on the racket.
+```
+
+### racket-libre · 4:5 · Libre Lite · Rund, Kontrolle
+```
+Studio product photograph of a single padel racket standing upright, turned slightly to the side. Round head: almost circular, widest in the middle. Solid hitting surface without strings, perforated with an even pattern of round holes, thick rounded frame, open triangular throat between head and handle, black handle with overgrip and a short black wrist safety cord. Pale lime green face with one bold diagonal dark navy stripe and a thin parallel navy pinstripe. Seamless dark navy background with a soft blue-grey glow behind the racket, soft rim light from above, gentle shadow on the floor, racket centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names on the racket.
+```
+
+### racket-vidrio · 4:5 · Vidrio Hybrid · Tropfen, Hybrid
+```
+Studio product photograph of a single padel racket standing upright, turned slightly to the side. Teardrop-shaped head: widest slightly above the middle. Solid hitting surface without strings, perforated with an even pattern of round holes, thick rounded frame, open triangular throat between head and handle, black handle with overgrip and a short black wrist safety cord. Matte slate grey face with one bold diagonal neon lime green stripe and a thin parallel lime pinstripe. Seamless dark navy background with a soft blue-grey glow behind the racket, soft rim light from above, gentle shadow on the floor, racket centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names on the racket.
+```
+
+### racket-bandeja · 4:5 · Bandeja 2.0 · Tropfen, Hybrid
+```
+Studio product photograph of a single padel racket standing upright, turned slightly to the side. Teardrop-shaped head: widest slightly above the middle. Solid hitting surface without strings, perforated with an even pattern of round holes, thick rounded frame, open triangular throat between head and handle, black handle with overgrip and a short black wrist safety cord. Bright lime green face with one bold diagonal dark navy stripe and a thin parallel navy pinstripe. Seamless dark navy background with a soft blue-grey glow behind the racket, soft rim light from above, gentle shadow on the floor, racket centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names on the racket.
+```
+
+### acc-baelle · 1:1 · Padelbälle
+```
+Studio product photograph of a clear plastic tube can holding three yellow padel balls, plain black lid, a fourth yellow ball lying in front of the can. Balls without any print. Seamless dark navy background with a soft blue-grey glow, soft rim light, gentle shadow, product centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names.
+```
+
+### acc-grip · 1:1 · Overgrip
+```
+Studio product photograph of three rolled racket overgrips in white, neon lime green and dark navy, the lime one partly unrolled in a soft curve. Seamless dark navy background with a soft blue-grey glow, soft rim light, gentle shadow, product centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names.
+```
+
+### acc-shirt · 1:1 · Club-Shirt
+```
+Studio product photograph of a dark navy technical sports t-shirt with short sleeves on an invisible mannequin, fine breathable fabric texture, thin neon lime green trim on the collar, a small plain lime green circle emblem on the chest. Seamless dark navy background with a soft blue-grey glow, soft rim light, gentle shadow, product centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names.
+```
+
+### acc-bag · 1:1 · Racket-Bag
+```
+Studio product photograph of a padel racket bag for two rackets, dark navy fabric with a racket-head shaped silhouette, neon lime green zipper pulls, padded shoulder straps, standing upright. Seamless dark navy background with a soft blue-grey glow, soft rim light, gentle shadow, product centered with space around it, 85mm lens, f/8, realistic premium product photography. No text, no logos, no brand names.
+```

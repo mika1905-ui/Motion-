@@ -28,6 +28,27 @@ export function Img({ name, alt = '', className = '', eager = false }: { name: s
   )
 }
 
+/** Produktfoto, das eine Ersatzgrafik ablöst, sobald es geladen ist. Der Elterncontainer braucht position: relative. */
+export function Photo({ name, alt = '', fallback, className = '' }: { name: string; alt?: string; fallback: ReactNode; className?: string }) {
+  const [state, setState] = useState<'load' | 'ok' | 'err'>('load')
+  return (
+    <>
+      {state !== 'ok' && fallback}
+      {state !== 'err' && (
+        <img
+          src={IMG(name)}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setState('ok')}
+          onError={() => setState('err')}
+          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ${state === 'ok' ? 'opacity-100' : 'opacity-0'} ${className}`}
+        />
+      )}
+    </>
+  )
+}
+
 /*
  * Padel-Court nach Regelwerk, Maßstab 10 Einheiten = 1 m:
  * Spielfläche 20 × 10 m (x 10–210, y 10–110), Netz in der Mitte (x 110).
