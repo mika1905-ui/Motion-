@@ -515,13 +515,26 @@ const splitHead = h => {
 };
 const initHeads = () => {
   if (reduce || !('IntersectionObserver' in window)) return;
-  if (document.documentElement.classList.contains('i18n-wait')) { setTimeout(initHeads, 60); return; }
+  if (document.documentElement.classList.contains('i18n-wait')) { setTimeout(initHeads, 80); return; }
+  // Überschriften, die beim Laden schon zu sehen sind, bleiben ruhig stehen – animiert wird nur, was erst beim Scrollen kommt.
+  const vh = innerHeight;
   const hs = $$('h1, h2').filter(h => !h.closest('.hero, .pmodal, .pcard, .pj, .ex-card, .gnav, .foot-grid, [data-nosplit]')
-    && !h.querySelector('img, svg, input') && parseFloat(getComputedStyle(h).fontSize) >= 30);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('h-in'); io.unobserve(e.target); } }), { threshold: 0.2 });
-  hs.forEach(h => { splitHead(h); io.observe(h); });
+    && !h.querySelector('img, svg, input') && h.getBoundingClientRect().top > vh && parseFloat(getComputedStyle(h).fontSize) >= 30);
+  if (!hs.length) return;
+  const show = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('h-in'); show.unobserve(e.target); } }), { threshold: 0.2 });
+  // erst kurz bevor die Überschrift ins Bild kommt aufteilen – nichts davon passiert während des Seitenstarts
+  const prep = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    prep.unobserve(e.target);
+    const h = e.target;
+    if (h.getBoundingClientRect().top < innerHeight * 0.9) return; // schon im Bild: nicht mehr verstecken
+    splitHead(h); show.observe(h);
+  }), { rootMargin: '0px 0px 50% 0px' });
+  hs.forEach(h => prep.observe(h));
 };
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeads); else initHeads();
+// nach dem Laden und wenn der Browser Luft hat starten, damit der Seitenstart flüssig bleibt
+const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
+if (document.readyState === 'complete') idle(initHeads); else addEventListener('load', () => idle(initHeads), { once: true });
 
 // Ablauf: Die Linie über den Schritten füllt sich mit dem Scrollen, erreichte Schritte leuchten auf.
 $$('ol.steps').forEach(ol => {
@@ -536,7 +549,7 @@ $$('ol.steps').forEach(ol => {
     lis.forEach((li, k) => { const f = Math.min(1, Math.max(0, p * lis.length - k)); li.style.setProperty('--f', f.toFixed(3)); li.classList.toggle('lit', f > 0.02); });
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  addEventListener('resize', upd); upd();
+  addEventListener('resize', upd); requestAnimationFrame(upd);
 });
 
 window.SITE.refresh();
