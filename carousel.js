@@ -4,7 +4,7 @@
 (() => {
   const host = document.getElementById('pj');
   if (!host) return;
-  const P = window.PROJECTS || [], B = window.BRANCHEN || [];
+  const P = (window.PROJECTS || []).filter(p => !p.spotOnly), B = window.BRANCHEN || [];
   const { esc, ss } = window.SITE;
   const bOf = id => B.find(b => b.id === id) || { name: '', id };
   const kindName = { spot: 'Werbespot', web: 'Website', bot: 'Chatbot' };
