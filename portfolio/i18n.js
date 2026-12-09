@@ -10,7 +10,9 @@
   const put = v => { try { localStorage.setItem(KEY, v); } catch {} };
   const q = new URLSearchParams(location.search).get('lang');
   const browserDe = (navigator.languages || [navigator.language || 'de']).some(l => /^de\b/i.test(l));
-  const lang = q === 'en' || q === 'de' ? q : get() || (browserDe ? 'de' : 'en');
+  // Suchmaschinen & Prüf-Tools melden meist Englisch – sie sollen die deutsche Seite indexieren
+  const bot = /bot|crawl|spider|slurp|google|bing|yandex|duckduck|baidu|lighthouse|headless|facebookexternalhit|preview/i.test(navigator.userAgent);
+  const lang = q === 'en' || q === 'de' ? q : get() || (browserDe || bot ? 'de' : 'en');
   if (q === 'en' || q === 'de') put(q);
   const I = window.I18N = { lang, set: l => { put(l); const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href; } };
   document.documentElement.lang = lang;

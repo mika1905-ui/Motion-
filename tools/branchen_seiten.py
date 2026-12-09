@@ -43,7 +43,7 @@ def img(pid, n=0, alt=''):
 # ───────────────────────── Branchen ─────────────────────────
 SEITEN = [
  dict(slug='handwerk', bundle='handwerk', kontakt='Handwerk & Lokales', ref='beschte', nav=('Handwerk', 'Trades'),
-  title=('Website für Handwerker – Webdesign für Handwerksbetriebe | Scrollwerk', 'Websites for tradespeople – web design for trade businesses | Scrollwerk'),
+  title=('Website für Handwerker & Handwerksbetriebe | Scrollwerk', 'Websites for tradespeople & trade businesses | Scrollwerk'),
   desc=('Websites für Handwerksbetriebe: Notdienst-Button, Anfrage mit Foto, Bewerbung in 2 Minuten. Aus Bielefeld für ganz Deutschland – Festpreis ab 1.490 €.',
         'Websites for trade businesses: emergency button, enquiries with photos, applications in 2 minutes. From Bielefeld for all of Germany – fixed price from €1,490.'),
   kicker=('Webdesign für Handwerksbetriebe', 'Web design for trade businesses'),
@@ -67,7 +67,7 @@ SEITEN = [
        ('Arbeitest du auch für Betriebe außerhalb von Bielefeld?', 'Do you also work for businesses outside Bielefeld?', 'Ja, deutschlandweit. Abgestimmt wird per Video, Telefon oder WhatsApp – du musst nirgendwo hinfahren.', 'Yes, all over Germany. We coordinate via video, phone or WhatsApp – you don’t have to travel anywhere.')]),
 
  dict(slug='gastronomie', bundle='gastro', kontakt='Gastronomie & Nightlife', ref='speisekarte', nav=('Gastronomie', 'Restaurants'),
-  title=('Website für Restaurants & Cafés – Webdesign für Gastronomie | Scrollwerk', 'Websites for restaurants & cafés – web design for hospitality | Scrollwerk'),
+  title=('Website für Restaurants, Cafés & Bars | Scrollwerk', 'Websites for restaurants, cafés & bars | Scrollwerk'),
   desc=('Websites für Restaurants, Cafés und Bars: Speisekarte fürs Handy, QR-Code, Reservierung, Google-Profil. Deutschlandweit – Festpreis ab 1.090 €.',
         'Websites for restaurants, cafés and bars: mobile menu, QR code, reservations, Google profile. Germany-wide – fixed price from €1,090.'),
   kicker=('Webdesign für Gastronomie', 'Web design for hospitality'),
@@ -91,7 +91,7 @@ SEITEN = [
        ('Macht ihr auch Fotos?', 'Do you also take photos?', 'Für Shootings vor Ort arbeite ich mit Fotografen zusammen. Oft reichen aber auch gute vorhandene Bilder – die bereite ich für die Website auf.', 'For on-site shoots I work with photographers. Often good existing pictures from Instagram are enough, though – I prepare them for the website.')]),
 
  dict(slug='arztpraxis', bundle='praxis', kontakt='Gesundheit & Praxen', ref='lumyx', nav=('Praxen', 'Practices'),
-  title=('Website für Arztpraxen & Therapie – Webdesign für Praxen | Scrollwerk', 'Websites for medical & therapy practices – web design for practices | Scrollwerk'),
+  title=('Website für Arztpraxen & Therapeuten | Scrollwerk', 'Websites for medical & therapy practices | Scrollwerk'),
   desc=('Websites für Arzt- und Zahnarztpraxen, Physio und Therapie: Online-Termine, gut lesbar, barrierearm. Deutschlandweit – Festpreis ab 1.390 €.',
         'Websites for medical and dental practices, physio and therapy: online appointments, easy to read, accessible. Germany-wide – fixed price from €1,390.'),
   kicker=('Webdesign für Praxen', 'Web design for practices'),
@@ -115,7 +115,7 @@ SEITEN = [
        ('Wie lange dauert es?', 'How long does it take?', 'Meist 3–4 Wochen vom Gespräch bis zum Start – abhängig davon, wie schnell Texte und Fotos freigegeben sind.', 'Usually 3–4 weeks from the call to launch – depending on how quickly copy and photos are approved.')]),
 
  dict(slug='immobilien', bundle='immobilien', kontakt='Immobilien', ref='vestier', ref2='lindenhof', nav=('Immobilien', 'Real estate'),
-  title=('Website für Immobilienmakler & Bauträger – Webdesign Immobilien | Scrollwerk', 'Websites for estate agents & developers – real estate web design | Scrollwerk'),
+  title=('Website für Immobilienmakler & Bauträger | Scrollwerk', 'Websites for estate agents & developers | Scrollwerk'),
   desc=('Websites für Makler, Hausverwaltungen und Bauträger: Objektliste, Exposé-Anfrage, Eigentümer-Formular, Premium-Look. Deutschlandweit – ab 1.690 €.',
         'Websites for estate agents, property managers and developers: listings, exposé requests, owner form, premium look. Germany-wide – from €1,690.'),
   kicker=('Webdesign für Immobilien', 'Web design for real estate'),
@@ -163,7 +163,7 @@ SEITEN = [
        ('Machst du auch Clips für mein Studio?', 'Do you also make clips for my studio?', 'Ja – Werbeclips gibt es ab 249 €, zum Beispiel mit deinen Arbeiten für Website und Instagram.', 'Yes – ad clips start at €249, for example featuring your work for the website and Instagram.')]),
 
  dict(slug='online-shop', bundle='shop', kontakt='Lifestyle & Konsumgüter', ref='aurene', ref2='katerkit', nav=('Online-Shop', 'Online shop'),
-  title=('Online-Shop erstellen lassen – Shops für Marken & Manufakturen | Scrollwerk', 'Get an online shop built – shops for brands & makers | Scrollwerk'),
+  title=('Online-Shop erstellen lassen für kleine Marken | Scrollwerk', 'Get an online shop built for small brands | Scrollwerk'),
   desc=('Online-Shop erstellen lassen: Shop mit Karte, PayPal & Apple Pay, Produktseiten, Produkt-Spot. Für Marken und Manufakturen deutschlandweit – ab 2.690 €.',
         'Get an online shop built: shop with card, PayPal & Apple Pay, product pages, product spot. For brands and makers across Germany – from €2,690.'),
   kicker=('Online-Shop erstellen lassen', 'Get an online shop built'),
@@ -284,7 +284,7 @@ SEITEN = [
 ]
 
 KMU = dict(
-  title=('Webdesign für KMU – Websites für kleine & mittlere Unternehmen | Scrollwerk', 'Web design for SMEs – websites for small & medium-sized businesses | Scrollwerk'),
+  title=('Webdesign für KMU – Websites für den Mittelstand | Scrollwerk', 'Web design for SMEs – websites for small businesses | Scrollwerk'),
   desc=('Webdesign für KMU: Websites, Relaunch und Online-Shops für kleine und mittlere Unternehmen – Festpreis, ein Ansprechpartner, deutschlandweit. Ab 690 €.',
         'Web design for SMEs: websites, relaunches and online shops for small and medium-sized businesses – fixed price, one contact, Germany-wide. From €690.'),
 )
