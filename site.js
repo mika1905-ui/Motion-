@@ -488,6 +488,57 @@ if (!['kontakt', 'danke', 'preise'].includes(page) && !document.getElementById('
   addEventListener('resize', upd); document.addEventListener('click', () => setTimeout(upd, 50)); upd();
 }
 
+/* ───────── Motion: Überschriften gleiten aus einer Maske, Ablauf-Linie folgt dem Scrollen ───────── */
+// Große Überschriften Wort für Wort aus einer Maske schieben (wie der Hero-Titel).
+// Läuft erst, wenn die Übersetzung fertig ist, damit das Wörterbuch noch ganze Sätze findet.
+const splitHead = h => {
+  let i = 0;
+  const wrap = node => { const o = document.createElement('span'); o.className = 'hw'; node.replaceWith(o); o.append(node); node.style.setProperty('--i', i++); };
+  const walk = el => [...el.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { f.append(' '); return; }
+        const o = document.createElement('span'), w = document.createElement('span');
+        o.className = 'hw'; w.textContent = t; w.style.setProperty('--i', i++); o.append(w); f.append(o);
+      });
+      c.replaceWith(f);
+    } else if (c.nodeType === 1 && c.tagName !== 'BR') {
+      // Verlaufsschrift (background-clip: text) und Markierungen als Ganzes bewegen, sonst bricht die Darstellung
+      const cs = getComputedStyle(c);
+      if (cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text' || c.tagName === 'MARK') wrap(c); else walk(c);
+    }
+  });
+  walk(h);
+  h.classList.add('h-split');
+};
+const initHeads = () => {
+  if (reduce || !('IntersectionObserver' in window)) return;
+  if (document.documentElement.classList.contains('i18n-wait')) { setTimeout(initHeads, 60); return; }
+  const hs = $$('h1, h2').filter(h => !h.closest('.hero, .pmodal, .pcard, .pj, .ex-card, .gnav, .foot-grid, [data-nosplit]')
+    && !h.querySelector('img, svg, input') && parseFloat(getComputedStyle(h).fontSize) >= 30);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('h-in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  hs.forEach(h => { splitHead(h); io.observe(h); });
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeads); else initHeads();
+
+// Ablauf: Die Linie über den Schritten füllt sich mit dem Scrollen, erreichte Schritte leuchten auf.
+$$('ol.steps').forEach(ol => {
+  if (reduce) return;
+  const lis = $$(':scope > li', ol); if (!lis.length) return;
+  ol.classList.add('live');
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const r = ol.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height * 0.5 + vh * 0.45)));
+    lis.forEach((li, k) => { const f = Math.min(1, Math.max(0, p * lis.length - k)); li.style.setProperty('--f', f.toFixed(3)); li.classList.toggle('lit', f > 0.02); });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); upd();
+});
+
 window.SITE.refresh();
 // Chat-Assistent laden
 const ver = (document.currentScript && document.currentScript.src.split('?v=')[1]) || String(Date.now());
