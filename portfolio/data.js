@@ -27,10 +27,6 @@ window.PROJECTS = [
     live: 'projekte/rebote/', images: ['img/rebote-1.webp', 'img/rebote-2.webp', 'img/rebote-3.webp'], mobile: 'img/rebote-mobile.webp',
     text: 'Sportlich und hochwertig: ein 3D-Court mit laufendem Ballwechsel, durch den die Kamera beim Scrollen fliegt – bis hinter die Glaswand. Dazu Court-Buchung mit Live-Belegung und Preisrechner, Academy mit Anmeldung, Pro-Shop mit Schlägern zum Drehen in 3D, Spielpartner-Suche und Preise mit Peak/Off-Peak-Umschalter. Gebaut mit React, Three.js und Framer Motion.',
     tags: ['3D-Website', 'Online-Buchung', 'Shop', 'React'], note: 'Konzeptprojekt mit fiktivem Club. Fotos KI-generiert.' },
-  { id: 'rebote-clip', brief: 'Die REBOTE-Website als kurzer Clip für TikTok und Reels – so, wie man eine neue Seite Freunden zeigt: auf dem Laptop, im Takt der Musik.', why: ["Die ersten Sekunden zeigen den 3D-Court – das Vorschaubild hält den Daumen an.", "Jede Scroll-Bewegung endet auf einem Beat, der schnelle Schluss liegt auf der Steigerung.", "Ohne eingebaute Musik: Der Sound kommt aus der App, damit der Clip zum Trend zählt und nicht stummgeschaltet wird."], kind: 'spot', branche: 'sport', title: 'REBOTE', sub: 'TikTok-Clip · Website im Laptop-Look', format: '9:16 · 12 s', live: 'projekte/rebote/',
-    video: 'video/rebote-tiktok.mp4', poster: 'img/spots/rebote-tiktok.webp', color: '#A3E635',
-    text: 'Der Clip zur REBOTE-Website: ein Laptop im dunklen Raum, auf dem die Seite von selbst durchläuft – erst der Kameraflug über den 3D-Court, dann Buchung, Courts, Pro-Shop und Preise. Laptop, Licht und Kamerafahrt sind komplett in 3D gerendert, in 4K für TikTok und Reels.',
-    tags: ['TikTok & Reels', 'Beat-Schnitt', 'Hochformat', '4K'], note: 'Konzeptprojekt mit fiktivem Club. Laptop und Raum in 3D gerendert.' },
   { id: 'beschte', brief: 'Ein Elektro-Meisterbetrieb soll schneller Aufträge und Bewerbungen bekommen – ohne dass jemand lange suchen muss.', why: ["Notdienst und Telefonnummer stehen ganz oben, weil Handwerkskunden oft in Eile sind.", "Bewerbung in zwei Minuten ohne Anschreiben – das senkt die Hürde für Fachkräfte.", "Der Chat-Assistent nimmt Anfragen Schritt für Schritt auf, auch nach Feierabend."], kind: 'web', branche: 'handwerk', title: 'Elektrotechnik Beschte', sub: 'Elektro-Meisterbetrieb · Website & Chatbot', color: '#FFC93C', featured: true,
     live: 'projekte/beschte/', images: ['img/beschte-1.webp', 'img/beschte-2.webp', 'img/beschte-3.webp'], mobile: 'img/beschte-mobile.webp',
     text: 'Website-Konzept für einen Elektro-Meisterbetrieb: 24/7-Notdienst prominent, neun Leistungsbereiche von Photovoltaik bis Wallbox, Karriere mit Stellen und 2-Minuten-Bewerbung, FAQ, Anfrageformular und Chat-Assistent „Volti“, der Anfragen Schritt für Schritt aufnimmt.',
@@ -59,6 +55,10 @@ window.PROJECTS = [
     video: 'video/scrollwerk-reel.mp4?v=2', poster: 'img/spots/scrollwerk-reel.webp', color: '#6A3BFF',
     text: 'Der eigene Werbeclip für TikTok und Reels: Hook mit einer typischen, nicht angepassten Makler-Seite, dann der Wechsel zum modernen Neubau-Auftritt, Zahlen im Vergleich und der Aufruf zum Gratis-Check – jeder Schnitt auf den Beat.',
     tags: ['Hook in 2 s', 'Screen-Recording', 'Beat-Schnitt', 'Hochformat'], note: 'Eigenes Projekt – Werbung für Scrollwerk selbst.' },
+  { id: 'rebote-clip', brief: 'Die REBOTE-Website als kurzer Clip für TikTok und Reels – so, wie man eine neue Seite Freunden zeigt: auf dem Laptop, im Takt der Musik.', why: ["Die ersten Sekunden zeigen den 3D-Court – das Vorschaubild hält den Daumen an.", "Jede Scroll-Bewegung endet auf einem Beat, der schnelle Schluss liegt auf der Steigerung.", "Ohne eingebaute Musik: Der Sound kommt aus der App, damit der Clip zum Trend zählt und nicht stummgeschaltet wird."], kind: 'spot', spotOnly: true, branche: 'sport', title: 'REBOTE', sub: 'TikTok-Clip · Website im Laptop-Look', format: '9:16 · 12 s', live: 'projekte/rebote/',
+    video: 'video/rebote-tiktok.mp4', poster: 'img/spots/rebote-tiktok.webp', color: '#A3E635',
+    text: 'Der Clip zur REBOTE-Website: ein Laptop im dunklen Raum, auf dem die Seite von selbst durchläuft – erst der Kameraflug über den 3D-Court, dann Buchung, Courts, Pro-Shop und Preise. Laptop, Licht und Kamerafahrt sind komplett in 3D gerendert, in 4K für TikTok und Reels.',
+    tags: ['TikTok & Reels', 'Beat-Schnitt', 'Hochformat', '4K'], note: 'Konzeptprojekt mit fiktivem Club. Laptop und Raum in 3D gerendert.' },
   { id: 'schwarzstich', brief: 'Ein Tattoo-Studio soll online genauso eigen wirken wie seine Arbeiten – und Anfragen mit Ideen bekommen.', why: ["Blackletter-Branding und eine dunkle Farbwelt passen zur Szene statt zum Standard-Look.", "Das Stil-Band von Fineline bis Japanese zeigt die Bandbreite auf einen Blick.", "Terminanfrage mit Ideen-Upload: Das Studio bekommt direkt alle Infos."], kind: 'web', branche: 'mode', title: 'Schwarzstich', sub: 'Tattoo-Studio · Website', color: '#e0261b', featured: true,
     live: 'projekte/schwarzstich/', images: ['img/schwarzstich-1.webp', 'img/schwarzstich-2.webp', 'img/schwarzstich-3.webp'], mobile: 'img/schwarzstich-mobile.webp',
     text: 'Düstere, kraftvolle Website für ein Tattoo-Atelier: Blackletter-Branding, laufendes Stil-Band (Fineline bis Japanese), Bereiche für Stile, Arbeiten und Team sowie ein direkter Weg zur Terminanfrage mit Ideen-Upload.',
@@ -76,6 +76,7 @@ window.PROJECTS = [
     text: 'Apple-Look für ein Produkt aus dem Plastikregal: Der Deckel hebt sich, 20 Pouches fliegen heraus, jede Sorte hat eigene Farbe. Dazu Stärke-Skala, Bundles, Warenkorb und Altersabfrage.',
     tags: ['Three.js', 'Warenkorb', '18+-Gate'], note: 'Konzeptprojekt mit fiktiver Marke.' },
 ].filter(p => !p.hidden);   // hidden: noch nicht veröffentlicht (z. B. wartet auf Fotos)
+// spotOnly: nur bei Werbeclips (Leistungen › Extras, Filter „Werbespots“), nicht im Projekt-Slider und nicht unter „Alle“
 
 window.PRICES = {
   web: { label: 'Websites', items: [

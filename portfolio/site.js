@@ -12,7 +12,7 @@ window.SITE = { esc, euro, $, $$ };
 
 /* ───────── header ───────── */
 const B = window.BRANCHEN || [], P = window.PROJECTS || [];
-const count = id => P.filter(p => p.branche === id).length;
+const count = id => P.filter(p => p.branche === id && !p.spotOnly).length;
 const NAV = [
   { href: 'arbeiten.html', label: 'Arbeiten', key: 'arbeiten', flyout: {
       head: 'Arbeiten nach Branche', big: B.slice(0, 5).map(b => [`arbeiten.html#${b.id}`, b.name, count(b.id) ? `${count(b.id)} Projekt${count(b.id) > 1 ? 'e' : ''}` : 'Demnächst']),

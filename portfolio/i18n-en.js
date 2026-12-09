@@ -388,6 +388,7 @@ window.I18N_EN = {
 "Machst du auch Fotos und Videos?": "Do you also do photos and videos?",
 "Videos und Reels mache ich selbst, für Fotoshootings vor Ort arbeite ich mit Fotografen zusammen.": "I make videos and reels myself; for on-site photo shoots I work with photographers.",
 /*BRANCHEN-ENDE*/
+"REBOTE-Clip ansehen": "Watch the REBOTE clip",
 "<b>Aufgabe</b>Die REBOTE-Website als kurzer Clip für TikTok und Reels – so, wie man eine neue Seite Freunden zeigt: auf dem Laptop, im Takt der Musik.": "<b>Brief</b>The REBOTE website as a short clip for TikTok and Reels – the way you'd show a new site to friends: on a laptop, in time with the music.",
 "Die REBOTE-Website als kurzer Clip für TikTok und Reels – so, wie man eine neue Seite Freunden zeigt: auf dem Laptop, im Takt der Musik.": "The REBOTE website as a short clip for TikTok and Reels – the way you'd show a new site to friends: on a laptop, in time with the music.",
 "Die ersten Sekunden zeigen den 3D-Court – das Vorschaubild hält den Daumen an.": "The first seconds show the 3D court – the thumbnail stops the thumb.",
