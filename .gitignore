@@ -4,3 +4,6 @@ out/preview_*
 spots/demo/frames/
 spots/demo/out/
 spots/demo/*.log
+
+# Lead-Listen mit Firmendaten – nicht ins öffentliche Repo
+leads/
